@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import About from "../components/home/About.astro";
 import Contact from "../components/home/Contact.astro";
-import HandoffStage from "../components/HandoffStage.svelte";
+import ThroughlineStage from "../components/ThroughlineStage.svelte";
 import Hero from "../components/home/Hero.astro";
 import KabarinSpotlight from "../components/home/KabarinSpotlight.astro";
 import SelectedWork from "../components/home/SelectedWork.astro";
@@ -32,7 +32,7 @@ const jsonLd = {
 <BaseLayout description={description} jsonLd={jsonLd}>
   <Hero />
   <SelectedWork />
-  <HandoffStage client:idle />
+  <ThroughlineStage client:idle />
   <KabarinSpotlight />
   <Ways />
   <About />

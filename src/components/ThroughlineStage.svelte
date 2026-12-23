@@ -63,7 +63,7 @@
 
   const steps: { id: Phase; label: string }[] = [
     { id: 0, label: "Notes" },
-    { id: 1, label: "Build" },
+    { id: 1, label: "System" },
     { id: 2, label: "Live" },
   ];
 
@@ -136,26 +136,26 @@
 </script>
 
 <section
-  id="handoff"
+  id="throughline"
   class:is-enhanced={enhanced}
-  class="handoff"
+  class="throughline"
   data-scene="display"
-  data-signature="handoff"
+  data-signature="throughline"
   data-header-dark
-  aria-labelledby="handoff-title"
+  aria-labelledby="throughline-title"
 >
-  <div class="handoff-track" bind:this={track}>
-    <div class="handoff-pin">
-      <span class="handoff-seam" aria-hidden="true"></span>
+  <div class="throughline-track" bind:this={track}>
+    <div class="throughline-pin">
+      <span class="throughline-seam" aria-hidden="true"></span>
 
-      <header class="handoff-head">
+      <header class="throughline-head">
         <div>
-          <p class="handoff-label">The handoff</p>
-          <h2 id="handoff-title" class="handoff-title">From notes to a living interface.</h2>
+          <p class="throughline-label">The throughline</p>
+          <h2 id="throughline-title" class="throughline-title">One idea, from note to live.</h2>
         </div>
 
         {#if enhanced}
-          <nav class="phase-nav" aria-label="Handoff phases">
+          <nav class="phase-nav" aria-label="Throughline phases">
             {#each steps as step (step.id)}
               <button
                 type="button"
@@ -171,7 +171,7 @@
         {/if}
       </header>
 
-      <div class="handoff-viewport">
+      <div class="throughline-viewport">
         <!-- Phase 1: design notes -->
         <article
           class="step"
@@ -185,7 +185,7 @@
             <h3 class="step-title">Start with what matters.</h3>
             <p class="step-text">
               Before a component, we write down what the interface has to do: who needs attention first, what a
-              check-in feels like, and where this handoff could go wrong.
+              check-in feels like, and where this throughline could go wrong.
             </p>
             <p class="step-note">The brief for Kabarin's morning dashboard — two residents, two next steps.</p>
           </div>
@@ -396,7 +396,7 @@
 </section>
 
 <style>
-  .handoff {
+  .throughline {
     position: relative;
     background:
       radial-gradient(120% 90% at 86% 4%, rgba(255, 255, 255, 0.1), transparent 58%),
@@ -405,12 +405,12 @@
     isolation: isolate;
   }
 
-  .handoff-track {
+  .throughline-track {
     position: relative;
     padding-block: clamp(4.5rem, 8vw, 7rem);
   }
 
-  .handoff-pin {
+  .throughline-pin {
     position: relative;
     width: min(100% - (var(--gutter) * 2), var(--max));
     margin-inline: auto;
@@ -419,17 +419,17 @@
     gap: clamp(2.5rem, 5vw, 4.5rem);
   }
 
-  .handoff-seam {
+  .throughline-seam {
     display: none;
   }
 
-  .handoff.is-enhanced .handoff-track {
+  .throughline.is-enhanced .throughline-track {
     height: 300vh;
     height: 300svh;
     padding-block: 0;
   }
 
-  .handoff.is-enhanced .handoff-pin {
+  .throughline.is-enhanced .throughline-pin {
     position: sticky;
     top: 0;
     height: 100vh;
@@ -439,7 +439,7 @@
     gap: clamp(0.8rem, 1.8vh, 1.4rem);
   }
 
-  .handoff.is-enhanced .handoff-seam {
+  .throughline.is-enhanced .throughline-seam {
     display: block;
     position: absolute;
     top: 0;
@@ -456,7 +456,7 @@
     pointer-events: none;
   }
 
-  .handoff.is-enhanced .handoff-seam::after {
+  .throughline.is-enhanced .throughline-seam::after {
     content: "";
     position: absolute;
     top: calc(var(--header-h) + 1.4rem);
@@ -466,7 +466,7 @@
     background: var(--paper);
   }
 
-  .handoff-head {
+  .throughline-head {
     position: relative;
     z-index: 2;
     flex: none;
@@ -477,7 +477,7 @@
     flex-wrap: wrap;
   }
 
-  .handoff-label {
+  .throughline-label {
     margin-bottom: 0.5rem;
     font-size: 0.8125rem;
     font-weight: 550;
@@ -485,7 +485,7 @@
     color: rgba(244, 242, 236, 0.7);
   }
 
-  .handoff-title {
+  .throughline-title {
     max-width: 18ch;
     font-size: clamp(1.8rem, 3.3vw, 3.1rem);
     line-height: 0.98;
@@ -537,7 +537,7 @@
     transform: scaleX(1);
   }
 
-  .handoff-viewport {
+  .throughline-viewport {
     position: relative;
     flex: 1;
     min-height: 0;
@@ -554,11 +554,11 @@
     align-items: center;
   }
 
-  .handoff.is-enhanced .handoff-viewport {
+  .throughline.is-enhanced .throughline-viewport {
     display: block;
   }
 
-  .handoff.is-enhanced .step {
+  .throughline.is-enhanced .step {
     position: absolute;
     inset: 0;
     height: 100%;
@@ -569,14 +569,14 @@
     transition: opacity 480ms var(--ease-soft), transform 640ms var(--ease), visibility 480ms;
   }
 
-  .handoff.is-enhanced .step.is-active {
+  .throughline.is-enhanced .step.is-active {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
     pointer-events: auto;
   }
 
-  .handoff.is-enhanced .step.is-past {
+  .throughline.is-enhanced .step.is-past {
     transform: translateY(-1.75rem);
   }
 
@@ -1318,7 +1318,7 @@
       row-gap: clamp(1.25rem, 3vh, 2rem);
     }
 
-    .handoff.is-enhanced .handoff-seam {
+    .throughline.is-enhanced .throughline-seam {
       display: none;
     }
 
@@ -1340,27 +1340,27 @@
   }
 
   @media (max-width: 720px) {
-    .handoff-track {
+    .throughline-track {
       padding-block: 4.25rem;
     }
 
-    .handoff.is-enhanced .handoff-pin {
+    .throughline.is-enhanced .throughline-pin {
       padding-top: calc(var(--header-h) + 0.9rem);
       padding-bottom: 1rem;
       gap: 0.6rem;
     }
 
-    .handoff-head {
+    .throughline-head {
       align-items: flex-start;
       gap: 0.35rem 1rem;
     }
 
-    .handoff-label {
+    .throughline-label {
       margin-bottom: 0.35rem;
       font-size: 0.75rem;
     }
 
-    .handoff-title {
+    .throughline-title {
       font-size: clamp(1.45rem, 6.4vw, 1.8rem);
       max-width: 21ch;
     }
@@ -1651,7 +1651,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .handoff.is-enhanced .step {
+    .throughline.is-enhanced .step {
       transition: none;
     }
   }
