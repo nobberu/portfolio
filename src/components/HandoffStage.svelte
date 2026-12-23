@@ -1,0 +1,1658 @@
+<script lang="ts">
+  import { onMount } from "svelte";
+
+  type Phase = 0 | 1 | 2;
+
+  type Resident = {
+    id: string;
+    initial: string;
+    name: string;
+    meta: string;
+    note: string;
+    risk: "steady" | "priority";
+    riskLabel: string;
+    actionLabel: string;
+    actionDone: string;
+    doneLabel: string;
+    done: boolean;
+  };
+
+  const starterResidents: Resident[] = [
+    {
+      id: "soepardi",
+      initial: "S",
+      name: "Mbah Soepardi",
+      meta: "76 tahun · RT 01 / RW 10",
+      note: "Balasan pagi: “Sudah sarapan, obat sudah diminum.”",
+      risk: "steady",
+      riskLabel: "Stabil",
+      actionLabel: "Tandai sudah disapa",
+      actionDone: "Sudah disapa",
+      doneLabel: "Sapaan selesai",
+      done: false,
+    },
+    {
+      id: "kartowijoyo",
+      initial: "K",
+      name: "Mbah Kartowijoyo",
+      meta: "82 tahun · RT 01 / RW 10",
+      note: "Belum ada balasan. Tirah baring — jadwalkan kunjungan tetangga.",
+      risk: "priority",
+      riskLabel: "Prioritas",
+      actionLabel: "Tugaskan relawan",
+      actionDone: "Relawan ditugaskan",
+      doneLabel: "Kunjungan aktif",
+      done: false,
+    },
+  ];
+
+  let residents = $state<Resident[]>(structuredClone(starterResidents));
+  let phase = $state<Phase>(0);
+  let enhanced = $state(false);
+  let track: HTMLElement | undefined = $state();
+
+  let raf = 0;
+
+  const doneCount = $derived(residents.filter((resident) => resident.done).length);
+  const changed = $derived(doneCount > 0);
+  const announcement = $derived(
+    residents
+      .map((resident) => `${resident.name}: ${resident.done ? resident.doneLabel : "belum ditindaklanjuti"}`)
+      .join(". "),
+  );
+
+  const steps: { id: Phase; label: string }[] = [
+    { id: 0, label: "Notes" },
+    { id: 1, label: "Build" },
+    { id: 2, label: "Live" },
+  ];
+
+  function toggleResident(id: string) {
+    residents = residents.map((resident) =>
+      resident.id === id ? { ...resident, done: !resident.done } : resident,
+    );
+  }
+
+  function resetDemo() {
+    residents = structuredClone(starterResidents);
+  }
+
+  function canEnhance() {
+    const motionOK = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+    const roomy = window.innerWidth >= 980 ? window.innerHeight >= 560 : window.innerHeight >= 720;
+    return motionOK && roomy;
+  }
+
+  function updateFromScroll() {
+    raf = 0;
+    if (!enhanced || !track) return;
+    const rect = track.getBoundingClientRect();
+    const distance = Math.max(1, track.offsetHeight - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, -rect.top / distance));
+    track.style.setProperty("--progress", progress.toFixed(4));
+    const next: Phase = progress < 0.34 ? 0 : progress < 0.68 ? 1 : 2;
+    if (next !== phase) phase = next;
+  }
+
+  function onScroll() {
+    if (!raf) raf = requestAnimationFrame(updateFromScroll);
+  }
+
+  function applyMode() {
+    const next = canEnhance();
+    if (next === enhanced) return;
+    enhanced = next;
+    if (!track) return;
+    if (enhanced) {
+      requestAnimationFrame(updateFromScroll);
+    } else {
+      track.style.removeProperty("--progress");
+      phase = 0;
+    }
+  }
+
+  function goToPhase(target: Phase) {
+    if (!enhanced || !track) {
+      phase = target;
+      return;
+    }
+    const distance = track.offsetHeight - window.innerHeight;
+    const start = window.scrollY + track.getBoundingClientRect().top;
+    const ratio = target === 0 ? 0.04 : target === 1 ? 0.5 : 0.94;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: start + distance * ratio, behavior: reduce ? "auto" : "smooth" });
+  }
+
+  onMount(() => {
+    applyMode();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", applyMode);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", applyMode);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  });
+</script>
+
+<section
+  id="handoff"
+  class:is-enhanced={enhanced}
+  class="handoff"
+  data-scene="display"
+  data-signature="handoff"
+  data-header-dark
+  aria-labelledby="handoff-title"
+>
+  <div class="handoff-track" bind:this={track}>
+    <div class="handoff-pin">
+      <span class="handoff-seam" aria-hidden="true"></span>
+
+      <header class="handoff-head">
+        <div>
+          <p class="handoff-label">The handoff</p>
+          <h2 id="handoff-title" class="handoff-title">From notes to a living interface.</h2>
+        </div>
+
+        {#if enhanced}
+          <nav class="phase-nav" aria-label="Handoff phases">
+            {#each steps as step (step.id)}
+              <button
+                type="button"
+                class="phase-btn"
+                aria-current={phase === step.id ? "step" : undefined}
+                aria-label={`Jump to phase ${step.id + 1}: ${step.label}`}
+                onclick={() => goToPhase(step.id)}
+              >
+                {step.label}
+              </button>
+            {/each}
+          </nav>
+        {/if}
+      </header>
+
+      <div class="handoff-viewport">
+        <!-- Phase 1: design notes -->
+        <article
+          class="step"
+          class:is-active={phase === 0}
+          class:is-past={phase > 0}
+          aria-hidden={enhanced && phase !== 0 ? "true" : undefined}
+          inert={enhanced && phase !== 0 ? true : undefined}
+        >
+          <div class="step-copy">
+            <p class="step-kicker">Phase one</p>
+            <h3 class="step-title">Start with what matters.</h3>
+            <p class="step-text">
+              Before a component, we write down what the interface has to do: who needs attention first, what a
+              check-in feels like, and where this handoff could go wrong.
+            </p>
+            <p class="step-note">The brief for Kabarin's morning dashboard — two residents, two next steps.</p>
+          </div>
+
+          <div class="step-visual">
+            <div class="board board--notes" aria-hidden="true">
+              <div class="board-bar">
+                <span>Kabarin — dashboard notes</span>
+                <span class="board-bar__dot"></span>
+              </div>
+
+              <div class="sketch">
+                <div class="sketch-side">
+                  <span class="sk-mark">k.</span>
+                  <span class="sk-bar w90"></span>
+                  <span class="sk-bar w70"></span>
+                  <span class="sk-bar w80"></span>
+                  <span class="sk-bar w60"></span>
+                </div>
+                <div class="sketch-main">
+                  <div class="sk-top">
+                    <span class="sk-chip">Sapaan pagi</span>
+                    <span class="sk-dots"><i></i><i></i><i></i></span>
+                  </div>
+                  <div class="sk-card">
+                    <span class="sk-avatar"></span>
+                    <span class="sk-lines"><i class="w70"></i><i class="w45"></i></span>
+                    <span class="sk-pill"></span>
+                  </div>
+                  <div class="sk-card sk-card--alert">
+                    <span class="sk-avatar"></span>
+                    <span class="sk-lines"><i class="w60"></i><i class="w40"></i></span>
+                    <span class="sk-pill sk-pill--fill"></span>
+                  </div>
+                  <div class="sk-flow">
+                    <span>reply</span>
+                    <i></i>
+                    <span>triage</span>
+                    <i></i>
+                    <span>escalate?</span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="sticky sticky--peach">Who needs attention first?</p>
+              <p class="sticky sticky--peri">One-tap daily check-in</p>
+              <p class="sticky sticky--paper">Escalate with context, not noise</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Phase 2: build -->
+        <article
+          class="step"
+          class:is-active={phase === 1}
+          class:is-past={phase > 1}
+          aria-hidden={enhanced && phase !== 1 ? "true" : undefined}
+          inert={enhanced && phase !== 1 ? true : undefined}
+        >
+          <div class="step-copy">
+            <p class="step-kicker">Phase two</p>
+            <h3 class="step-title">Give every decision a name.</h3>
+            <p class="step-text">
+              Notes become tokens and components: semantic colour, spacing and type, wired into accessible markup.
+              The build can now be checked, not guessed.
+            </p>
+            <p class="step-note">Real tokens and logic from Kabarin's interface foundations.</p>
+          </div>
+
+          <div class="step-visual">
+            <div class="board board--build" aria-hidden="true">
+              <div class="code-pane">
+                <div class="pane-bar">
+                  <span class="pane-dots"><i></i><i></i><i></i></span>
+                  <span class="pane-name">tokens.css</span>
+                </div>
+                <pre class="code"><span class="c-sel">:root</span> &#123;
+  <span class="c-key">--primary</span>: <span class="c-val">#323a8a</span>;
+  <span class="c-key">--surface-low</span>: <span class="c-val">#f3f4f8</span>;
+  <span class="c-key">--periwinkle</span>: <span class="c-val">#e3e5f6</span>;
+  <span class="c-key">--peach</span>: <span class="c-val">#fce4cf</span>;
+  <span class="c-key">--rose</span>: <span class="c-val">#fadada</span>;
+  <span class="c-key">--radius</span>: <span class="c-val">12px</span>;
+&#125;
+
+<span class="c-cmt">// risk-score-card.svelte</span>
+<span class="c-key">let</span> tone = <span class="c-fn">$derived</span>(
+  score &gt;= <span class="c-val">70</span> ? <span class="c-str">"high"</span> :
+  score &gt;= <span class="c-val">40</span> ? <span class="c-str">"watch"</span> : <span class="c-str">"steady"</span>
+);</pre>
+              </div>
+
+              <div class="inspect-pane">
+                <div class="inspect-head">
+                  <span class="inspect-title">Inspect</span>
+                  <span class="inspect-chip">risk-score</span>
+                </div>
+
+                <div class="swatch-list">
+                  <div class="swatch"><i style="background:#323a8a"></i><span>Primary</span><code>#323A8A</code></div>
+                  <div class="swatch"><i style="background:#e3e5f6"></i><span>Periwinkle</span><code>#E3E5F6</code></div>
+                  <div class="swatch"><i style="background:#fce4cf"></i><span>Peach</span><code>#FCE4CF</code></div>
+                  <div class="swatch"><i style="background:#fadada"></i><span>Rose</span><code>#FADADA</code></div>
+                </div>
+
+                <div class="specimen">
+                  <p class="specimen-kicker">Display / 22</p>
+                  <p class="specimen-type">Halo, Kader</p>
+                  <p class="specimen-body">Pantauan harian warga lansia binaan.</p>
+                </div>
+
+                <div class="space-row">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Phase 3: live -->
+        <article
+          class="step"
+          class:is-active={phase === 2}
+          aria-hidden={enhanced && phase !== 2 ? "true" : undefined}
+          inert={enhanced && phase !== 2 ? true : undefined}
+        >
+          <div class="step-copy">
+            <p class="step-kicker">Phase three</p>
+            <h3 class="step-title">Then let people use it.</h3>
+            <p class="step-text">
+              The same notes and tokens are now a working interface. Mark a morning check-in done or send a
+              volunteer to knock — the state and copy respond.
+            </p>
+            <div class="step-meta">
+              <p class="step-note">Live component · sample residents, no backend. Resets on reload.</p>
+              {#if changed}
+                <button type="button" class="reset-btn" onclick={resetDemo}>Reset demo</button>
+              {/if}
+            </div>
+          </div>
+
+          <div class="step-visual">
+            <div class="live-board">
+              <div class="live-head">
+                <div>
+                  <p class="live-kicker">Kabarin · RT 01 / RW 10</p>
+                  <h4 class="live-title">Sapaan pagi</h4>
+                </div>
+                <p class="live-count"><strong>{doneCount}</strong> dari 2 tindak lanjut</p>
+              </div>
+
+              <div class="residents">
+                {#each residents as resident (resident.id)}
+                  <div class="resident" class:resident--done={resident.done}>
+                    <div class="res-head">
+                      <div class="res-id">
+                        <span class="res-avatar" class:res-avatar--priority={resident.risk === "priority"}>
+                          {resident.initial}
+                        </span>
+                        <div>
+                          <p class="res-name">{resident.name}</p>
+                          <p class="res-meta">{resident.meta}</p>
+                        </div>
+                      </div>
+                      <div class="res-pills">
+                        <span class="pill" class:pill--priority={resident.risk === "priority"}>{resident.riskLabel}</span>
+                        {#if resident.done}
+                          <span class="pill pill--done">{resident.doneLabel}</span>
+                        {/if}
+                      </div>
+                    </div>
+
+                    <div class="res-body">
+                      <p class="res-note">{resident.note}</p>
+                      <button
+                        type="button"
+                        class="res-action"
+                        class:res-action--done={resident.done}
+                        aria-pressed={resident.done}
+                        onclick={() => toggleResident(resident.id)}
+                      >
+                        {#if resident.done}
+                          <span class="tick" aria-hidden="true">✓</span> {resident.actionDone}
+                        {:else}
+                          {resident.actionLabel}
+                        {/if}
+                      </button>
+                    </div>
+                  </div>
+                {/each}
+              </div>
+
+              <div class="live-foot" aria-hidden="true">
+                <span>Balasan WhatsApp</span>
+                <i></i>
+                <span>Triase AI</span>
+                <i></i>
+                <span>Eskalasi bertingkat</span>
+              </div>
+
+              <p class="sr-only" aria-live="polite">{announcement}</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .handoff {
+    position: relative;
+    background:
+      radial-gradient(120% 90% at 86% 4%, rgba(255, 255, 255, 0.1), transparent 58%),
+      var(--ultra);
+    color: var(--paper);
+    isolation: isolate;
+  }
+
+  .handoff-track {
+    position: relative;
+    padding-block: clamp(4.5rem, 8vw, 7rem);
+  }
+
+  .handoff-pin {
+    position: relative;
+    width: min(100% - (var(--gutter) * 2), var(--max));
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .handoff-seam {
+    display: none;
+  }
+
+  .handoff.is-enhanced .handoff-track {
+    height: 300vh;
+    height: 300svh;
+    padding-block: 0;
+  }
+
+  .handoff.is-enhanced .handoff-pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    padding-top: calc(var(--header-h) + clamp(1rem, 2.6vh, 1.9rem));
+    padding-bottom: clamp(1rem, 2.6vh, 2rem);
+    gap: clamp(0.8rem, 1.8vh, 1.4rem);
+  }
+
+  .handoff.is-enhanced .handoff-seam {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 36.2%;
+    width: 1px;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(244, 242, 236, 0.2) 10%,
+      rgba(244, 242, 236, 0.2) 92%,
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  .handoff.is-enhanced .handoff-seam::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--header-h) + 1.4rem);
+    left: -3px;
+    width: 7px;
+    height: 7px;
+    background: var(--paper);
+  }
+
+  .handoff-head {
+    position: relative;
+    z-index: 2;
+    flex: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem 2rem;
+    flex-wrap: wrap;
+  }
+
+  .handoff-label {
+    margin-bottom: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 550;
+    letter-spacing: 0.015em;
+    color: rgba(244, 242, 236, 0.7);
+  }
+
+  .handoff-title {
+    max-width: 18ch;
+    font-size: clamp(1.8rem, 3.3vw, 3.1rem);
+    line-height: 0.98;
+    letter-spacing: -0.052em;
+    font-weight: 600;
+    color: var(--paper);
+  }
+
+  .phase-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.4vw, 2rem);
+    padding-bottom: 0.2rem;
+  }
+
+  .phase-btn {
+    position: relative;
+    min-height: 2.75rem;
+    padding: 0.5rem 0;
+    font-size: 0.875rem;
+    font-weight: 550;
+    letter-spacing: -0.005em;
+    color: rgba(244, 242, 236, 0.58);
+    transition: color 240ms var(--ease-soft);
+  }
+
+  .phase-btn::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.45rem;
+    height: 2px;
+    background: var(--paper);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 440ms var(--ease);
+  }
+
+  .phase-btn:hover {
+    color: rgba(244, 242, 236, 0.9);
+  }
+
+  .phase-btn[aria-current="step"] {
+    color: #fff;
+  }
+
+  .phase-btn[aria-current="step"]::after {
+    transform: scaleX(1);
+  }
+
+  .handoff-viewport {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(4rem, 7vw, 6rem);
+  }
+
+  .step {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.64fr) minmax(0, 1.36fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+
+  .handoff.is-enhanced .handoff-viewport {
+    display: block;
+  }
+
+  .handoff.is-enhanced .step {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(1.75rem);
+    pointer-events: none;
+    transition: opacity 480ms var(--ease-soft), transform 640ms var(--ease), visibility 480ms;
+  }
+
+  .handoff.is-enhanced .step.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .handoff.is-enhanced .step.is-past {
+    transform: translateY(-1.75rem);
+  }
+
+  .step-copy {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+  }
+
+  .step-kicker {
+    margin-bottom: 0.85rem;
+    font-size: 0.8125rem;
+    font-weight: 550;
+    letter-spacing: 0.01em;
+    color: rgba(244, 242, 236, 0.62);
+  }
+
+  .step-title {
+    font-size: clamp(1.85rem, 2.8vw, 2.85rem);
+    line-height: 0.98;
+    letter-spacing: -0.052em;
+    font-weight: 600;
+    color: var(--paper);
+    max-width: 12ch;
+  }
+
+  .step-text {
+    margin-top: 1.15rem;
+    font-size: clamp(0.98rem, 1.12vw, 1.075rem);
+    line-height: 1.52;
+    color: rgba(244, 242, 236, 0.82);
+    max-width: 34ch;
+  }
+
+  .step-note {
+    margin-top: 1.1rem;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: rgba(244, 242, 236, 0.6);
+    max-width: 34ch;
+  }
+
+  .step-visual {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .board {
+    width: 100%;
+    height: clamp(25rem, 56svh, 34rem);
+    border-radius: clamp(1.1rem, 1.8vw, 1.65rem);
+    overflow: hidden;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.26);
+  }
+
+  /* Notes board */
+  .board--notes {
+    position: relative;
+    padding: clamp(1rem, 2vw, 1.75rem);
+    background-color: #f4f2ec;
+    background-image: radial-gradient(rgba(15, 15, 14, 0.14) 1px, transparent 1.2px);
+    background-size: 18px 18px;
+    color: var(--ink);
+  }
+
+  .board-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: rgba(15, 15, 14, 0.62);
+  }
+
+  .board-bar__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--ultra);
+  }
+
+  .sketch {
+    position: absolute;
+    left: 6%;
+    right: 9%;
+    top: 12%;
+    bottom: 9%;
+    display: flex;
+    gap: 0;
+    background: #fbfaf6;
+    border: 1.5px solid rgba(15, 15, 14, 0.78);
+    border-radius: 1rem;
+    box-shadow: 0 16px 36px rgba(15, 15, 14, 0.12);
+    transform: rotate(-1.1deg);
+    overflow: hidden;
+  }
+
+  .sketch-side {
+    width: 21%;
+    flex: none;
+    padding: 1.1rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    background: rgba(227, 229, 246, 0.55);
+    border-right: 1.5px solid rgba(15, 15, 14, 0.78);
+  }
+
+  .sk-mark {
+    align-self: flex-start;
+    width: 1.75rem;
+    height: 1.75rem;
+    display: grid;
+    place-items: center;
+    margin-bottom: 0.5rem;
+    border-radius: 0.5rem;
+    background: #323a8a;
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .sk-bar {
+    display: block;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: rgba(15, 15, 14, 0.18);
+  }
+
+  .w40 { width: 40%; }
+  .w45 { width: 45%; }
+  .w60 { width: 60%; }
+  .w70 { width: 70%; }
+  .w80 { width: 80%; }
+  .w90 { width: 90%; }
+
+  .sketch-main {
+    flex: 1;
+    min-width: 0;
+    padding: 1.1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .sk-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .sk-chip {
+    padding: 0.32rem 0.7rem;
+    border-radius: 999px;
+    background: #e3e5f6;
+    color: #1d266e;
+    font-size: 0.72rem;
+    font-weight: 650;
+    line-height: 1.1;
+  }
+
+  .sk-dots {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .sk-dots i {
+    width: 0.36rem;
+    height: 0.36rem;
+    border-radius: 50%;
+    background: rgba(15, 15, 14, 0.3);
+  }
+
+  .sk-card {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.65rem 0.75rem;
+    border: 1.5px solid rgba(15, 15, 14, 0.62);
+    border-radius: 0.7rem;
+    background: #fff;
+  }
+
+  .sk-card--alert {
+    background: #fff8f1;
+    border-color: #994703;
+  }
+
+  .sk-avatar {
+    width: 1.7rem;
+    height: 1.7rem;
+    flex: none;
+    border-radius: 50%;
+    border: 1.5px solid rgba(15, 15, 14, 0.55);
+    background: #f4f2ec;
+  }
+
+  .sk-card--alert .sk-avatar {
+    background: #fadada;
+    border-color: #8e2222;
+  }
+
+  .sk-lines {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+  }
+
+  .sk-lines i {
+    display: block;
+    height: 0.34rem;
+    border-radius: 999px;
+    background: rgba(15, 15, 14, 0.25);
+  }
+
+  .sk-pill {
+    width: 3.6rem;
+    height: 1.4rem;
+    flex: none;
+    border-radius: 999px;
+    border: 1.5px solid rgba(15, 15, 14, 0.55);
+  }
+
+  .sk-pill--fill {
+    background: #fce4cf;
+    border-color: #994703;
+  }
+
+  .sk-flow {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: rgba(15, 15, 14, 0.62);
+    white-space: nowrap;
+  }
+
+  .sk-flow span {
+    padding: 0.25rem 0.45rem;
+    border: 1px dashed rgba(15, 15, 14, 0.45);
+    border-radius: 0.4rem;
+  }
+
+  .sk-flow i {
+    width: 0.9rem;
+    height: 1.5px;
+    background: rgba(15, 15, 14, 0.45);
+  }
+
+  .sticky {
+    position: absolute;
+    z-index: 2;
+    padding: 0.85rem 1rem;
+    border-radius: 0.45rem;
+    font-size: 0.8725rem;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    box-shadow: 0 12px 26px rgba(15, 15, 14, 0.16);
+  }
+
+  .sticky--peach {
+    top: 13%;
+    right: 3.5%;
+    width: min(38%, 13rem);
+    background: #fce4cf;
+    color: #4a2609;
+    transform: rotate(2.6deg);
+  }
+
+  .sticky--peri {
+    left: 4%;
+    bottom: 9%;
+    width: min(35%, 12rem);
+    background: #e3e5f6;
+    color: #1d266e;
+    transform: rotate(-3deg);
+  }
+
+  .sticky--paper {
+    right: 4%;
+    bottom: 6%;
+    width: min(38%, 13.5rem);
+    background: #fffdf7;
+    color: var(--ink);
+    transform: rotate(1.7deg);
+  }
+
+  /* Build board */
+  .board--build {
+    display: flex;
+    background: #0f1018;
+    color: #f4f2ec;
+  }
+
+  .code-pane {
+    flex: 1.18;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: #0f1018;
+  }
+
+  .pane-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.95rem 1.15rem;
+    border-bottom: 1px solid rgba(244, 242, 236, 0.1);
+    font-size: 0.75rem;
+    color: rgba(244, 242, 236, 0.55);
+  }
+
+  .pane-dots {
+    display: flex;
+    gap: 0.28rem;
+  }
+
+  .pane-dots i {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: rgba(244, 242, 236, 0.26);
+  }
+
+  .pane-name {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.01em;
+  }
+
+  .code {
+    flex: 1;
+    margin: 0;
+    padding: clamp(0.9rem, 2vw, 1.35rem) clamp(0.9rem, 1.8vw, 1.5rem) 1.2rem;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: clamp(0.72rem, 1.02vw, 0.845rem);
+    line-height: 1.66;
+    color: #f4f2ec;
+    white-space: pre;
+    tab-size: 2;
+  }
+
+  .c-sel { color: #fff; font-weight: 600; }
+  .c-key { color: #c6ccff; }
+  .c-val { color: #fbd6b8; }
+  .c-fn { color: #b9c6ff; }
+  .c-str { color: #f7c7c7; }
+  .c-cmt { color: rgba(244, 242, 236, 0.38); }
+
+  .inspect-pane {
+    flex: 0.9;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.7rem, 1.5vh, 1rem);
+    padding: clamp(1rem, 1.7vw, 1.45rem);
+    background: #f4f2ec;
+    color: var(--ink);
+  }
+
+  .inspect-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .inspect-title {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .inspect-chip {
+    padding: 0.3rem 0.55rem;
+    border-radius: 999px;
+    background: #e3e5f6;
+    color: #1d266e;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    line-height: 1.1;
+  }
+
+  .swatch-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem 0.75rem;
+  }
+
+  .swatch {
+    display: grid;
+    grid-template-columns: 0.7rem minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0.45rem;
+    font-size: 0.71rem;
+    line-height: 1.2;
+    color: var(--ink-soft);
+  }
+
+  .swatch i {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(15, 15, 14, 0.14);
+    grid-row: span 2;
+  }
+
+  .swatch span {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .swatch code {
+    font-family: var(--font-mono);
+    font-size: 0.655rem;
+    color: var(--muted);
+  }
+
+  .specimen {
+    margin-top: 0.1rem;
+    padding-top: clamp(0.65rem, 1.2vh, 0.9rem);
+    border-top: 1px solid rgba(15, 15, 14, 0.12);
+  }
+
+  .specimen-kicker {
+    font-size: 0.7rem;
+    font-weight: 550;
+    color: var(--muted);
+  }
+
+  .specimen-type {
+    margin-top: 0.3rem;
+    font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    color: #323a8a;
+  }
+
+  .specimen-body {
+    margin-top: 0.45rem;
+    font-size: 0.76rem;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+
+  .space-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.35rem;
+    margin-top: auto;
+  }
+
+  .space-row span {
+    height: 0.34rem;
+    border-radius: 999px;
+    background: rgba(15, 15, 14, 0.18);
+  }
+
+  .space-row span:nth-child(1) { width: 0.34rem; height: 0.34rem; border-radius: 50%; }
+  .space-row span:nth-child(2) { width: 0.62rem; }
+  .space-row span:nth-child(3) { width: 1rem; }
+  .space-row span:nth-child(4) { width: 1.45rem; }
+  .space-row span:nth-child(5) { width: 2.1rem; }
+
+  /* Live board */
+  .live-board {
+    width: 100%;
+    padding: clamp(1rem, 2vw, 1.6rem);
+    border-radius: clamp(1.1rem, 1.8vw, 1.65rem);
+    background: #fffdf9;
+    color: var(--ink);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.26);
+  }
+
+  .live-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0.75rem 1.25rem;
+    flex-wrap: wrap;
+    margin-bottom: clamp(0.75rem, 1.6vh, 1.1rem);
+  }
+
+  .live-kicker {
+    margin-bottom: 0.3rem;
+    font-size: 0.75rem;
+    font-weight: 550;
+    color: var(--muted);
+  }
+
+  .live-title {
+    font-size: clamp(1.55rem, 2.1vw, 2rem);
+    line-height: 1;
+    font-weight: 650;
+    letter-spacing: -0.05em;
+    color: var(--ink);
+  }
+
+  .live-count {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .live-count strong {
+    font-weight: 650;
+    color: var(--ultra);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .residents {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.55rem, 1.2vh, 0.75rem);
+  }
+
+  .resident {
+    padding: clamp(0.8rem, 1.5vw, 1.1rem);
+    border-radius: 1rem;
+    background: #f3f4f8;
+    transition: background-color 320ms var(--ease-soft);
+  }
+
+  .resident--done {
+    background: #ebf3ee;
+  }
+
+  .res-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.65rem 1rem;
+    flex-wrap: wrap;
+  }
+
+  .res-id {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+
+  .res-avatar {
+    width: 2.45rem;
+    height: 2.45rem;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #dfe2f6;
+    color: #283080;
+    font-size: 0.95rem;
+    font-weight: 650;
+    line-height: 1;
+  }
+
+  .res-avatar--priority {
+    background: #fadada;
+    color: #7a1717;
+  }
+
+  .res-name {
+    font-size: 1rem;
+    line-height: 1.15;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .res-meta {
+    margin-top: 0.15rem;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    color: var(--muted);
+  }
+
+  .res-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.55rem;
+    border-radius: 999px;
+    background: #dcecdf;
+    color: #14532d;
+    font-size: 0.72rem;
+    font-weight: 650;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .pill--priority {
+    background: #fadada;
+    color: #7a1717;
+  }
+
+  .pill--done {
+    background: #e3e5f6;
+    color: #232a6b;
+  }
+
+  .res-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    margin-top: 0.7rem;
+  }
+
+  .res-note {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.845rem;
+    line-height: 1.42;
+    color: var(--ink-soft);
+  }
+
+  .res-action {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 2.6rem;
+    padding: 0.58rem 1rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: -0.008em;
+    line-height: 1.15;
+    white-space: nowrap;
+    transition: background-color 240ms var(--ease-soft), color 240ms var(--ease-soft),
+      box-shadow 240ms var(--ease-soft);
+  }
+
+  .res-action:hover {
+    background: var(--ultra);
+    color: #fff;
+  }
+
+  .res-action--done {
+    background: transparent;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1.5px rgba(15, 15, 14, 0.28);
+  }
+
+  .res-action--done:hover {
+    background: rgba(15, 15, 14, 0.07);
+    color: var(--ink);
+  }
+
+  .tick {
+    color: #1b6e3d;
+    font-weight: 700;
+  }
+
+  .live-foot {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: clamp(0.75rem, 1.5vh, 1rem);
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(15, 15, 14, 0.12);
+    font-size: 0.72rem;
+    font-weight: 550;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .live-foot i {
+    width: 1rem;
+    height: 1.5px;
+    flex: none;
+    background: rgba(15, 15, 14, 0.28);
+  }
+
+  .step-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .reset-btn {
+    min-height: 2.5rem;
+    margin-left: -0.25rem;
+    padding: 0.35rem 0.55rem;
+    border-radius: 0.4rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--paper);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(244, 242, 236, 0.45);
+    transition: color 220ms var(--ease-soft);
+  }
+
+  .reset-btn:hover {
+    color: #fff;
+    text-decoration-color: #fff;
+  }
+
+  @media (max-width: 1100px) {
+    .res-body {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.6rem;
+    }
+
+    .res-action {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .step {
+      grid-template-columns: 1fr;
+      row-gap: clamp(1.25rem, 3vh, 2rem);
+    }
+
+    .handoff.is-enhanced .handoff-seam {
+      display: none;
+    }
+
+    .step-title {
+      max-width: 16ch;
+    }
+
+    .step-text {
+      max-width: 40ch;
+    }
+
+    .board {
+      height: clamp(20rem, 48svh, 26rem);
+    }
+
+    .step-visual {
+      justify-content: flex-start;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .handoff-track {
+      padding-block: 4.25rem;
+    }
+
+    .handoff.is-enhanced .handoff-pin {
+      padding-top: calc(var(--header-h) + 0.9rem);
+      padding-bottom: 1rem;
+      gap: 0.6rem;
+    }
+
+    .handoff-head {
+      align-items: flex-start;
+      gap: 0.35rem 1rem;
+    }
+
+    .handoff-label {
+      margin-bottom: 0.35rem;
+      font-size: 0.75rem;
+    }
+
+    .handoff-title {
+      font-size: clamp(1.45rem, 6.4vw, 1.8rem);
+      max-width: 21ch;
+    }
+
+    .phase-nav {
+      gap: 1rem;
+      padding-bottom: 0;
+    }
+
+    .phase-btn {
+      font-size: 0.78rem;
+      min-height: 2.25rem;
+    }
+
+    .phase-btn::after {
+      bottom: 0.25rem;
+    }
+
+    .step-kicker {
+      margin-bottom: 0.5rem;
+      font-size: 0.75rem;
+    }
+
+    .step-title {
+      font-size: clamp(1.5rem, 6.6vw, 1.95rem);
+      max-width: 18ch;
+    }
+
+    .step-text {
+      margin-top: 0.65rem;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      max-width: none;
+    }
+
+    .step-note {
+      margin-top: 0.6rem;
+      font-size: 0.75rem;
+      max-width: none;
+    }
+
+    .step-meta {
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.15rem 0.65rem;
+    }
+
+    .step-meta .step-note {
+      margin-top: 0;
+    }
+
+    .reset-btn {
+      min-height: 2.25rem;
+      margin-left: 0;
+      padding: 0.25rem 0.15rem;
+    }
+
+    .board {
+      height: clamp(19rem, 46svh, 25rem);
+      border-radius: 1.1rem;
+    }
+
+    .board--live {
+      height: auto;
+    }
+
+    .sketch {
+      left: 4%;
+      right: 4%;
+      top: 11%;
+      bottom: 8%;
+      transform: rotate(-0.8deg);
+    }
+
+    .sketch-side {
+      width: 18%;
+      padding: 0.75rem 0.55rem;
+    }
+
+    .sketch-main {
+      padding: 0.7rem 0.65rem;
+      gap: 0.5rem;
+    }
+
+    .sk-card {
+      padding: 0.45rem 0.5rem;
+      gap: 0.45rem;
+    }
+
+    .sk-avatar {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    .sk-pill {
+      width: 2.4rem;
+      height: 1.1rem;
+    }
+
+    .sk-flow {
+      font-size: 0.6rem;
+      gap: 0.25rem;
+    }
+
+    .sk-flow span:last-child {
+      display: none;
+    }
+
+    .sk-flow i:last-of-type {
+      display: none;
+    }
+
+    .sticky {
+      padding: 0.55rem 0.65rem;
+      font-size: 0.72rem;
+      line-height: 1.18;
+    }
+
+    .sticky--peach {
+      top: 12%;
+      right: 3%;
+      width: 42%;
+    }
+
+    .sticky--peri {
+      left: 3%;
+      bottom: 7%;
+      width: 40%;
+    }
+
+    .sticky--paper {
+      right: 3%;
+      bottom: 4%;
+      width: 38%;
+    }
+
+    .board--build {
+      flex-direction: column;
+    }
+
+    .code-pane {
+      flex: 1.12;
+    }
+
+    .pane-bar {
+      padding: 0.55rem 0.85rem;
+    }
+
+    .code {
+      padding: 0.7rem 0.85rem 0.75rem;
+      font-size: 0.68rem;
+      line-height: 1.48;
+    }
+
+    .inspect-pane {
+      flex: 0.88;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      grid-template-rows: auto 1fr;
+      gap: 0.5rem 0.85rem;
+      padding: 0.75rem 0.85rem;
+    }
+
+    .inspect-head {
+      grid-column: 1 / -1;
+      margin-bottom: -0.15rem;
+    }
+
+    .inspect-title {
+      font-size: 0.72rem;
+    }
+
+    .inspect-chip {
+      font-size: 0.58rem;
+      padding: 0.22rem 0.45rem;
+    }
+
+    .swatch-list {
+      grid-template-columns: 1fr;
+      gap: 0.28rem;
+    }
+
+    .swatch {
+      grid-template-columns: 0.55rem minmax(0, 1fr) auto;
+      column-gap: 0.35rem;
+      font-size: 0.64rem;
+    }
+
+    .swatch i {
+      width: 0.55rem;
+      height: 0.55rem;
+      grid-row: auto;
+    }
+
+    .swatch code {
+      font-size: 0.56rem;
+    }
+
+    .specimen {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .specimen-kicker {
+      font-size: 0.6rem;
+    }
+
+    .specimen-type {
+      font-size: 1.05rem;
+    }
+
+    .specimen-body {
+      font-size: 0.64rem;
+      margin-top: 0.25rem;
+    }
+
+    .space-row {
+      display: none;
+    }
+
+    .live-board {
+      padding: 0.85rem;
+      border-radius: 1.1rem;
+    }
+
+    .live-head {
+      align-items: center;
+      margin-bottom: 0.65rem;
+    }
+
+    .live-kicker {
+      display: none;
+    }
+
+    .live-title {
+      font-size: 1.45rem;
+    }
+
+    .live-count {
+      font-size: 0.75rem;
+    }
+
+    .resident {
+      padding: 0.7rem 0.75rem;
+      border-radius: 0.9rem;
+    }
+
+    .res-avatar {
+      width: 2.1rem;
+      height: 2.1rem;
+      font-size: 0.85rem;
+    }
+
+    .res-name {
+      font-size: 0.92rem;
+    }
+
+    .res-meta {
+      font-size: 0.7rem;
+    }
+
+    .pill {
+      font-size: 0.67rem;
+      padding: 0.24rem 0.45rem;
+    }
+
+    .res-body {
+      margin-top: 0.55rem;
+      gap: 0.55rem;
+    }
+
+    .res-note {
+      font-size: 0.79rem;
+      line-height: 1.38;
+    }
+
+    .res-action {
+      min-height: 2.5rem;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.78rem;
+    }
+
+    .live-foot {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .handoff.is-enhanced .step {
+      transition: none;
+    }
+  }
+</style>

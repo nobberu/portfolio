@@ -1,0 +1,179 @@
+---
+const pathname = Astro.url.pathname;
+const isHome = pathname === "/" || pathname === "";
+const isWork = pathname.startsWith("/work");
+const sectionHref = (hash: string) => (isHome ? hash : `/${hash}`);
+---
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/" aria-label="Nobbel Kaisar Bhumi — home">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span>Nobbel K. Bhumi</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/work/" class="site-nav__link" aria-current={isWork ? "page" : undefined}>Work</a>
+      <a href={sectionHref("#handoff")} class="site-nav__link site-nav__link--optional">Handoff</a>
+      <a href={sectionHref("#about")} class="site-nav__link site-nav__link--optional">About</a>
+      <a href={sectionHref("#contact")} class="site-nav__link">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  document.addEventListener("DOMContentLoaded", () => {
+    const header = document.querySelector(".site-header");
+    const targets = document.querySelectorAll("[data-header-dark]");
+    if (!header || !targets.length || !("IntersectionObserver" in window)) return;
+    const active = new Set();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) active.add(entry.target);
+          else active.delete(entry.target);
+        }
+        header.classList.toggle("site-header--dark", active.size > 0);
+      },
+      { rootMargin: "0px 0px -90% 0px", threshold: 0 },
+    );
+    targets.forEach((target) => observer.observe(target));
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    height: var(--header-h);
+    background: rgba(244, 242, 236, 0.9);
+    -webkit-backdrop-filter: blur(16px) saturate(130%);
+    backdrop-filter: blur(16px) saturate(130%);
+    transition: background-color 260ms var(--ease-soft);
+  }
+
+  .site-header--dark {
+    background: rgba(15, 15, 14, 0.8);
+  }
+
+  .site-header--dark .brand {
+    color: var(--paper);
+  }
+
+  .site-header--dark .brand:hover {
+    color: #fff;
+  }
+
+  .site-header--dark .brand__mark {
+    background: #fce4cf;
+  }
+
+  .site-header--dark .site-nav__link {
+    color: rgba(244, 242, 236, 0.74);
+  }
+
+  .site-header--dark .site-nav__link:hover,
+  .site-header--dark .site-nav__link[aria-current="page"] {
+    color: #fff;
+  }
+
+  .site-header--dark a:focus-visible {
+    outline-color: #fff;
+  }
+
+  .site-header__inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    white-space: nowrap;
+    transition: color 220ms var(--ease-soft);
+  }
+
+  .brand:hover {
+    color: var(--ultra);
+  }
+
+  .brand__mark {
+    width: 0.624rem;
+    height: 0.624rem;
+    background: var(--ultra);
+    border-radius: 1px;
+    flex: none;
+    transition: transform 420ms var(--ease);
+  }
+
+  .brand:hover .brand__mark {
+    transform: rotate(45deg);
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.1rem, 2.5vw, 2.25rem);
+  }
+
+  .site-nav__link {
+    position: relative;
+    padding-block: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 550;
+    letter-spacing: -0.012em;
+    color: var(--ink-soft);
+    transition: color 220ms var(--ease-soft);
+  }
+
+  .site-nav__link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.05rem;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 380ms var(--ease);
+  }
+
+  .site-nav__link:hover,
+  .site-nav__link[aria-current="page"] {
+    color: var(--ink);
+  }
+
+  .site-header--dark .site-nav__link:hover,
+  .site-header--dark .site-nav__link[aria-current="page"] {
+    color: #fff;
+  }
+
+  .site-nav__link:hover::after,
+  .site-nav__link[aria-current="page"]::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  @media (max-width: 560px) {
+    .site-nav__link--optional {
+      display: none;
+    }
+
+    .site-nav {
+      gap: 1.25rem;
+    }
+
+    .site-nav__link {
+      font-size: 0.875rem;
+    }
+  }
+</style>

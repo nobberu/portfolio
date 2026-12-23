@@ -1,0 +1,263 @@
+{
+  "kabarin": {
+    "title": "Kabarin.",
+    "project": "Kabarin",
+    "year": "2026",
+    "role": "Product design & frontend",
+    "stack": ["Astro", "Svelte 5", "Tailwind CSS v4", "Hono", "PostgreSQL", "Cloudflare Workers"],
+    "collaboration": "Atherizz",
+    "repo": "https://github.com/Atherizz/kabarin",
+    "deck": "A daily WhatsApp check-in for elderly neighbours — and a calmer way for RT/RW communities to know when something is wrong.",
+    "summary": "Kabarin connects elderly residents, their families, neighbourhood volunteers and RT cadres in one loop: a morning greeting goes out on WhatsApp, replies are triaged, and the right person is alerted before a small worry becomes an emergency.",
+    "facts": [
+      {
+        "label": "My focus",
+        "value": "UI overhaul, design system, role dashboards, OCR scanner, location picker"
+      },
+      {
+        "label": "For",
+        "value": "RT cadres, neighbourhood volunteers and families"
+      },
+      {
+        "label": "Context",
+        "value": "Community elderly care in Indonesia"
+      }
+    ],
+    "coverKey": "kabarin-landing",
+    "coverAlt": "Kabarin landing page with the headline Menjaga Lansia Bersama, Dari Tingkat RT Hingga Keluarga",
+    "coverCaption": "Kabarin landing page, captured from the built web app.",
+    "sections": [
+      {
+        "heading": "The problem",
+        "body": [
+          "Older neighbours often live alone or far from family. A missed greeting, a skipped medicine or a vague complaint is easy to overlook until it becomes urgent — especially when the only shared channel is a busy WhatsApp group.",
+          "Kabarin turns that group into a structured safety net. It meets residents on WhatsApp, on a phone they already know, and gives cadres, volunteers and families a shared view of what needs attention today."
+        ],
+        "points": []
+      },
+      {
+        "heading": "What I built",
+        "body": [
+          "I worked across the interface: resetting the visual language into a semantic system, then designing and shipping the role-based screens and field tools that cadres and volunteers use."
+        ],
+        "points": [
+          {
+            "title": "Design system and UI overhaul",
+            "text": "Instrument Sans with Plus Jakarta Sans for display, semantic periwinkle, peach and rose containers, and one deep indigo primary (#323A8A) across every role."
+          },
+          {
+            "title": "Role dashboards",
+            "text": "Separate home views for cadres, volunteers and families, each built around the next useful action rather than a wall of charts."
+          },
+          {
+            "title": "Prescription OCR scanner",
+            "text": "A guided scan flow for medicine packaging and prescriptions, so a resident's medication list can be captured as image-backed records."
+          },
+          {
+            "title": "Location picker and onboarding forms",
+            "text": "Registration and onboarding flows with a map-based location picker and validation-friendly layouts for new residents and volunteers."
+          },
+          {
+            "title": "Risk score card",
+            "text": "A compact AI triage card showing a 0–100 vulnerability score, a plain-language narrative and the dimensions behind it."
+          }
+        ]
+      },
+      {
+        "heading": "One system, three roles",
+        "body": [
+          "The interface had to feel calm to a family member checking on a parent at night and fast to a volunteer knocking on doors in the morning. Shared tokens, spacing and status colours keep the product recognisable while each dashboard changes what comes first."
+        ],
+        "points": []
+      },
+      {
+        "heading": "How it fits together",
+        "body": [
+          "The web app is only the visible surface. Behind it sit a Hono API, PostgreSQL with Drizzle, Better Auth sessions, a Baileys WhatsApp bot, Azure OpenAI triage and a tiered escalation flow that moves from neighbour volunteer to family and RT cadre to local health facility.",
+          "That shape matters to the design: statuses are honest about what is known, escalations have a clear next step, and every screen makes it obvious who is responsible for the next action."
+        ],
+        "points": []
+      }
+    ],
+    "gallery": [
+      {
+        "imageKey": "kabarin-system",
+        "alt": "Kabarin interface foundations board showing type, semantic colour swatches and a sample risk score card",
+        "caption": "Interface foundations — type, semantic colour tokens and the risk-score card, with sample content."
+      }
+    ],
+    "next": "skiff",
+    "nextNote": "A glass note for the desktop"
+  },
+  "skiff": {
+    "title": "Skiff.",
+    "project": "Skiff",
+    "year": "2026",
+    "role": "Design & development",
+    "stack": ["Rust", "Slint", "Skia", "winit"],
+    "repo": "https://github.com/nobberu/Skiff",
+    "deck": "A small, floating glass note for the desktop — always on top, never in the way.",
+    "summary": "Skiff is a frameless note card that sits above your windows. It is deliberately small: write a thought, pick a tint, and leave it there. It saves as you pause and restores itself when you come back.",
+    "facts": [
+      {
+        "label": "My focus",
+        "value": "Product design, glass material, interaction and the Rust build"
+      },
+      {
+        "label": "Built with",
+        "value": "Rust, Slint, Skia and winit"
+      },
+      {
+        "label": "Shape",
+        "value": "A single always-on-top desktop widget"
+      }
+    ],
+    "coverKey": "skiff-desktop",
+    "coverAlt": "Three Skiff glass note cards in Sky, Rose and Amber on a soft desktop gradient",
+    "coverCaption": "The built widget in Sky, Rose and Amber, captured from the running app and composited on a desktop backdrop.",
+    "sections": [
+      {
+        "heading": "The brief",
+        "body": [
+          "Most note apps grow into workspaces. Skiff goes the other way: one floating card, one note, five tints. It should feel like a physical object on your desktop — present when you glance at it, silent when you don't."
+        ],
+        "points": []
+      },
+      {
+        "heading": "Liquid glass, built in layers",
+        "body": [
+          "The glass is not one blurry rectangle. It is a stack: a translucent fill, a pointer-tracked specular sheen, top gloss, tint washes, a gradient rim and a soft shadow. Each layer has a small job; together they make the card feel lit from the room around it."
+        ],
+        "points": [
+          {
+            "title": "Pointer-tracked sheen",
+            "text": "The highlight follows the cursor across the glass, so the surface responds like a real material instead of a static gradient."
+          },
+          {
+            "title": "Five tinted states",
+            "text": "Clear, Sky, Mint, Amber and Rose wash the same layered material, each with a matching selected dot and a remembered preference."
+          },
+          {
+            "title": "Quiet controls",
+            "text": "The header is the drag handle, the card itself starts writing, and the tint dots sit at the foot of the glass — nothing else competes for attention."
+          },
+          {
+            "title": "Autosave without a button",
+            "text": "Edits are written after a 450 ms pause and restored on launch. The note and chosen tint survive closing the widget, including a final keystroke still inside the debounce window."
+          }
+        ]
+      },
+      {
+        "heading": "Why Rust and Slint",
+        "body": [
+          "A tiny desktop widget should start instantly and stay light. Slint gives the interface a declarative component model, while Rust owns the state, debounced file writes and the winit/Skia backend selection. If Skia cannot initialise, the layered gradients still render on the fallback renderer."
+        ],
+        "points": []
+      },
+      {
+        "heading": "What exists now",
+        "body": [
+          "The built Skiff binary runs as a frameless, transparent, always-on-top card. Every Skiff screen on this page is captured from that build. Saved notes and tint state live as two plain files under the user's data directory."
+        ],
+        "points": []
+      }
+    ],
+    "gallery": [
+      {
+        "imageKey": "skiff-tints",
+        "alt": "Five captures of the Skiff note widget in Clear, Sky, Mint, Amber and Rose tints",
+        "caption": "All five tints, captured from the built app: Clear, Sky, Mint, Amber and Rose, left to right."
+      }
+    ],
+    "next": "punyasiapa",
+    "nextNote": "A lost-and-found forum for Polinema"
+  },
+  "punyasiapa": {
+    "title": "PunyaSiapa.",
+    "project": "PunyaSiapa",
+    "year": "2026",
+    "role": "Frontend & UI, team project",
+    "stack": ["Native PHP", "Vanilla JavaScript", "PostgreSQL", "Custom MVC"],
+    "repo": "https://github.com/nobberu/PunyaSiapa",
+    "deck": "A lost-and-found forum for the Politeknik Negeri Malang community — built from scratch without a framework.",
+    "summary": "PunyaSiapa gives students and staff one open place to report lost items, post found items, search by category and coordinate returns in comments. It was a Project Based Learning build, written in native PHP, vanilla JavaScript and PostgreSQL with a custom MVC structure.",
+    "facts": [
+      {
+        "label": "My focus",
+        "value": "MVC scaffolding, auth and UI, views, CSS, frontend overhaul"
+      },
+      {
+        "label": "Team",
+        "value": "Four contributors on a Project Based Learning brief"
+      },
+      {
+        "label": "Context",
+        "value": "Politeknik Negeri Malang campus community"
+      }
+    ],
+    "coverKey": "punyasiapa-listings",
+    "coverAlt": "PunyaSiapa Ditemukan listings page with four found-item cards",
+    "coverCaption": "Ditemukan listings page from the local build. Item photos are stand-ins generated for missing local uploads.",
+    "sections": [
+      {
+        "heading": "The brief",
+        "body": [
+          "Campus lost-and-found notices usually disappear into group chats. PunyaSiapa gives them a home: an open forum where anyone in the Polinema community can browse found items, report something missing and start a conversation to get it back."
+        ],
+        "points": []
+      },
+      {
+        "heading": "What I built",
+        "body": [
+          "I helped shape the application from the database-facing MVC structure through to the templates, authentication screens and styles, then led the frontend overhaul that gave the product its calmer visual language."
+        ],
+        "points": [
+          {
+            "title": "Custom MVC scaffold",
+            "text": "A small front controller, base controller, models and views — routing and rendering without Laravel or CodeIgniter."
+          },
+          {
+            "title": "Authentication and UI",
+            "text": "Registration, login, password reset and profile views with a consistent form language and clear error states."
+          },
+          {
+            "title": "Views and CSS system",
+            "text": "Tokens for colour, radius, spacing and motion, plus the responsive layouts behind listings, detail pages and the moderation view."
+          },
+          {
+            "title": "Frontend overhaul",
+            "text": "A softer light-blue surface, deep indigo primary and a pill-shaped mobile dock that keeps Kehilangan, Ditemukan, Cari, Masuk and Daftar within reach."
+          }
+        ]
+      },
+      {
+        "heading": "Native tools, deliberately",
+        "body": [
+          "The project was a deep dive into fundamentals: routing requests by hand, writing queries against PostgreSQL, handling sessions and building interactions in vanilla JavaScript. Those constraints keep the app small and make every layer legible."
+        ],
+        "points": []
+      },
+      {
+        "heading": "What exists now",
+        "body": [
+          "The app supports lost and found posts with photo uploads, keyword search, category and date filters, comments, user profiles and a moderation report view. Captures on this page come from the local build; item photos are stand-ins generated for missing local uploads, while the interface and seeded data are real."
+        ],
+        "points": []
+      }
+    ],
+    "gallery": [
+      {
+        "imageKey": "punyasiapa-lost",
+        "alt": "PunyaSiapa Barang Hilang listings page with six lost-item cards",
+        "caption": "Barang Hilang — six seeded reports in the local build, with stand-in item images."
+      },
+      {
+        "imageKey": "punyasiapa-login",
+        "alt": "PunyaSiapa login screen with a rounded card and the pill-shaped navigation dock",
+        "caption": "Masuk — part of the frontend overhaul, with the pill navigation dock on mobile."
+      }
+    ],
+    "next": "kabarin",
+    "nextNote": "Community elderly care, coordinated through WhatsApp"
+  }
+}

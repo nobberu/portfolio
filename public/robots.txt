@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nobberu.me/sitemap-index.xml
+Sitemap: https://nobberu.void.app/sitemap-index.xml

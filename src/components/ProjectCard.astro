@@ -1,0 +1,203 @@
+---
+import { Image } from "astro:assets";
+import Arrow from "./Arrow.astro";
+import { workImages } from "../data/images";
+import type { Project } from "../data/projects";
+
+interface Props {
+  project: Project;
+  sizes?: string;
+  loading?: "lazy" | "eager";
+  fetchpriority?: "high" | "low" | "auto";
+  headingLevel?: "h2" | "h3";
+  showKind?: boolean;
+}
+
+const {
+  project,
+  sizes = "(max-width: 760px) calc(100vw - 2.5rem), (max-width: 1100px) 50vw, 720px",
+  loading = "lazy",
+  fetchpriority = "auto",
+  headingLevel = "h3",
+  showKind = true,
+} = Astro.props;
+
+const cover = workImages[project.coverKey];
+const href = project.caseStudy ? `/work/${project.slug}/` : project.repo;
+const external = !project.caseStudy;
+const Heading = headingLevel;
+---
+
+<article class="project-card reveal" data-project={project.slug}>
+  <a
+    class="project-card__link"
+    href={href}
+    target={external ? "_blank" : undefined}
+    rel={external ? "noopener noreferrer" : undefined}
+    aria-label={`${project.title} — ${project.tagline}${external ? " (opens the repository in a new tab)" : " — read the case study"}`}
+  >
+    <div
+      class:list={["project-card__media", { "project-card__media--contain": project.coverFit === "contain" }]}
+      style={`--tone:${project.tone}; --fit:${project.coverFit}; --pos:${project.coverPosition ?? "50% 50%"}`}
+    >
+      <Image
+        src={cover}
+        alt={project.coverAlt}
+        widths={[480, 720, 960, 1280]}
+        sizes={sizes}
+        format="webp"
+        quality={82}
+        loading={loading}
+        fetchpriority={fetchpriority}
+        decoding="async"
+      />
+    </div>
+
+    <div class="project-card__body">
+      <div class="project-card__main">
+        <Heading class="project-card__title">
+          {project.title}
+          <span class="project-card__arrow" aria-hidden="true"><Arrow size={18} /></span>
+        </Heading>
+        <p class="project-card__tagline">{project.tagline}</p>
+      </div>
+      <p class="project-card__meta">
+        <span>{project.role}</span>
+        <span>{project.stack.slice(0, 2).join(" · ")} · {project.year}</span>
+        {showKind && <span class="project-card__kind">{project.caseStudy ? "Case study" : "Repository"}</span>}
+      </p>
+    </div>
+  </a>
+</article>
+
+<style>
+  .project-card {
+    min-width: 0;
+  }
+
+  .project-card__link {
+    display: block;
+  }
+
+  .project-card__media {
+    position: relative;
+    aspect-ratio: var(--ratio, 4 / 3);
+    border-radius: clamp(1rem, 1.8vw, 1.5rem);
+    background: var(--tone);
+    overflow: hidden;
+    isolation: isolate;
+    transform: translateZ(0);
+  }
+
+  .project-card__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: var(--fit, cover);
+    object-position: var(--pos, 50% 50%);
+    transition: transform 900ms var(--ease);
+  }
+
+  .project-card__media--contain :global(img) {
+    padding: 8% 7% 7%;
+  }
+
+  .project-card__link:hover .project-card__media :global(img),
+  .project-card__link:focus-visible .project-card__media :global(img) {
+    transform: scale(1.028);
+  }
+
+  .project-card__body {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem 2rem;
+    padding-top: 1.15rem;
+  }
+
+  .project-card__main {
+    min-width: 0;
+  }
+
+  .project-card__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: clamp(1.45rem, 2vw, 1.95rem);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+    font-weight: 600;
+    transition: color 220ms var(--ease-soft);
+  }
+
+  .project-card__arrow {
+    display: inline-flex;
+    opacity: 0.38;
+    transform: translate(-0.2rem, 0.2rem);
+    transition: transform 460ms var(--ease), opacity 260ms var(--ease-soft);
+  }
+
+  .project-card__link:hover .project-card__title,
+  .project-card__link:focus-visible .project-card__title {
+    color: var(--ultra);
+  }
+
+  .project-card__link:hover .project-card__arrow,
+  .project-card__link:focus-visible .project-card__arrow {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+
+  .project-card__tagline {
+    margin-top: 0.45rem;
+    font-size: 0.975rem;
+    line-height: 1.4;
+    color: var(--ink-soft);
+    max-width: 38ch;
+  }
+
+  .project-card__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.12rem;
+    flex: none;
+    padding-top: 0.3rem;
+    text-align: right;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: var(--muted);
+    letter-spacing: 0.005em;
+  }
+
+  .project-card__kind {
+    margin-top: 0.25rem;
+    color: var(--ink);
+    font-weight: 550;
+  }
+
+  @media (max-width: 620px) {
+    .project-card__body {
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .project-card__meta {
+      align-items: flex-start;
+      text-align: left;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.2rem 0.75rem;
+      padding-top: 0;
+    }
+
+    .project-card__meta span + span::before {
+      content: "·";
+      margin-right: 0.75rem;
+      color: var(--muted);
+    }
+
+    .project-card__kind {
+      margin-top: 0;
+    }
+  }
+</style>

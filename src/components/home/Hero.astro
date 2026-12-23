@@ -1,0 +1,413 @@
+---
+import Arrow from "../Arrow.astro";
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero__top">
+      <p class="hero__role">
+        <span class="hero__mark" aria-hidden="true"></span>
+        Design engineer &amp; UI/UX designer
+      </p>
+      <p class="hero__place">Malang, Indonesia</p>
+    </div>
+
+    <h1 id="hero-title" class="hero__title">
+      <span class="hero__line"><span class="hero__line-inner">The handoff,</span></span>
+      <span class="hero__line hero__line--second"><span class="hero__line-inner">without seams.</span></span>
+    </h1>
+
+    <div class="hero__below">
+      <div class="hero__copy">
+        <p class="hero__lead">I design interfaces and build the frontend that ships them.</p>
+        <div class="hero__actions">
+          <a class="btn" href="#work">See selected work <Arrow size={15} /></a>
+          <a class="text-link" href="#contact">Start a conversation <Arrow size={13} /></a>
+        </div>
+      </div>
+
+      <div class="hero__deck" aria-hidden="true">
+        <div class="deck-card deck-card--live">
+          <span class="deck-card__tag">Live</span>
+          <div class="deck-live">
+            <span class="deck-live__dot"></span>
+            <span class="deck-live__bar"></span>
+            <span class="deck-live__pill"></span>
+          </div>
+          <div class="deck-live deck-live--dim">
+            <span class="deck-live__dot"></span>
+            <span class="deck-live__bar"></span>
+            <span class="deck-live__pill deck-live__pill--outline"></span>
+          </div>
+        </div>
+
+        <div class="deck-card deck-card--build">
+          <span class="deck-card__tag">Build</span>
+          <div class="deck-swatches">
+            <i style="background:#323a8a"></i>
+            <i style="background:#fce4cf"></i>
+            <i style="background:#fadada"></i>
+            <i style="background:#e3e5f6"></i>
+          </div>
+        </div>
+
+        <div class="deck-card deck-card--notes">
+          <span class="deck-card__tag">Notes</span>
+          <div class="deck-notes">
+            <span class="deck-notes__line deck-notes__line--long"></span>
+            <span class="deck-notes__line deck-notes__line--mid"></span>
+            <span class="deck-notes__line deck-notes__line--short"></span>
+          </div>
+          <span class="deck-notes__pin"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: clamp(2.25rem, 5vw, 4rem) clamp(5.5rem, 9vw, 8.5rem);
+  }
+
+  .hero__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem 2rem;
+    flex-wrap: wrap;
+    animation: rise-in 760ms var(--ease) 120ms both;
+  }
+
+  .hero__role {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.9rem;
+    font-weight: 550;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .hero__mark {
+    width: 0.5rem;
+    height: 0.5rem;
+    flex: none;
+    background: var(--ultra);
+    border-radius: 1px;
+  }
+
+  .hero__place {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: -0.005em;
+  }
+
+  .hero__title {
+    margin-top: clamp(2.25rem, 5.4vw, 4.75rem);
+    font-size: clamp(3.05rem, 10.6vw, 10.25rem);
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    font-weight: 650;
+    color: var(--ink);
+    text-wrap: nowrap;
+  }
+
+  .hero__line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+    margin-bottom: -0.06em;
+  }
+
+  .hero__line-inner {
+    display: inline-block;
+    animation: line-in 1050ms var(--ease) both;
+  }
+
+  .hero__line--second .hero__line-inner {
+    padding-left: clamp(1.5rem, 12.5vw, 11.5rem);
+    font-stretch: 78%;
+    letter-spacing: -0.045em;
+    font-weight: 600;
+    animation-delay: 110ms;
+  }
+
+  .hero__below {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
+    align-items: end;
+    gap: clamp(2.5rem, 6vw, 6rem);
+    margin-top: clamp(2.25rem, 4.4vw, 3.75rem);
+  }
+
+  .hero__copy {
+    max-width: 30rem;
+    animation: rise-in 860ms var(--ease) 280ms both;
+  }
+
+  .hero__lead {
+    font-size: clamp(1.2rem, 1.65vw, 1.55rem);
+    line-height: 1.36;
+    letter-spacing: -0.022em;
+    font-weight: 500;
+    color: var(--ink-soft);
+    text-wrap: balance;
+  }
+
+  .hero__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.5rem;
+    margin-top: 1.75rem;
+  }
+
+  /* The handoff deck */
+  .hero__deck {
+    position: relative;
+    justify-self: end;
+    width: min(100%, 21.5rem);
+    aspect-ratio: 5 / 3.7;
+    margin-right: clamp(0rem, 2vw, 1.5rem);
+  }
+
+  .deck-card {
+    position: absolute;
+    border-radius: 1rem;
+    padding: 0.9rem 1rem;
+    box-shadow: 0 18px 38px rgba(15, 15, 14, 0.13);
+  }
+
+  .deck-card__tag {
+    display: block;
+    font-size: 0.78rem;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .deck-card--live {
+    z-index: 1;
+    top: 0;
+    right: 0;
+    width: 58%;
+    height: 56%;
+    background: var(--ultra);
+    color: rgba(255, 255, 255, 0.92);
+    transform: rotate(3.4deg);
+    animation: deck-live-in 900ms var(--ease) 420ms both;
+  }
+
+  .deck-live {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.65rem;
+  }
+
+  .deck-live--dim {
+    opacity: 0.72;
+  }
+
+  .deck-live__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    flex: none;
+    border-radius: 50%;
+    background: #fce4cf;
+  }
+
+  .deck-live--dim .deck-live__dot {
+    background: #fadada;
+  }
+
+  .deck-live__bar {
+    flex: 1;
+    height: 0.3rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.42);
+  }
+
+  .deck-live__pill {
+    width: 1.5rem;
+    height: 0.75rem;
+    flex: none;
+    border-radius: 999px;
+    background: #fff;
+  }
+
+  .deck-live__pill--outline {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.2px rgba(255, 255, 255, 0.7);
+  }
+
+  .deck-card--build {
+    z-index: 2;
+    top: 17%;
+    right: 17%;
+    width: 54%;
+    height: 48%;
+    background: var(--periwinkle);
+    color: #22295f;
+    transform: rotate(-2.6deg);
+    animation: deck-build-in 900ms var(--ease) 520ms both;
+  }
+
+  .deck-swatches {
+    display: flex;
+    gap: 0.38rem;
+    margin-top: 0.85rem;
+  }
+
+  .deck-swatches i {
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(15, 15, 14, 0.16);
+  }
+
+  .deck-card--notes {
+    z-index: 3;
+    left: 0;
+    bottom: 0;
+    width: 66%;
+    height: 62%;
+    background: #fffdf7;
+    color: var(--ink);
+    transform: rotate(-1.4deg);
+    animation: deck-notes-in 920ms var(--ease) 620ms both;
+  }
+
+  .deck-notes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-top: 0.95rem;
+  }
+
+  .deck-notes__line {
+    display: block;
+    height: 0.36rem;
+    border-radius: 999px;
+    background: rgba(15, 15, 14, 0.2);
+  }
+
+  .deck-notes__line--long {
+    width: 88%;
+    background: var(--ink);
+  }
+
+  .deck-notes__line--mid {
+    width: 68%;
+    background: #f2b98a;
+  }
+
+  .deck-notes__line--short {
+    width: 44%;
+  }
+
+  .deck-notes__pin {
+    position: absolute;
+    top: 0.9rem;
+    right: 0.95rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--ultra);
+    border-radius: 1px;
+  }
+
+  @keyframes deck-live-in {
+    from {
+      opacity: 0;
+      transform: translate(1.2rem, -0.9rem) rotate(9deg);
+    }
+    to {
+      opacity: 1;
+      transform: translate(0, 0) rotate(3.4deg);
+    }
+  }
+
+  @keyframes deck-build-in {
+    from {
+      opacity: 0;
+      transform: translate(0.9rem, 1rem) rotate(4deg);
+    }
+    to {
+      opacity: 1;
+      transform: translate(0, 0) rotate(-2.6deg);
+    }
+  }
+
+  @keyframes deck-notes-in {
+    from {
+      opacity: 0;
+      transform: translate(-1.1rem, 1.3rem) rotate(-6deg);
+    }
+    to {
+      opacity: 1;
+      transform: translate(0, 0) rotate(-1.4deg);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .hero__below {
+      grid-template-columns: 1fr;
+      gap: 2.75rem;
+    }
+
+    .hero__deck {
+      justify-self: start;
+      width: min(100%, 20rem);
+      margin-right: 0;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero {
+      padding-top: 1.75rem;
+      padding-bottom: 4.75rem;
+    }
+
+    .hero__top {
+      gap: 0.35rem 1rem;
+    }
+
+    .hero__role,
+    .hero__place {
+      font-size: 0.8125rem;
+    }
+
+    .hero__title {
+      margin-top: 2rem;
+      font-size: clamp(2.95rem, 12.6vw, 4.4rem);
+      line-height: 0.92;
+    }
+
+    .hero__line--second .hero__line-inner {
+      padding-left: 12vw;
+    }
+
+    .hero__below {
+      margin-top: 1.85rem;
+      gap: 2.4rem;
+    }
+
+    .hero__actions {
+      margin-top: 1.4rem;
+      gap: 0.75rem 1.25rem;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .hero__title {
+      font-size: 2.7rem;
+    }
+
+    .hero__line--second .hero__line-inner {
+      padding-left: 1.25rem;
+    }
+  }
+</style>

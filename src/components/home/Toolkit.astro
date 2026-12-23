@@ -1,0 +1,258 @@
+---
+const principles = [
+  { title: "Start with the next action.", text: "Make the next step obvious." },
+  { title: "Design the system, not the screen.", text: "Consistent tokens, components and states." },
+  { title: "Ship the last mile.", text: "Accessibility, speed and clear copy included." },
+  { title: "Leave room to breathe.", text: "Calm surfaces. Strong type. Nothing extra." },
+];
+
+const toolkit = [
+  { group: "Design", items: "Design systems · Prototyping · Interface design" },
+  { group: "Web", items: "Astro · Svelte 5 · React · TypeScript · Tailwind CSS · CSS" },
+  { group: "Backend & data", items: "Hono · PostgreSQL · Drizzle · Cloudflare Workers" },
+  { group: "Desktop & mobile", items: "Rust · Slint · Skia · Expo · React Native · native PHP · vanilla JS" },
+];
+
+const now = [
+  { label: "Building", value: "Skiff, a glass note widget for the desktop in Rust + Slint." },
+  { label: "Open to", value: "Freelance projects and design engineer or frontend roles." },
+  { label: "Based in", value: "Malang, Indonesia · UTC+7" },
+];
+---
+
+<section id="toolkit" class="section toolkit" aria-labelledby="toolkit-title">
+  <div class="wrap">
+    <div class="toolkit__head">
+      <h2 id="toolkit-title" class="display toolkit__title">Toolkit &amp; now</h2>
+      <p class="lead toolkit__lead">The tools I reach for and what I'm building this season.</p>
+    </div>
+
+    <div class="toolkit__grid">
+      <div class="toolkit__principles">
+        <h3 class="toolkit__label">Working principles</h3>
+        <ul class="principles" data-list>
+          {principles.map((item) => (
+            <li class="principle reveal">
+              <h4 class="principle__title">{item.title}</h4>
+              <p class="principle__text">{item.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="toolkit__stack">
+        <h3 class="toolkit__label">Tools</h3>
+        <dl class="stack" data-list>
+          {toolkit.map((group) => (
+            <div class="stack__group reveal">
+              <dt>{group.group}</dt>
+              <dd>{group.items}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+
+    <div class="now reveal" aria-label="Now">
+      <p class="now__label">Now</p>
+      <dl class="now__list" data-list>
+        {now.map((item) => (
+          <div class="now__item">
+            <dt>{item.label}</dt>
+            <dd>{item.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .toolkit {
+    position: relative;
+  }
+
+  .toolkit__head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3.2vw, 3.5rem);
+    row-gap: 1.25rem;
+    align-items: end;
+    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .toolkit__title {
+    grid-column: 1 / span 8;
+  }
+
+  .toolkit__lead {
+    grid-column: 9 / span 4;
+    justify-self: end;
+    padding-bottom: 0.35rem;
+  }
+
+  .toolkit__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3.2vw, 3.5rem);
+    row-gap: 3rem;
+    align-items: start;
+  }
+
+  .toolkit__principles {
+    grid-column: 1 / span 6;
+  }
+
+  .toolkit__stack {
+    grid-column: 8 / span 5;
+  }
+
+  .toolkit__label {
+    margin-bottom: 1.4rem;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+
+  .principles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1.5rem, 2.6vw, 2.5rem) clamp(1.5rem, 2.6vw, 3rem);
+  }
+
+  .principle {
+    padding-top: 1.1rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .principle__title {
+    font-size: clamp(1.1rem, 1.35vw, 1.3rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .principle__text {
+    margin-top: 0.55rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    max-width: 26ch;
+  }
+
+  .stack {
+    margin: 0;
+  }
+
+  .stack__group {
+    display: grid;
+    grid-template-columns: 8.25rem minmax(0, 1fr);
+    column-gap: 1.25rem;
+    align-items: baseline;
+    padding-block: 0.7rem;
+  }
+
+  .stack__group dt {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .stack__group dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  .now {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    column-gap: 1.5rem;
+    align-items: start;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding: clamp(1.5rem, 2.8vw, 2.4rem);
+    border-radius: clamp(1rem, 1.8vw, 1.5rem);
+    background: var(--ultra-soft);
+    color: #151a44;
+  }
+
+  .now__label {
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    font-weight: 600;
+    padding-top: 0.15rem;
+    color: #2b347a;
+  }
+
+  .now__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem clamp(1.5rem, 2.6vw, 2.75rem);
+    margin: 0;
+  }
+
+  .now__item dt {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #3d4790;
+  }
+
+  .now__item dd {
+    margin: 0.35rem 0 0;
+    font-size: clamp(1rem, 1.15vw, 1.1rem);
+    line-height: 1.38;
+    font-weight: 550;
+    letter-spacing: -0.015em;
+    color: #151a44;
+    max-width: 28ch;
+  }
+
+  @media (max-width: 900px) {
+    .toolkit__title,
+    .toolkit__lead {
+      grid-column: 1 / -1;
+    }
+
+    .toolkit__lead {
+      justify-self: start;
+      padding-bottom: 0;
+    }
+
+    .toolkit__principles,
+    .toolkit__stack {
+      grid-column: 1 / -1;
+    }
+
+    .now {
+      grid-template-columns: 1fr;
+      row-gap: 1.25rem;
+    }
+
+    .now__list {
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .principles {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .stack__group {
+      grid-template-columns: 1fr;
+      row-gap: 0.2rem;
+      padding-block: 0.6rem;
+    }
+
+    .principle {
+      padding-top: 0.9rem;
+    }
+  }
+</style>

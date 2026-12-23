@@ -1,0 +1,228 @@
+---
+import Arrow from "../Arrow.astro";
+---
+
+<section id="contact" class="contact on-dark" data-header-dark aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact__top">
+      <p class="contact__status">
+        <span class="contact__dot" aria-hidden="true"></span>
+        Available for new work
+      </p>
+      <p class="contact__lead">Open to freelance projects and design engineer or frontend roles.</p>
+    </div>
+
+    <h2 id="contact-title" class="contact__title">
+      Let's build something that looks as good as it works.
+    </h2>
+
+    <div class="contact__grid">
+      <a class="contact__email" href="mailto:itsnobberu@gmail.com">
+        <span class="contact__email-label">Email me</span>
+        <span class="contact__email-value">
+          itsnobberu@gmail.com
+          <span class="contact__email-arrow" aria-hidden="true"><Arrow size={28} /></span>
+        </span>
+      </a>
+
+      <nav class="contact__socials" aria-label="Elsewhere">
+        <p class="contact__socials-label">Elsewhere</p>
+        <div class="contact__socials-list">
+          <a href="https://github.com/nobberu" target="_blank" rel="noopener noreferrer">GitHub <Arrow size={13} /></a>
+          <a href="https://linkedin.com/in/nobberu" target="_blank" rel="noopener noreferrer">LinkedIn <Arrow size={13} /></a>
+          <a href="https://instagram.com/nobberu" target="_blank" rel="noopener noreferrer">Instagram <Arrow size={13} /></a>
+        </div>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(5.5rem, 9.5vw, 9.5rem) clamp(4.5rem, 8vw, 8rem);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .contact__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.6rem 2rem;
+    margin-bottom: clamp(2.25rem, 4.5vw, 3.75rem);
+  }
+
+  .contact__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.875rem;
+    font-weight: 550;
+    color: var(--paper);
+  }
+
+  .contact__dot {
+    position: relative;
+    width: 0.5rem;
+    height: 0.5rem;
+    flex: none;
+    border-radius: 50%;
+    background: #9fb0ff;
+  }
+
+  .contact__lead {
+    max-width: 46ch;
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    line-height: 1.45;
+    color: rgba(244, 242, 236, 0.7);
+  }
+
+  .contact__title {
+    max-width: 19ch;
+    font-size: clamp(2.35rem, 5.55vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: -0.056em;
+    font-weight: 600;
+    color: var(--paper);
+    text-wrap: balance;
+  }
+
+  .contact__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    column-gap: clamp(2rem, 6vw, 6rem);
+    row-gap: 2.5rem;
+    align-items: end;
+    margin-top: clamp(3rem, 6vw, 5.5rem);
+  }
+
+  .contact__email {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .contact__socials {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .contact__email-label {
+    font-size: 0.8125rem;
+    font-weight: 550;
+    color: rgba(244, 242, 236, 0.52);
+  }
+
+  .contact__email-value {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35em;
+    font-size: clamp(1.55rem, 4.3vw, 4rem);
+    line-height: 1.05;
+    font-stretch: 88%;
+    letter-spacing: -0.045em;
+    font-weight: 600;
+    color: var(--paper);
+    overflow-wrap: anywhere;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1.5px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 0.16em;
+    transition: color 260ms var(--ease-soft), background-size 520ms var(--ease);
+  }
+
+  .contact__email-arrow {
+    display: inline-flex;
+    transition: transform 480ms var(--ease);
+  }
+
+  .contact__email:hover {
+    color: #fff;
+    background-size: 0 1.5px;
+  }
+
+  .contact__email:hover .contact__email-arrow {
+    transform: translate(0.22em, -0.22em);
+  }
+
+  .contact__socials-label {
+    font-size: 0.8125rem;
+    font-weight: 550;
+    color: rgba(244, 242, 236, 0.52);
+  }
+
+  .contact__socials-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem 1.75rem;
+  }
+
+  .contact__socials-list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding-block: 0.35rem;
+    font-size: 1rem;
+    font-weight: 550;
+    letter-spacing: -0.012em;
+    color: rgba(244, 242, 236, 0.86);
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: color 220ms var(--ease-soft), background-size 380ms var(--ease);
+  }
+
+  .contact__socials-list a :global(svg) {
+    transition: transform 380ms var(--ease);
+  }
+
+  .contact__socials-list a:hover {
+    color: #fff;
+    background-size: 100% 1px;
+  }
+
+  .contact__socials-list a:hover :global(svg) {
+    transform: translate(2px, -2px);
+  }
+
+  @media (max-width: 900px) {
+    .contact__grid {
+      grid-template-columns: 1fr;
+      align-items: start;
+      row-gap: 2.75rem;
+    }
+
+    .contact__title {
+      max-width: 18ch;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .contact {
+      padding-block: 4.75rem 4rem;
+    }
+
+    .contact__title {
+      max-width: none;
+      font-size: clamp(2.2rem, 10.6vw, 3rem);
+    }
+
+    .contact__status {
+      font-size: 0.8125rem;
+    }
+
+    .contact__lead {
+      font-size: 0.975rem;
+    }
+  }
+</style>

@@ -1,0 +1,601 @@
+---
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import Arrow from "../../components/Arrow.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { workImages, type WorkImageKey } from "../../data/images";
+import { projectBySlug } from "../../data/projects";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("work");
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { study: entry.data, slug: entry.id },
+  }));
+}
+
+const { study, slug } = Astro.props;
+
+const project = projectBySlug(slug);
+const nextProject = projectBySlug(study.next);
+const cover = workImages[study.coverKey as WorkImageKey];
+const coverPosition = project?.coverPosition ?? "50% 0%";
+const coverTone = project?.tone ?? "#eae7de";
+const gallery = study.gallery.map((item) => ({
+  ...item,
+  image: workImages[item.imageKey as WorkImageKey],
+}));
+const hasGallery = gallery.length > 0;
+
+const description = study.deck;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  name: study.project,
+  about: study.deck,
+  dateCreated: study.year,
+  codeRepository: study.repo,
+  creator: {
+    "@type": "Person",
+    name: "Nobbel Kaisar Bhumi",
+    url: "https://nobberu.void.app/",
+  },
+};
+---
+
+<BaseLayout title={`${study.project} — Case study`} description={description} jsonLd={jsonLd}>
+  <article class="case">
+    <header class="case__hero">
+      <div class="wrap">
+        <a class="case__back" href="/work/"><Arrow dir="l" size={13} /> All work</a>
+
+        <div class="case__hero-grid">
+          <div class="case__hero-title">
+            <p class="case__label">{study.project} · Case study</p>
+            <h1 class="case__title">{study.title}</h1>
+          </div>
+          <p class="case__deck">{study.deck}</p>
+        </div>
+
+        <dl class="case__meta" data-list>
+          <div class="case__meta-item case__meta-item--wide">
+            <dt>Role</dt>
+            <dd>{study.role}</dd>
+          </div>
+          {study.collaboration && (
+            <div class="case__meta-item">
+              <dt>With</dt>
+              <dd>{study.collaboration}</dd>
+            </div>
+          )}
+          <div class="case__meta-item">
+            <dt>Year</dt>
+            <dd>{study.year}</dd>
+          </div>
+          <div class="case__meta-item case__meta-item--stack">
+            <dt>Stack</dt>
+            <dd>{study.stack.join(", ")}</dd>
+          </div>
+          <div class="case__meta-item">
+            <dt>Code</dt>
+            <dd>
+              <a class="case__repo" href={study.repo} target="_blank" rel="noopener noreferrer">
+                Repository <Arrow size={12} />
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <figure class="case__cover wrap">
+      <div class="case__cover-frame" style={`--tone:${coverTone}; --pos:${coverPosition}`}>
+        <Image
+          src={cover}
+          alt={study.coverAlt}
+          widths={[640, 960, 1280, 1600, 1920]}
+          sizes="(max-width: 1460px) calc(100vw - 7rem), 1328px"
+          format="webp"
+          quality={84}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+      <figcaption>{study.coverCaption}</figcaption>
+    </figure>
+
+    <div class="wrap case__body">
+      <p class="case__summary reveal">{study.summary}</p>
+
+      {study.sections.map((section) => (
+        <section class="case__section">
+          <h2 class="case__section-title">{section.heading}</h2>
+          <div class="case__section-content">
+            {section.body.map((paragraph, index) => (
+              <p class:list={["case__paragraph", { "case__paragraph--lead": index === 0 }]}>{paragraph}</p>
+            ))}
+
+            {section.points.length > 0 && (
+              <div class="case__points">
+                {section.points.map((point) => (
+                  <div class="case__point reveal">
+                    <h3 class="case__point-title">{point.title}</h3>
+                    <p class="case__point-text">{point.text}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      ))}
+
+      {hasGallery && (
+        <section class="case__gallery" aria-label="Project images">
+          <h2 class="sr-only">Images from {study.project}</h2>
+          {gallery.map((item, index) => (
+            <figure class:list={["case__gallery-item", { "case__gallery-item--wide": !hasGallery || gallery.length === 1 || index === 0 }]}>
+              <div class="case__gallery-frame">
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  widths={[480, 720, 960, 1280, 1600]}
+                  sizes="(max-width: 760px) calc(100vw - 2.5rem), (max-width: 1200px) 55vw, 760px"
+                  format="webp"
+                  quality={84}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>{item.caption}</figcaption>
+            </figure>
+          ))}
+        </section>
+      )}
+    </div>
+
+    {nextProject && (
+      <div class="wrap">
+        <aside class="case__next on-dark" aria-labelledby="case-next-title">
+          <div>
+            <p class="case__next-label">Next case study</p>
+            <h2 id="case-next-title" class="case__next-title">
+              <a href={`/work/${nextProject.slug}/`}>
+                {nextProject.title}
+                <span class="case__next-arrow" aria-hidden="true"><Arrow size={28} /></span>
+              </a>
+            </h2>
+            <p class="case__next-note">{study.nextNote}</p>
+          </div>
+          <a class="btn btn--light case__next-all" href="/work/">All work <Arrow size={15} /></a>
+        </aside>
+      </div>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  .case {
+    padding-bottom: clamp(5rem, 9vw, 8rem);
+  }
+
+  .case__body {
+    min-width: 0;
+  }
+
+  .case__hero {
+    padding-block: clamp(1.75rem, 4vw, 3rem) clamp(2.25rem, 4.5vw, 3.5rem);
+  }
+
+  .case__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding-block: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    color: var(--ink-soft);
+    transition: color 220ms var(--ease-soft);
+  }
+
+  .case__back :global(svg) {
+    transition: transform 380ms var(--ease);
+  }
+
+  .case__back:hover {
+    color: var(--ultra);
+  }
+
+  .case__back:hover :global(svg) {
+    transform: translateX(-3px);
+  }
+
+  .case__hero-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3.2vw, 3.5rem);
+    row-gap: 1.5rem;
+    align-items: end;
+    margin-top: clamp(2rem, 4.5vw, 3.75rem);
+  }
+
+  .case__hero-title {
+    grid-column: 1 / span 7;
+  }
+
+  .case__label {
+    margin-bottom: 1.1rem;
+    font-size: 0.8125rem;
+    font-weight: 550;
+    color: var(--muted);
+  }
+
+  .case__title {
+    font-size: clamp(3.2rem, 8.6vw, 8.25rem);
+    line-height: 0.88;
+    letter-spacing: -0.062em;
+    font-weight: 650;
+    color: var(--ink);
+  }
+
+  .case__deck {
+    grid-column: 8 / span 5;
+    padding-bottom: 0.4rem;
+    font-size: clamp(1.125rem, 1.5vw, 1.4rem);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    color: var(--ink-soft);
+    max-width: 34ch;
+  }
+
+  .case__meta {
+    display: grid;
+    grid-template-columns: 1.15fr 0.7fr 0.45fr 1.5fr 0.6fr;
+    gap: 1.25rem clamp(1rem, 2.4vw, 2.5rem);
+    margin: clamp(2.25rem, 4.5vw, 3.5rem) 0 0;
+    padding-top: clamp(1.25rem, 2.4vw, 1.75rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .case__meta-item dt {
+    font-size: 0.75rem;
+    font-weight: 550;
+    color: var(--muted);
+  }
+
+  .case__meta-item dd {
+    margin: 0.35rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .case__repo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding-bottom: 0.12rem;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: color 220ms var(--ease-soft);
+  }
+
+  .case__repo :global(svg) {
+    transition: transform 380ms var(--ease);
+  }
+
+  .case__repo:hover {
+    color: var(--ultra);
+  }
+
+  .case__repo:hover :global(svg) {
+    transform: translate(2px, -2px);
+  }
+
+  .case__cover {
+    margin-bottom: clamp(3rem, 6vw, 5.5rem);
+  }
+
+  .case__cover-frame {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: clamp(1rem, 1.8vw, 1.65rem);
+    background: var(--tone);
+  }
+
+  .case__cover-frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--pos, 50% 0%);
+  }
+
+  .case__cover figcaption,
+  .case__gallery figcaption {
+    margin-top: 0.85rem;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--muted);
+    max-width: 62ch;
+  }
+
+  .case__summary {
+    max-width: 44ch;
+    margin-left: 33.33%;
+    font-size: clamp(1.3rem, 2vw, 1.75rem);
+    line-height: 1.36;
+    letter-spacing: -0.026em;
+    font-weight: 500;
+    color: var(--ink);
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  .case__section {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3.2vw, 3.5rem);
+    row-gap: 1rem;
+    padding-block: clamp(2.75rem, 5.5vw, 4.75rem);
+  }
+
+  .case__section-title {
+    grid-column: 1 / span 4;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    font-size: clamp(1.5rem, 2.2vw, 2.05rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    font-weight: 600;
+    color: var(--ink);
+    max-width: 15ch;
+  }
+
+  .case__section-content {
+    grid-column: 6 / span 7;
+    min-width: 0;
+  }
+
+  .case__paragraph {
+    font-size: clamp(1rem, 1.15vw, 1.075rem);
+    line-height: 1.64;
+    color: var(--ink-soft);
+    max-width: 64ch;
+  }
+
+  .case__paragraph--lead {
+    font-size: clamp(1.1rem, 1.3vw, 1.225rem);
+    line-height: 1.56;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+  }
+
+  .case__paragraph + .case__paragraph {
+    margin-top: 1.15rem;
+  }
+
+  .case__points {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.4rem, 2.6vw, 2rem);
+    margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
+  }
+
+  .case__point {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
+    column-gap: 2rem;
+    row-gap: 0.35rem;
+    align-items: baseline;
+  }
+
+  .case__point-title {
+    font-size: 1.025rem;
+    line-height: 1.3;
+    letter-spacing: -0.022em;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .case__point-text {
+    font-size: 0.975rem;
+    line-height: 1.58;
+    color: var(--ink-soft);
+  }
+
+  .case__gallery {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1.25rem, 2.8vw, 3rem);
+    row-gap: clamp(2rem, 4vw, 3.25rem);
+    align-items: start;
+    padding-top: clamp(1.5rem, 3.5vw, 3rem);
+    margin-top: clamp(1rem, 2.5vw, 2rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .case__gallery-item {
+    grid-column: span 5;
+    min-width: 0;
+  }
+
+  .case__gallery-item--wide {
+    grid-column: span 7;
+  }
+
+  .case__gallery-item:nth-child(3n + 2):not(.case__gallery-item--wide) {
+    margin-top: clamp(1.5rem, 4vw, 3.5rem);
+  }
+
+  .case__gallery-item:only-of-type {
+    grid-column: 1 / -1;
+  }
+
+  .case__gallery-frame {
+    overflow: hidden;
+    border-radius: clamp(0.9rem, 1.6vw, 1.4rem);
+    background: var(--paper-soft);
+    box-shadow: 0 18px 44px rgba(15, 15, 14, 0.08);
+  }
+
+  .case__gallery-frame :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .case__next {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1.75rem 3rem;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding: clamp(2rem, 4.4vw, 4rem);
+    border-radius: clamp(1rem, 1.8vw, 1.65rem);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .case__next-label {
+    font-size: 0.8125rem;
+    font-weight: 550;
+    color: rgba(244, 242, 236, 0.56);
+  }
+
+  .case__next-title {
+    margin-top: 0.9rem;
+    font-size: clamp(2.4rem, 5vw, 4.75rem);
+    line-height: 0.95;
+    letter-spacing: -0.056em;
+    font-weight: 600;
+    color: var(--paper);
+  }
+
+  .case__next-title a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    transition: color 240ms var(--ease-soft);
+  }
+
+  .case__next-arrow {
+    display: inline-flex;
+    transition: transform 460ms var(--ease);
+  }
+
+  .case__next-title a:hover {
+    color: #fce4cf;
+  }
+
+  .case__next-title a:hover .case__next-arrow {
+    transform: translate(0.18em, -0.18em);
+  }
+
+  .case__next-note {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    color: rgba(244, 242, 236, 0.68);
+  }
+
+  .case__next-all {
+    flex: none;
+  }
+
+  @media (max-width: 1024px) {
+    .case__meta {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .case__meta-item--wide {
+      grid-column: span 2;
+    }
+
+    .case__meta-item--stack {
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .case__hero-title,
+    .case__deck {
+      grid-column: 1 / -1;
+    }
+
+    .case__deck {
+      max-width: 40ch;
+      padding-bottom: 0;
+    }
+
+    .case__summary {
+      margin-left: 0;
+      max-width: 42ch;
+    }
+
+    .case__section {
+      grid-template-columns: 1fr;
+      row-gap: 1.25rem;
+    }
+
+    .case__section-title {
+      grid-column: 1;
+      position: static;
+      max-width: none;
+    }
+
+    .case__section-content {
+      grid-column: 1;
+    }
+
+    .case__gallery {
+      grid-template-columns: 1fr;
+    }
+
+    .case__gallery-item,
+    .case__gallery-item--wide {
+      grid-column: 1;
+      margin-top: 0 !important;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .case__hero {
+      padding-top: 1.25rem;
+    }
+
+    .case__hero-grid {
+      margin-top: 1.75rem;
+    }
+
+    .case__title {
+      font-size: clamp(3rem, 15vw, 4.6rem);
+    }
+
+    .case__meta {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .case__meta-item--wide,
+    .case__meta-item--stack {
+      grid-column: 1 / -1;
+    }
+
+    .case__cover-frame {
+      aspect-ratio: 4 / 3;
+    }
+
+    .case__point {
+      grid-template-columns: 1fr;
+      row-gap: 0.25rem;
+    }
+
+    .case__next {
+      align-items: flex-start;
+    }
+  }
+</style>

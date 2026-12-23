@@ -1,0 +1,161 @@
+---
+import Arrow from "./Arrow.astro";
+
+const pathname = Astro.url.pathname;
+const isHome = pathname === "/" || pathname === "";
+const sectionHref = (hash: string) => (isHome ? hash : `/${hash}`);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer on-dark" data-header-dark>
+  <div class="wrap site-footer__top">
+    <div class="site-footer__brand">
+      <p class="site-footer__name">Nobbel Kaisar Bhumi</p>
+      <p class="site-footer__line">Design engineer &amp; UI/UX designer in Malang, Indonesia.</p>
+    </div>
+
+    <nav class="site-footer__nav" aria-label="Footer">
+      <a href="/work/">Work</a>
+      <a href={sectionHref("#handoff")}>The Handoff</a>
+      <a href={sectionHref("#about")}>About</a>
+      <a href={sectionHref("#contact")}>Contact</a>
+    </nav>
+
+    <div class="site-footer__elsewhere">
+      <p class="site-footer__label">Elsewhere</p>
+      <a href="mailto:itsnobberu@gmail.com">Email</a>
+      <a href="https://github.com/nobberu" target="_blank" rel="noopener noreferrer">
+        GitHub <Arrow size={12} />
+      </a>
+      <a href="https://linkedin.com/in/nobberu" target="_blank" rel="noopener noreferrer">
+        LinkedIn <Arrow size={12} />
+      </a>
+      <a href="https://instagram.com/nobberu" target="_blank" rel="noopener noreferrer">
+        Instagram <Arrow size={12} />
+      </a>
+    </div>
+  </div>
+
+  <div class="wrap site-footer__bottom">
+    <p>© {year} Nobbel Kaisar Bhumi</p>
+    <p>Built with Astro + Svelte. Set in Instrument Sans.</p>
+    <a class="site-footer__top-link" href="#top">Back to top <Arrow dir="u" size={13} /></a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ink);
+    color: var(--paper);
+    padding-block: clamp(3.5rem, 6vw, 5.5rem) 2rem;
+  }
+
+  .site-footer__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.9fr) minmax(0, 0.65fr);
+    gap: 2.5rem 4rem;
+    align-items: start;
+  }
+
+  .site-footer__name {
+    font-size: clamp(1.6rem, 2.4vw, 2.3rem);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+
+  .site-footer__line {
+    margin-top: 0.8rem;
+    color: rgba(244, 242, 236, 0.62);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    max-width: 30ch;
+  }
+
+  .site-footer__nav {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 0.55rem 2.5rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .site-footer__elsewhere {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .site-footer__label {
+    margin-bottom: 0.35rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: rgba(244, 242, 236, 0.5);
+  }
+
+  .site-footer a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: rgba(244, 242, 236, 0.86);
+    transition: color 220ms var(--ease-soft);
+  }
+
+  .site-footer a:hover {
+    color: #fff;
+  }
+
+  .site-footer__nav a {
+    padding-block: 0.15rem;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 380ms var(--ease), color 220ms var(--ease-soft);
+  }
+
+  .site-footer__nav a:hover {
+    background-size: 100% 1px;
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(244, 242, 236, 0.14);
+    font-size: 0.8125rem;
+    color: rgba(244, 242, 236, 0.52);
+  }
+
+  .site-footer__top-link {
+    gap: 0.4rem;
+  }
+
+  @media (max-width: 900px) {
+    .site-footer__top {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .site-footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .site-footer__top {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .site-footer__bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

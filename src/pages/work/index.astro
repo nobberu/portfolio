@@ -1,0 +1,129 @@
+---
+import { getImage } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import WorkExplorer from "../../components/WorkExplorer.svelte";
+import { workImages, type WorkImageKey } from "../../data/images";
+import {
+  disciplineCounts,
+  disciplineLabels,
+  projects,
+  type Discipline,
+} from "../../data/projects";
+
+const counts = disciplineCounts();
+
+const explorerProjects = await Promise.all(
+  projects.map(async (project) => {
+    const source = workImages[project.coverKey as WorkImageKey];
+    const cover = await getImage({
+      src: source,
+      widths: [480, 720, 960, 1280],
+      format: "webp",
+      quality: 82,
+    });
+
+    return {
+      slug: project.slug,
+      title: project.title,
+      tagline: project.tagline,
+      role: project.role,
+      year: project.year,
+      disciplines: project.disciplines as Discipline[],
+      stack: project.stack,
+      caseStudy: project.caseStudy,
+      href: project.caseStudy ? `/work/${project.slug}/` : project.repo,
+      external: !project.caseStudy,
+      cover: {
+        src: cover.src,
+        srcset: cover.srcSet.attribute,
+        width: source.width,
+        height: source.height,
+        alt: project.coverAlt,
+        fit: project.coverFit,
+        position: project.coverPosition ?? "50% 50%",
+        tone: project.tone,
+      },
+    };
+  }),
+);
+
+const description =
+  "Six projects by Nobbel Kaisar Bhumi across product design, frontend engineering and brand & web — with full case studies for Kabarin, Skiff and PunyaSiapa.";
+---
+
+<BaseLayout title="Work" description={description}>
+  <section class="work-hero" aria-labelledby="work-title">
+    <div class="wrap">
+      <p class="work-hero__label">Work · 2026</p>
+      <div class="work-hero__row">
+        <h1 id="work-title" class="work-hero__title">Work, in full.</h1>
+        <p class="work-hero__lead">
+          Six projects across product, frontend and brand &amp; web. Three include the full case study.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <WorkExplorer
+      client:load
+      projects={explorerProjects}
+      labels={disciplineLabels}
+      counts={counts}
+    />
+  </div>
+</BaseLayout>
+
+<style>
+  .work-hero {
+    padding-block: clamp(2.25rem, 5vw, 4rem) clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .work-hero__label {
+    margin-bottom: 1.25rem;
+    font-size: 0.8125rem;
+    font-weight: 550;
+    color: var(--muted);
+  }
+
+  .work-hero__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1.25rem 3rem;
+  }
+
+  .work-hero__title {
+    font-size: clamp(3rem, 7.6vw, 7.25rem);
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    font-weight: 650;
+    color: var(--ink);
+  }
+
+  .work-hero__lead {
+    max-width: 36ch;
+    padding-bottom: 0.5rem;
+    font-size: clamp(1.025rem, 1.25vw, 1.2rem);
+    line-height: 1.45;
+    letter-spacing: -0.012em;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 720px) {
+    .work-hero {
+      padding-top: 1.75rem;
+      padding-bottom: 2.25rem;
+    }
+
+    .work-hero__row {
+      align-items: flex-start;
+      gap: 1.1rem;
+    }
+
+    .work-hero__lead {
+      padding-bottom: 0;
+    }
+  }
+</style>

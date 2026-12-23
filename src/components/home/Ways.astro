@@ -1,0 +1,180 @@
+---
+import Arrow from "../Arrow.astro";
+
+const ways = [
+  {
+    title: "Product design & UI/UX",
+    text: "Flows, wireframes and interface systems for web and mobile products.",
+    tools: "Journey mapping · Wireframes · Design systems · Prototypes",
+  },
+  {
+    title: "Design engineering & frontend",
+    text: "The build side of the handoff: accessible, fast frontends in Astro, Svelte and React.",
+    tools: "Astro · Svelte 5 · React · TypeScript · Tailwind CSS",
+  },
+  {
+    title: "Brand & web presence",
+    text: "Image-led sites and a clear visual voice for small teams, studios and growing services.",
+    tools: "Art direction · Web design · Astro sites · Motion",
+  },
+];
+---
+
+<section id="ways" class="section ways" aria-labelledby="ways-title">
+  <div class="wrap">
+    <div class="ways__head">
+      <h2 id="ways-title" class="display ways__title">Ways to work together</h2>
+      <p class="lead ways__lead">Three ways I usually help teams, from the first flow to the shipped frontend.</p>
+    </div>
+
+    <div class="ways__list">
+      {ways.map((way) => (
+        <article class="way reveal">
+          <div class="way__title-wrap">
+            <span class="way__mark" aria-hidden="true"></span>
+            <h3 class="way__title">{way.title}</h3>
+          </div>
+          <div class="way__body">
+            <p class="way__text">{way.text}</p>
+            <p class="way__tools" data-list>{way.tools}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="ways__foot">
+      <p class="ways__ask">Have something in mind?</p>
+      <a class="text-link" href="#contact">Tell me what you're building <Arrow size={14} /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ways {
+    position: relative;
+  }
+
+  .ways__head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3.2vw, 3.5rem);
+    row-gap: 1.25rem;
+    align-items: end;
+    margin-bottom: clamp(2.25rem, 4.5vw, 4rem);
+  }
+
+  .ways__title {
+    grid-column: 1 / span 8;
+  }
+
+  .ways__lead {
+    grid-column: 9 / span 4;
+    justify-self: end;
+    padding-bottom: 0.35rem;
+  }
+
+  .ways__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .way {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3.2vw, 3.5rem);
+    row-gap: 0.6rem;
+    align-items: start;
+    padding-block: clamp(1.75rem, 3.2vw, 2.6rem);
+  }
+
+  .way__title-wrap {
+    grid-column: 1 / span 7;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    min-width: 0;
+  }
+
+  .way__mark {
+    width: 0.55rem;
+    height: 0.55rem;
+    flex: none;
+    margin-top: 0.65em;
+    background: var(--ultra);
+    border-radius: 1px;
+  }
+
+  .way__title {
+    font-size: clamp(1.7rem, 3.4vw, 3.1rem);
+    line-height: 1.02;
+    letter-spacing: -0.052em;
+    font-weight: 600;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .way__body {
+    grid-column: 8 / span 5;
+    padding-top: 0.45rem;
+  }
+
+  .way__text {
+    font-size: clamp(1rem, 1.15vw, 1.1rem);
+    line-height: 1.48;
+    color: var(--ink-soft);
+    max-width: 36ch;
+  }
+
+  .way__tools {
+    margin-top: 0.75rem;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .ways__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.25rem;
+    margin-top: clamp(1.25rem, 2.5vw, 2rem);
+    padding-top: clamp(1.5rem, 2.6vw, 2.25rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .ways__ask {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    .ways__title,
+    .ways__lead {
+      grid-column: 1 / -1;
+    }
+
+    .ways__lead {
+      justify-self: start;
+      padding-bottom: 0;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .way {
+      grid-template-columns: 1fr;
+      row-gap: 0.7rem;
+    }
+
+    .way__title-wrap,
+    .way__body {
+      grid-column: 1;
+    }
+
+    .way__body {
+      padding-top: 0;
+      padding-left: calc(0.55rem + 0.9rem);
+    }
+  }
+</style>

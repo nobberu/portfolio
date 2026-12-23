@@ -1,0 +1,232 @@
+---
+import Arrow from "../Arrow.astro";
+import ProjectCard from "../ProjectCard.astro";
+import { homeProjects } from "../../data/projects";
+
+const [skiff, jti, punyasiapa, samira, fullfocus] = homeProjects;
+---
+
+<section id="work" class="section work" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__copy">
+        <h2 id="work-title" class="display">Selected work</h2>
+        <p class="lead">Product interfaces, frontends and brand sites, carried from first sketch to launch.</p>
+      </div>
+      <a class="text-link work__all" href="/work/">All six projects <Arrow size={14} /></a>
+    </div>
+
+    <div class="work-grid">
+      <div class="work-cell work-cell--skiff">
+        <ProjectCard project={skiff} sizes="(max-width: 900px) calc(100vw - 2.5rem), 58vw" />
+      </div>
+
+      <div class="work-cell work-cell--jti">
+        <ProjectCard project={jti} sizes="(max-width: 900px) calc(100vw - 2.5rem), 40vw" />
+      </div>
+
+      <div class="work-cell work-cell--punya">
+        <ProjectCard project={punyasiapa} sizes="(max-width: 900px) calc(100vw - 2.5rem), 40vw" />
+      </div>
+
+      <div class="work-cell work-cell--samira">
+        <ProjectCard project={samira} sizes="(max-width: 900px) calc(100vw - 2.5rem), 58vw" />
+      </div>
+
+      <div class="work-cell work-cell--fullfocus">
+        <ProjectCard project={fullfocus} sizes="(max-width: 900px) calc(100vw - 2.5rem), 58vw" />
+      </div>
+
+      <aside class="work-pointer reveal" aria-labelledby="work-pointer-title">
+        <p class="work-pointer__label">Also in the studio</p>
+        <p id="work-pointer-title" class="work-pointer__title">Kabarin</p>
+        <p class="work-pointer__text">
+          Community elderly care, coordinated through WhatsApp. It takes the full stage just below.
+        </p>
+        <div class="work-pointer__actions">
+          <a class="work-pointer__link" href="/work/kabarin/">Read the case study <Arrow size={14} /></a>
+          <a class="work-pointer__sub" href="#kabarin">See the spotlight <Arrow dir="d" size={12} /></a>
+        </div>
+        <span class="work-pointer__mark" aria-hidden="true"></span>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .work {
+    padding-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .work__all {
+    flex: none;
+    margin-bottom: 0.35rem;
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3.2vw, 3.5rem);
+    row-gap: clamp(3.5rem, 6.5vw, 6.5rem);
+    align-items: start;
+  }
+
+  .work-cell {
+    min-width: 0;
+  }
+
+  .work-cell--skiff {
+    grid-column: 1 / span 7;
+    --ratio: 16 / 11;
+  }
+
+  .work-cell--jti {
+    grid-column: 8 / span 5;
+    margin-top: clamp(2.25rem, 6vw, 5.5rem);
+    --ratio: 4 / 3.4;
+  }
+
+  .work-cell--punya {
+    grid-column: 1 / span 5;
+    --ratio: 4 / 3;
+  }
+
+  .work-cell--samira {
+    grid-column: 6 / span 7;
+    margin-top: clamp(1.5rem, 4vw, 3.75rem);
+    --ratio: 16 / 10;
+  }
+
+  .work-cell--fullfocus {
+    grid-column: 1 / span 7;
+    --ratio: 16 / 10;
+  }
+
+  .work-pointer {
+    position: relative;
+    grid-column: 8 / span 5;
+    align-self: center;
+    overflow: hidden;
+    padding: clamp(1.75rem, 3vw, 2.75rem);
+    border-radius: clamp(1rem, 1.8vw, 1.5rem);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .work-pointer__label {
+    font-size: 0.8125rem;
+    font-weight: 550;
+    color: rgba(244, 242, 236, 0.56);
+  }
+
+  .work-pointer__title {
+    margin-top: 1.5rem;
+    font-size: clamp(2.4rem, 4.2vw, 4rem);
+    line-height: 0.95;
+    font-weight: 600;
+    letter-spacing: -0.055em;
+    color: var(--paper);
+  }
+
+  .work-pointer__text {
+    margin-top: 1rem;
+    max-width: 27ch;
+    font-size: 1rem;
+    line-height: 1.48;
+    color: rgba(244, 242, 236, 0.74);
+  }
+
+  .work-pointer__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    margin-top: 2rem;
+  }
+
+  .work-pointer__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    color: var(--paper);
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 0.2rem;
+    transition: color 220ms var(--ease-soft);
+  }
+
+  .work-pointer__link :global(svg) {
+    transition: transform 420ms var(--ease);
+  }
+
+  .work-pointer__link:hover {
+    color: #fce4cf;
+  }
+
+  .work-pointer__link:hover :global(svg) {
+    transform: translate(3px, -3px);
+  }
+
+  .work-pointer__sub {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding-block: 0.35rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: rgba(244, 242, 236, 0.56);
+    transition: color 220ms var(--ease-soft);
+  }
+
+  .work-pointer__sub:hover {
+    color: var(--paper);
+  }
+
+  .work-pointer__mark {
+    position: absolute;
+    right: -2.25rem;
+    bottom: -2.25rem;
+    width: 8rem;
+    height: 8rem;
+    border-radius: 50%;
+    background: var(--ultra);
+    opacity: 0.9;
+    pointer-events: none;
+  }
+
+  @media (max-width: 900px) {
+    .work-grid {
+      grid-template-columns: 1fr;
+      row-gap: 3.5rem;
+    }
+
+    .work-cell {
+      grid-column: 1 !important;
+      margin-top: 0 !important;
+    }
+
+    .work-cell--skiff,
+    .work-cell--jti {
+      --ratio: 16 / 11;
+    }
+
+    .work-cell--punya,
+    .work-cell--samira,
+    .work-cell--fullfocus {
+      --ratio: 16 / 10;
+    }
+
+    .work-pointer {
+      grid-column: 1 !important;
+    }
+
+    .work__all {
+      margin-bottom: 0;
+    }
+  }
+</style>

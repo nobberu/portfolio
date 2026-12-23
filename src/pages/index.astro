@@ -1,57 +1,41 @@
 ---
-import Layout from "../layouts/layout.astro";
-import Pixelated from "../components/pixelated.svelte";
-import { ArrowBendRightDown } from "phosphor-svelte";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import About from "../components/home/About.astro";
+import Contact from "../components/home/Contact.astro";
+import HandoffStage from "../components/HandoffStage.svelte";
+import Hero from "../components/home/Hero.astro";
+import KabarinSpotlight from "../components/home/KabarinSpotlight.astro";
+import SelectedWork from "../components/home/SelectedWork.astro";
+import Toolkit from "../components/home/Toolkit.astro";
+import Ways from "../components/home/Ways.astro";
 
-import bg from "../assets/bg.jpg";
+const description =
+  "Nobbel Kaisar Bhumi is a design engineer and UI/UX designer in Malang, Indonesia. He designs interfaces and builds the frontend that ships them.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Nobbel Kaisar Bhumi",
+  jobTitle: "Design engineer & UI/UX designer",
+  url: "https://nobberu.void.app/",
+  email: "mailto:itsnobberu@gmail.com",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Malang",
+    addressCountry: "ID",
+  },
+  knowsAbout: ["Product design", "UI/UX design", "Design engineering", "Frontend development", "Design systems"],
+  sameAs: ["https://github.com/nobberu", "https://linkedin.com/in/nobberu", "https://instagram.com/nobberu"],
+};
 ---
 
-<Layout pageTitle="Portfolio" description="#" image="#" url="#">
-    <!-- Global side border -->
-    <div class="h-fit border-x mx-[7.8125vw] pt-[9.26vh]">
-        <!-- Tiny balls -->
-        <div class="relative w-full z-5">
-            <div class="absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 size-3 rounded-full bg-dark"></div>
-            <div class="absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 size-3 rounded-full bg-dark"></div>
-        </div>
-        <!-- Hero -->
-        <div class="relative overflow-hidden flex flex-col justify-between p-[5.2vw] h-[77vh] font-bold">
-            <div class="absolute inset-0">
-                <Pixelated
-                    client:load
-                    imageSrc={bg.src}
-                    grid={15}
-                    mouse={0.15}
-                    strength={0.15}
-                    relaxation={0.9}
-                    class="w-full h-full"
-                />
-            </div>
-
-            <p class="w-fit z-1 ml-auto text-right pointer-events-none">
-                turning complexity into clarity<br />through design, interaction,<br />and frontend craft.
-            </p>
-
-            <div class="w-fit z-1 pointer-events-none">
-                <p class="w-fit text-light bg-dark px-4 py-2 text-2xl tracking-[-1.32px] mb-3">nobbel k. bhumi</p>
-                <h1 class="text-8xl tracking-[-5.28px]">
-                    creative ui <span class="italic text-4xl text-dark-z-1 tracking-[-1.98px]">into</span>
-                    <br />
-                    digital experiences
-                </h1>
-                <p class="w-fit text-light bg-dark px-4 py-2 text-2xl tracking-[-1.32px] mt-3 ml-auto">
-                    based in Indonesia
-                </p>
-            </div>
-        </div>
-        <!-- Tiny balls & Line -->
-        <div class="relative w-full z-5">
-            <hr class="mx-[-7.8125vw]" />
-            <div class="absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 size-3 rounded-full bg-dark"></div>
-            <div class="absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 size-3 rounded-full bg-dark"></div>
-        </div>
-        <div class="relative overflow-hidden flex flex-col items-center p-[3.125vw] h-[77vh] font-bold">
-            <ArrowBendRightDown weight="fill" class="size-11 text-dark" />
-        </div>
-    </div>
-</Layout>
+<BaseLayout description={description} jsonLd={jsonLd}>
+  <Hero />
+  <SelectedWork />
+  <HandoffStage client:idle />
+  <KabarinSpotlight />
+  <Ways />
+  <About />
+  <Toolkit />
+  <Contact />
+</BaseLayout>

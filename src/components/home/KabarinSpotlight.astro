@@ -1,0 +1,301 @@
+---
+import { Image } from "astro:assets";
+import Arrow from "../Arrow.astro";
+import { workImages } from "../../data/images";
+---
+
+<section id="kabarin" class="spotlight" aria-labelledby="kabarin-title">
+  <div class="wrap spotlight__inner">
+    <div class="spotlight__head">
+      <div class="spotlight__title-wrap">
+        <p class="spotlight__label">Case study · Kabarin</p>
+        <h2 id="kabarin-title" class="spotlight__title">The check-in that knows who to call.</h2>
+      </div>
+
+      <div class="spotlight__intro">
+        <p class="spotlight__lead">
+          Kabarin turns a daily WhatsApp greeting into a calm safety net for older neighbours.
+        </p>
+        <a class="btn spotlight__cta" href="/work/kabarin/">Read the Kabarin case study <Arrow size={15} /></a>
+      </div>
+    </div>
+
+    <div class="spotlight__visual">
+      <figure class="spotlight__figure spotlight__figure--main reveal">
+        <div class="spotlight__frame spotlight__frame--landing">
+          <Image
+            src={workImages["kabarin-landing"]}
+            alt="Kabarin landing page with the headline Menjaga Lansia Bersama, Dari Tingkat RT Hingga Keluarga"
+            widths={[640, 960, 1280, 1600]}
+            sizes="(max-width: 900px) calc(100vw - 2.5rem), 62vw"
+            format="webp"
+            quality={82}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <figcaption>Kabarin landing page, from the built web app.</figcaption>
+      </figure>
+
+      <figure class="spotlight__figure spotlight__figure--system reveal">
+        <div class="spotlight__frame spotlight__frame--system">
+          <Image
+            src={workImages["kabarin-system"]}
+            alt="Kabarin interface foundations board with type specimen, semantic colour swatches and a sample risk score card"
+            widths={[360, 540, 720]}
+            sizes="(max-width: 900px) 70vw, 28vw"
+            format="webp"
+            quality={82}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <figcaption>Interface foundations — type, tokens and risk card. Sample content.</figcaption>
+      </figure>
+    </div>
+
+    <dl class="spotlight__facts" data-list>
+      <div class="spotlight__fact">
+        <dt>WhatsApp-native</dt>
+        <dd>Residents reply to a familiar morning message. There is no new app to learn.</dd>
+      </div>
+      <div class="spotlight__fact">
+        <dt>Triaged, not guessed</dt>
+        <dd>Replies become a 0–100 risk score, a short narrative and the dimensions behind it.</dd>
+      </div>
+      <div class="spotlight__fact">
+        <dt>Tiered escalation</dt>
+        <dd>From neighbour volunteer to family, RT cadre and the local health facility.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .spotlight {
+    position: relative;
+    padding-block: clamp(5.5rem, 9.5vw, 10rem);
+    background: var(--periwinkle);
+    color: var(--ink);
+  }
+
+  .spotlight__inner {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .spotlight__head,
+  .spotlight__visual,
+  .spotlight__facts {
+    grid-column: 1 / -1;
+  }
+
+  .spotlight__head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3.2vw, 3.5rem);
+    row-gap: 1.75rem;
+    align-items: end;
+  }
+
+  .spotlight__title-wrap {
+    grid-column: 1 / span 7;
+  }
+
+  .spotlight__label {
+    margin-bottom: 1.25rem;
+    font-size: 0.8125rem;
+    font-weight: 550;
+    color: #4a5287;
+  }
+
+  .spotlight__title {
+    max-width: 15ch;
+    font-size: clamp(2.6rem, 5vw, 5.1rem);
+    line-height: 0.93;
+    letter-spacing: -0.058em;
+    font-weight: 600;
+    color: #14172f;
+  }
+
+  .spotlight__intro {
+    grid-column: 9 / span 4;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.4rem;
+  }
+
+  .spotlight__lead {
+    font-size: clamp(1.025rem, 1.25vw, 1.2rem);
+    line-height: 1.45;
+    letter-spacing: -0.012em;
+    color: #2e3357;
+    max-width: 32ch;
+  }
+
+  .spotlight__cta {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .spotlight__cta:hover {
+    background: #fff;
+    color: #14172f;
+  }
+
+  .spotlight__visual {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1.25rem, 2.8vw, 3rem);
+    row-gap: 2.25rem;
+    align-items: start;
+    margin-top: clamp(3rem, 6vw, 5.5rem);
+  }
+
+  .spotlight__figure {
+    min-width: 0;
+  }
+
+  .spotlight__figure--main {
+    grid-column: 1 / span 7;
+    --ratio: 16 / 10;
+  }
+
+  .spotlight__figure--system {
+    grid-column: 8 / span 5;
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+    --ratio: 16 / 11;
+  }
+
+  .spotlight__frame {
+    overflow: hidden;
+    border-radius: clamp(1rem, 1.6vw, 1.4rem);
+    background: #fbfaf6;
+    box-shadow: 0 26px 54px rgba(30, 36, 94, 0.16);
+  }
+
+  .spotlight__frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .spotlight__frame--landing {
+    aspect-ratio: var(--ratio);
+  }
+
+  .spotlight__frame--landing :global(img) {
+    object-position: 50% 0%;
+  }
+
+  .spotlight__frame--system {
+    aspect-ratio: var(--ratio);
+    background: #f3f4f8;
+  }
+
+  .spotlight__frame--system :global(img) {
+    object-position: 50% 50%;
+  }
+
+  .spotlight__figure figcaption {
+    margin-top: 0.85rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: #4a5287;
+  }
+
+  .spotlight__facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem clamp(1.5rem, 3vw, 3rem);
+    margin: clamp(3.25rem, 6vw, 5.25rem) 0 0;
+    padding-top: clamp(1.75rem, 3vw, 2.5rem);
+    border-top: 1px solid rgba(20, 23, 47, 0.18);
+  }
+
+  .spotlight__fact dt {
+    font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: #14172f;
+  }
+
+  .spotlight__fact dd {
+    margin: 0.5rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.48;
+    color: #363b64;
+    max-width: 34ch;
+  }
+
+  @media (max-width: 900px) {
+    .spotlight__title-wrap,
+    .spotlight__intro {
+      grid-column: 1 / -1;
+    }
+
+    .spotlight__intro {
+      gap: 1.25rem;
+    }
+
+    .spotlight__title {
+      max-width: 17ch;
+    }
+
+    .spotlight__figure--main {
+      grid-column: 1 / span 7;
+    }
+
+    .spotlight__figure--system {
+      grid-column: 8 / span 5;
+      margin-top: 2.25rem;
+    }
+
+    .spotlight__facts {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .spotlight {
+      padding-block: 4.75rem;
+    }
+
+    .spotlight__label {
+      margin-bottom: 0.9rem;
+    }
+
+    .spotlight__title {
+      max-width: 16ch;
+    }
+
+    .spotlight__visual {
+      grid-template-columns: 1fr;
+      margin-top: 2.5rem;
+      row-gap: 2rem;
+    }
+
+    .spotlight__figure--main,
+    .spotlight__figure--system {
+      grid-column: 1;
+      margin-top: 0;
+    }
+
+    .spotlight__figure--main {
+      --ratio: 16 / 11;
+    }
+
+    .spotlight__figure--system {
+      --ratio: 16 / 10;
+    }
+
+    .spotlight__facts {
+      margin-top: 2.75rem;
+      padding-top: 1.5rem;
+    }
+  }
+</style>
