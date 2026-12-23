@@ -26,6 +26,7 @@
     disciplines: Discipline[];
     stack: string[];
     caseStudy: boolean;
+    linkKind: "repo" | "live";
     href: string;
     external: boolean;
     cover: ExplorerCover;
@@ -45,6 +46,9 @@
 
   const filters: Filter[] = ["all", "product", "frontend", "brand"];
   const filterLabel = (filter: Filter) => (filter === "all" ? "All" : labels[filter]);
+  const kindLabel = (project: ExplorerProject) =>
+    project.caseStudy ? "Case study" : project.linkKind === "live" ? "Live site" : "Repository";
+  const linkNoun = (project: ExplorerProject) => (project.linkKind === "live" ? "live site" : "repository");
 
   const visible = $derived(
     discipline === "all" ? projects : projects.filter((project) => project.disciplines.includes(discipline)),
@@ -148,7 +152,7 @@
               href={project.href}
               target={project.external ? "_blank" : undefined}
               rel={project.external ? "noopener noreferrer" : undefined}
-              aria-label={`${project.title} — ${project.tagline}${project.external ? " (opens the repository in a new tab)" : " — read the case study"}`}
+              aria-label={`${project.title} — ${project.tagline}${project.external ? ` (opens the ${linkNoun(project)} in a new tab)` : " — read the case study"}`}
             >
               <div
                 class="card__media"
@@ -178,7 +182,7 @@
                   <span>{project.role}</span>
                   <span>{project.stack.slice(0, 2).join(" · ")} · {project.year}</span>
                   <span class="card__kind">
-                    {project.caseStudy ? "Case study" : "Repository"}{project.status === "ongoing" ? " · Ongoing" : ""}
+                    {kindLabel(project)}{project.status === "ongoing" ? " · Ongoing" : ""}
                   </span>
                 </p>
               </div>
@@ -195,7 +199,7 @@
               href={project.href}
               target={project.external ? "_blank" : undefined}
               rel={project.external ? "noopener noreferrer" : undefined}
-              aria-label={`${project.title} — ${project.tagline}${project.external ? " (opens the repository in a new tab)" : " — read the case study"}`}
+              aria-label={`${project.title} — ${project.tagline}${project.external ? ` (opens the ${linkNoun(project)} in a new tab)` : " — read the case study"}`}
             >
               <span class="index-title">
                 {project.title}

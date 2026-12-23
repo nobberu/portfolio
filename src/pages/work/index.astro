@@ -11,6 +11,8 @@ import {
 } from "../../data/projects";
 
 const counts = disciplineCounts();
+const projectCount = projects.length;
+const caseStudyCount = projects.filter((project) => project.caseStudy).length;
 
 const explorerProjects = await Promise.all(
   projects.map(async (project) => {
@@ -32,7 +34,8 @@ const explorerProjects = await Promise.all(
       disciplines: project.disciplines as Discipline[],
       stack: project.stack,
       caseStudy: project.caseStudy,
-      href: project.caseStudy ? `/work/${project.slug}/` : project.repo,
+      linkKind: project.linkKind,
+      href: project.caseStudy ? `/work/${project.slug}/` : project.url,
       external: !project.caseStudy,
       cover: {
         src: cover.src,
@@ -48,8 +51,7 @@ const explorerProjects = await Promise.all(
   }),
 );
 
-const description =
-  "Six projects by Nobbel Kaisar Bhumi across product design, frontend engineering and brand & web — with full case studies for Kabarin, Skiff and PunyaSiapa.";
+const description = `${projectCount} projects by Nobbel Kaisar Bhumi across product design, frontend engineering and brand & web — with full case studies for Kabarin, Skiff and PunyaSiapa.`;
 ---
 
 <BaseLayout title="Work" description={description}>
@@ -59,7 +61,8 @@ const description =
       <div class="work-hero__row">
         <h1 id="work-title" class="work-hero__title">Work, in full.</h1>
         <p class="work-hero__lead">
-          Six projects across product, frontend and brand &amp; web. Three include the full case study.
+          {projectCount} projects across product, frontend and brand &amp; web. {caseStudyCount} include the full
+          case study.
         </p>
       </div>
     </div>

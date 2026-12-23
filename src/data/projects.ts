@@ -19,7 +19,8 @@ export type Project = {
   coverPosition?: string;
   tone: string;
   caseStudy: boolean;
-  repo: string;
+  url: string;
+  linkKind: "repo" | "live";
   /** Position in the home-page edit. Kabarin has its own spotlight and is left out of this grid. */
   homeOrder?: number;
 };
@@ -47,7 +48,8 @@ export const projects: Project[] = [
     coverPosition: "50% 0%",
     tone: "#f3f4f8",
     caseStudy: true,
-    repo: "https://github.com/Atherizz/kabarin",
+    url: "https://github.com/Atherizz/kabarin",
+    linkKind: "repo",
   },
   {
     slug: "skiff",
@@ -63,7 +65,8 @@ export const projects: Project[] = [
     coverFit: "cover",
     tone: "#dbe6ef",
     caseStudy: true,
-    repo: "https://github.com/nobberu/Skiff",
+    url: "https://github.com/nobberu/Skiff",
+    linkKind: "repo",
     homeOrder: 1,
   },
   {
@@ -80,7 +83,8 @@ export const projects: Project[] = [
     coverFit: "contain",
     tone: "#fce4cf",
     caseStudy: false,
-    repo: "https://github.com/wrideveloper/jti-connect",
+    url: "https://github.com/wrideveloper/jti-connect",
+    linkKind: "repo",
     homeOrder: 2,
   },
   {
@@ -98,7 +102,8 @@ export const projects: Project[] = [
     coverPosition: "50% 42%",
     tone: "#eff5fe",
     caseStudy: true,
-    repo: "https://github.com/nobberu/PunyaSiapa",
+    url: "https://github.com/nobberu/PunyaSiapa",
+    linkKind: "repo",
     homeOrder: 3,
   },
   {
@@ -117,25 +122,47 @@ export const projects: Project[] = [
     coverPosition: "50% 0%",
     tone: "#f7fafc",
     caseStudy: false,
-    repo: "https://github.com/tampak-dev/UmrohSamiraKediri",
+    url: "https://github.com/tampak-dev/UmrohSamiraKediri",
+    linkKind: "repo",
     homeOrder: 4,
   },
   {
-    slug: "fullfocus",
-    title: "Fullfocus",
-    tagline: "A focus timer and to-do list that stays out of the way.",
-    role: "Idea & development",
+    slug: "smilework",
+    title: "Smilework.id",
+    tagline: "An interior and lighting studio's site, led by installation photography.",
+    role: "Main frontend & UI/UX, tampak.dev",
     year: "2026",
     status: "shipped",
-    disciplines: ["product"],
-    stack: ["Expo", "React Native", "TypeScript"],
-    coverKey: "fullfocus-cover",
+    disciplines: ["frontend", "brand"],
+    stack: ["GSAP", "Lenis", "CSS"],
+    coverKey: "smilework-home",
     coverAlt:
-      "Fullfocus app home screen on a phone mockup beside the words Focus, without the friction",
+      "Smilework.id homepage reading “Where expertise meet elegance results” beside a lit building facade",
     coverFit: "cover",
-    tone: "#0c1715",
+    coverPosition: "25% 50%",
+    tone: "#5a0a32",
     caseStudy: false,
-    repo: "https://github.com/nobberu/fullfocus",
+    url: "https://smilework.id/",
+    linkKind: "live",
+  },
+  {
+    slug: "wridev",
+    title: "Wridev.id",
+    tagline: "Workshop Riset Informatika's community site for talent, research and articles.",
+    role: "Frontend contributor",
+    year: "2026",
+    status: "shipped",
+    disciplines: ["frontend", "brand"],
+    stack: ["Astro", "Tailwind CSS", "Svelte"],
+    coverKey: "wridev-home",
+    coverAlt:
+      "Workshop Riset Informatika homepage with the headline Explore Knowledge, Unlock Potential, Shine",
+    coverFit: "cover",
+    coverPosition: "50% 35%",
+    tone: "#f7f9fc",
+    caseStudy: false,
+    url: "https://wridev.id/en/",
+    linkKind: "live",
     homeOrder: 5,
   },
 ];

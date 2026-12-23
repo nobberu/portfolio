@@ -1,9 +1,9 @@
 ---
 import Arrow from "../Arrow.astro";
 import ProjectCard from "../ProjectCard.astro";
-import { homeProjects } from "../../data/projects";
+import { homeProjects, projects } from "../../data/projects";
 
-const [skiff, jti, punyasiapa, samira, fullfocus] = homeProjects;
+const [skiff, jti, punyasiapa, samira, wridev] = homeProjects;
 ---
 
 <section id="work" class="section work" aria-labelledby="work-title">
@@ -13,7 +13,7 @@ const [skiff, jti, punyasiapa, samira, fullfocus] = homeProjects;
         <h2 id="work-title" class="display">Selected work</h2>
         <p class="lead">Product interfaces, frontends and brand sites, carried from first sketch to launch.</p>
       </div>
-      <a class="text-link work__all" href="/work/">All six projects <Arrow size={14} /></a>
+      <a class="text-link work__all" href="/work/">All {projects.length} projects <Arrow size={14} /></a>
     </div>
 
     <div class="work-grid">
@@ -33,8 +33,8 @@ const [skiff, jti, punyasiapa, samira, fullfocus] = homeProjects;
         <ProjectCard project={samira} sizes="(max-width: 900px) calc(100vw - 2.5rem), 58vw" />
       </div>
 
-      <div class="work-cell work-cell--fullfocus">
-        <ProjectCard project={fullfocus} sizes="(max-width: 900px) calc(100vw - 2.5rem), 58vw" />
+      <div class="work-cell work-cell--wridev">
+        <ProjectCard project={wridev} sizes="(max-width: 900px) calc(100vw - 2.5rem), 58vw" />
       </div>
 
       <aside class="work-pointer reveal" aria-labelledby="work-pointer-title">
@@ -97,7 +97,7 @@ const [skiff, jti, punyasiapa, samira, fullfocus] = homeProjects;
     --ratio: 16 / 10;
   }
 
-  .work-cell--fullfocus {
+  .work-cell--wridev {
     grid-column: 1 / span 7;
     --ratio: 16 / 10;
   }
@@ -217,7 +217,7 @@ const [skiff, jti, punyasiapa, samira, fullfocus] = homeProjects;
 
     .work-cell--punya,
     .work-cell--samira,
-    .work-cell--fullfocus {
+    .work-cell--wridev {
       --ratio: 16 / 10;
     }
 

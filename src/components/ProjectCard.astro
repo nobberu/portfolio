@@ -23,8 +23,10 @@ const {
 } = Astro.props;
 
 const cover = workImages[project.coverKey];
-const href = project.caseStudy ? `/work/${project.slug}/` : project.repo;
+const href = project.caseStudy ? `/work/${project.slug}/` : project.url;
 const external = !project.caseStudy;
+const linkNoun = project.linkKind === "live" ? "live site" : "repository";
+const kindLabel = project.caseStudy ? "Case study" : project.linkKind === "live" ? "Live site" : "Repository";
 const Heading = headingLevel;
 ---
 
@@ -34,7 +36,7 @@ const Heading = headingLevel;
     href={href}
     target={external ? "_blank" : undefined}
     rel={external ? "noopener noreferrer" : undefined}
-    aria-label={`${project.title} — ${project.tagline}${external ? " (opens the repository in a new tab)" : " — read the case study"}`}
+    aria-label={`${project.title} — ${project.tagline}${external ? ` (opens the ${linkNoun} in a new tab)` : " — read the case study"}`}
   >
     <div
       class:list={["project-card__media", { "project-card__media--contain": project.coverFit === "contain" }]}
@@ -66,7 +68,7 @@ const Heading = headingLevel;
         <span>{project.stack.slice(0, 2).join(" · ")} · {project.year}</span>
         {showKind && (
           <span class="project-card__kind">
-            {project.caseStudy ? "Case study" : "Repository"}{project.status === "ongoing" ? " · Ongoing" : ""}
+            {kindLabel}{project.status === "ongoing" ? " · Ongoing" : ""}
           </span>
         )}
       </p>
