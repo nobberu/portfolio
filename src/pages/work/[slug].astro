@@ -52,7 +52,9 @@ const jsonLd = {
 
         <div class="case__hero-grid">
           <div class="case__hero-title">
-            <p class="case__label">{study.project} · Case study</p>
+            <p class="case__label">
+              {study.project} · Case study{project?.status === "ongoing" ? " · Ongoing" : ""}
+            </p>
             <h1 class="case__title">{study.title}</h1>
           </div>
           <p class="case__deck">{study.deck}</p>

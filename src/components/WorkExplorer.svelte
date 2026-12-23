@@ -22,6 +22,7 @@
     tagline: string;
     role: string;
     year: string;
+    status: "shipped" | "ongoing";
     disciplines: Discipline[];
     stack: string[];
     caseStudy: boolean;
@@ -176,7 +177,9 @@
                 <p class="card__meta">
                   <span>{project.role}</span>
                   <span>{project.stack.slice(0, 2).join(" · ")} · {project.year}</span>
-                  <span class="card__kind">{project.caseStudy ? "Case study" : "Repository"}</span>
+                  <span class="card__kind">
+                    {project.caseStudy ? "Case study" : "Repository"}{project.status === "ongoing" ? " · Ongoing" : ""}
+                  </span>
                 </p>
               </div>
             </a>
@@ -200,7 +203,7 @@
               </span>
               <span class="index-meta">{project.disciplines.map((item) => labels[item]).join(" · ")}</span>
               <span class="index-role">{project.role}</span>
-              <span class="index-year">{project.year}</span>
+              <span class="index-year">{project.year}{project.status === "ongoing" ? " · Ongoing" : ""}</span>
             </a>
           </li>
         {/each}

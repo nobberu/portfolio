@@ -2,12 +2,15 @@ import type { WorkImageKey } from "./images";
 
 export type Discipline = "product" | "frontend" | "brand";
 
+export type ProjectStatus = "shipped" | "ongoing";
+
 export type Project = {
   slug: string;
   title: string;
   tagline: string;
   role: string;
   year: string;
+  status: ProjectStatus;
   disciplines: Discipline[];
   stack: string[];
   coverKey: WorkImageKey;
@@ -32,8 +35,9 @@ export const projects: Project[] = [
     slug: "kabarin",
     title: "Kabarin",
     tagline: "Community elderly care, coordinated through WhatsApp.",
-    role: "Product design & frontend",
+    role: "UI/UX contributor & frontend",
     year: "2026",
+    status: "shipped",
     disciplines: ["product", "frontend"],
     stack: ["Astro", "Svelte 5", "Hono", "PostgreSQL"],
     coverKey: "kabarin-landing",
@@ -51,6 +55,7 @@ export const projects: Project[] = [
     tagline: "A quiet glass note that lives on your desktop.",
     role: "Design & development",
     year: "2026",
+    status: "ongoing",
     disciplines: ["product", "frontend"],
     stack: ["Rust", "Slint", "Skia"],
     coverKey: "skiff-desktop",
@@ -65,8 +70,9 @@ export const projects: Project[] = [
     slug: "jti-connect",
     title: "JTI Connect",
     tagline: "One member platform for WRI's teams, projects and competitions.",
-    role: "Frontend contributor, WRI",
+    role: "Sole designer & frontend, WRI",
     year: "2026",
+    status: "shipped",
     disciplines: ["product", "frontend"],
     stack: ["Astro", "React", "Hono", "Cloudflare Workers"],
     coverKey: "jti-connect",
@@ -81,8 +87,9 @@ export const projects: Project[] = [
     slug: "punyasiapa",
     title: "PunyaSiapa",
     tagline: "A lost-and-found forum for the Polinema campus.",
-    role: "Frontend & UI, team project",
+    role: "Project manager & frontend",
     year: "2026",
+    status: "shipped",
     disciplines: ["product", "frontend"],
     stack: ["Native PHP", "Vanilla JS", "PostgreSQL"],
     coverKey: "punyasiapa-listings",
@@ -98,8 +105,9 @@ export const projects: Project[] = [
     slug: "samira-travel",
     title: "Samira Travel",
     tagline: "An image-led home for an Umrah travel operator.",
-    role: "Frontend & web, tampak.dev",
+    role: "Main frontend & UI/UX, tampak.dev",
     year: "2026",
+    status: "shipped",
     disciplines: ["frontend", "brand"],
     stack: ["Astro", "GSAP", "Cloudflare"],
     coverKey: "samira-home",
@@ -118,6 +126,7 @@ export const projects: Project[] = [
     tagline: "A focus timer and to-do list that stays out of the way.",
     role: "Idea & development",
     year: "2026",
+    status: "shipped",
     disciplines: ["product"],
     stack: ["Expo", "React Native", "TypeScript"],
     coverKey: "fullfocus-cover",

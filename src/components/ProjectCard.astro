@@ -64,7 +64,11 @@ const Heading = headingLevel;
       <p class="project-card__meta">
         <span>{project.role}</span>
         <span>{project.stack.slice(0, 2).join(" · ")} · {project.year}</span>
-        {showKind && <span class="project-card__kind">{project.caseStudy ? "Case study" : "Repository"}</span>}
+        {showKind && (
+          <span class="project-card__kind">
+            {project.caseStudy ? "Case study" : "Repository"}{project.status === "ongoing" ? " · Ongoing" : ""}
+          </span>
+        )}
       </p>
     </div>
   </a>
