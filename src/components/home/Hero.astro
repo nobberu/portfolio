@@ -365,6 +365,20 @@ import Arrow from "../Arrow.astro";
     }
   }
 
+  :global(html.motion) .hero__top,
+  :global(html.motion) .hero__line-inner,
+  :global(html.motion) .hero__copy,
+  :global(html.motion) .deck-card {
+    animation: none;
+  }
+
+  :global(html.motion) .hero__top,
+  :global(html.motion) .hero__line-inner,
+  :global(html.motion) .hero__copy,
+  :global(html.motion) .deck-card {
+    opacity: 0;
+  }
+
   @media (max-width: 560px) {
     .hero {
       padding-top: 1.75rem;
