@@ -53,9 +53,17 @@ const socialImage = new URL(image, site);
     <meta name="twitter:image" content={socialImage} />
     <meta name="generator" content={Astro.generator} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <script is:inline>
+      if (window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("motion");
+      }
+    </script>
     <slot name="head" />
   </head>
   <body>
+    <script>
+      import "../scripts/motion";
+    </script>
     <div id="top"></div>
     <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader />
