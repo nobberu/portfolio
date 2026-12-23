@@ -184,8 +184,8 @@
             <p class="step-kicker">Phase one</p>
             <h3 class="step-title">Start with what matters.</h3>
             <p class="step-text">
-              Before a component, we write down what the interface has to do: who needs attention first, what a
-              check-in feels like, and where this throughline could go wrong.
+              Before any component, I write down what the interface must do: who needs attention first, what a
+              check-in feels like, and where the thread could break.
             </p>
             <p class="step-note">The brief for Kabarin's morning dashboard — two residents, two next steps.</p>
           </div>
@@ -250,7 +250,7 @@
             <h3 class="step-title">Give every decision a name.</h3>
             <p class="step-text">
               Notes become tokens and components: semantic colour, spacing and type, wired into accessible markup.
-              The build can now be checked, not guessed.
+              From here, the build is checked, not guessed.
             </p>
             <p class="step-note">Real tokens and logic from Kabarin's interface foundations.</p>
           </div>

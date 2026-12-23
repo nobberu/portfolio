@@ -54,7 +54,7 @@ export const projects: Project[] = [
   {
     slug: "skiff",
     title: "Skiff",
-    tagline: "A quiet glass note that lives on your desktop.",
+    tagline: "An always-on-top glass note that saves as you pause.",
     role: "Design & development",
     year: "2026",
     status: "ongoing",
@@ -129,7 +129,7 @@ export const projects: Project[] = [
   {
     slug: "smilework",
     title: "Smilework.id",
-    tagline: "An interior and lighting studio's site, led by installation photography.",
+    tagline: "A site for an interior, lighting and electronics studio.",
     role: "Main frontend & UI/UX, tampak.dev",
     year: "2026",
     status: "shipped",
@@ -148,7 +148,7 @@ export const projects: Project[] = [
   {
     slug: "wridev",
     title: "Wridev.id",
-    tagline: "Workshop Riset Informatika's community site for talent, research and articles.",
+    tagline: "Workshop Riset Informatika's home for talent, articles and research.",
     role: "Frontend contributor",
     year: "2026",
     status: "shipped",

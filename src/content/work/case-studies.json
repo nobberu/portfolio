@@ -4,15 +4,22 @@
     "project": "Kabarin",
     "year": "2026",
     "role": "UI/UX contributor & frontend",
-    "stack": ["Astro", "Svelte 5", "Tailwind CSS v4", "Hono", "PostgreSQL", "Cloudflare Workers"],
+    "stack": [
+      "Astro",
+      "Svelte 5",
+      "Tailwind CSS v4",
+      "Hono",
+      "PostgreSQL",
+      "Cloudflare Workers"
+    ],
     "collaboration": "Atherizz",
     "repo": "https://github.com/Atherizz/kabarin",
-    "deck": "A daily WhatsApp check-in for elderly neighbours — and a calmer way for RT/RW communities to know when something is wrong.",
-    "summary": "Kabarin connects elderly residents, their families, neighbourhood volunteers and RT cadres in one loop: a morning greeting goes out on WhatsApp, replies are triaged, and the right person is alerted before a small worry becomes an emergency.",
+    "deck": "A daily WhatsApp check-in for older neighbours that shows RT/RW communities when someone needs help.",
+    "summary": "Kabarin connects older residents, their families, neighbourhood volunteers and RT cadres in one loop: a morning greeting goes out on WhatsApp, replies are triaged, and the right person is alerted when something needs attention.",
     "facts": [
       {
         "label": "My focus",
-        "value": "UI overhaul, design system, role dashboards, OCR scanner, location picker"
+        "value": "UI/UX contribution, design system, role dashboards, OCR scanner, location picker"
       },
       {
         "label": "For",
@@ -30,15 +37,15 @@
       {
         "heading": "The problem",
         "body": [
-          "Older neighbours often live alone or far from family. A missed greeting, a skipped medicine or a vague complaint is easy to overlook until it becomes urgent — especially when the only shared channel is a busy WhatsApp group.",
-          "Kabarin turns that group into a structured safety net. It meets residents on WhatsApp, on a phone they already know, and gives cadres, volunteers and families a shared view of what needs attention today."
+          "Older neighbours often live alone or far from family. A missed greeting, skipped medicine or vague complaint is easy to miss in a busy WhatsApp group.",
+          "Kabarin gives that group a structure: a daily check-in on a phone residents already use, and one shared view for cadres, volunteers and families."
         ],
         "points": []
       },
       {
         "heading": "What I built",
         "body": [
-          "I worked across the interface: resetting the visual language into a semantic system, then designing and shipping the role-based screens and field tools that cadres and volunteers use."
+          "I contributed across UI/UX and frontend: we reset the visual language into a semantic system, then designed and shipped role-based screens and field tools for cadres and volunteers."
         ],
         "points": [
           {
@@ -47,15 +54,15 @@
           },
           {
             "title": "Role dashboards",
-            "text": "Separate home views for cadres, volunteers and families, each built around the next useful action rather than a wall of charts."
+            "text": "Separate home views for cadres, volunteers and families, each led by the next action rather than a wall of charts."
           },
           {
             "title": "Prescription OCR scanner",
-            "text": "A guided scan flow for medicine packaging and prescriptions, so a resident's medication list can be captured as image-backed records."
+            "text": "A guided scan flow for medicine packaging and prescriptions, so medication lists are saved with the source image."
           },
           {
             "title": "Location picker and onboarding forms",
-            "text": "Registration and onboarding flows with a map-based location picker and validation-friendly layouts for new residents and volunteers."
+            "text": "Registration flows with a map-based location picker and clear validation for new residents and volunteers."
           },
           {
             "title": "Risk score card",
@@ -66,15 +73,15 @@
       {
         "heading": "One system, three roles",
         "body": [
-          "The interface had to feel calm to a family member checking on a parent at night and fast to a volunteer knocking on doors in the morning. Shared tokens, spacing and status colours keep the product recognisable while each dashboard changes what comes first."
+          "The interface had to work for a family member checking on a parent at night and a volunteer knocking on doors in the morning. Shared tokens keep it recognisable; each role's home changes what comes first."
         ],
         "points": []
       },
       {
         "heading": "How it fits together",
         "body": [
-          "The web app is only the visible surface. Behind it sit a Hono API, PostgreSQL with Drizzle, Better Auth sessions, a Baileys WhatsApp bot, Azure OpenAI triage and a tiered escalation flow that moves from neighbour volunteer to family and RT cadre to local health facility.",
-          "That shape matters to the design: statuses are honest about what is known, escalations have a clear next step, and every screen makes it obvious who is responsible for the next action."
+          "The web app is the visible layer. Behind it sit a Hono API, PostgreSQL with Drizzle, Better Auth sessions, a Baileys WhatsApp bot, Azure OpenAI triage and an escalation flow from neighbour volunteer to family, RT cadre and the local health facility.",
+          "That shapes the design: statuses say what is known, every escalation names a next step, and each screen shows who acts next."
         ],
         "points": []
       }
@@ -94,10 +101,15 @@
     "project": "Skiff",
     "year": "2026",
     "role": "Design & development",
-    "stack": ["Rust", "Slint", "Skia", "winit"],
+    "stack": [
+      "Rust",
+      "Slint",
+      "Skia",
+      "winit"
+    ],
     "repo": "https://github.com/nobberu/Skiff",
-    "deck": "A small, floating glass note for the desktop — always on top, never in the way.",
-    "summary": "Skiff is a frameless note card that sits above your windows. It is deliberately small: write a thought, pick a tint, and leave it there. It saves as you pause and restores itself when you come back.",
+    "deck": "A small glass note that floats above your desktop and saves as you pause.",
+    "summary": "Skiff is an ongoing project: a frameless note card that sits above your windows. Write a thought, pick one of five tints and leave it there. It saves as you pause and restores itself on launch.",
     "facts": [
       {
         "label": "My focus",
@@ -119,27 +131,27 @@
       {
         "heading": "The brief",
         "body": [
-          "Most note apps grow into workspaces. Skiff goes the other way: one floating card, one note, five tints. It should feel like a physical object on your desktop — present when you glance at it, silent when you don't."
+          "Most note apps grow into workspaces. Skiff goes the other way: one floating card, one note, five tints. It should feel like a small object on your desktop: visible at a glance, out of the way when you are not using it."
         ],
         "points": []
       },
       {
         "heading": "Liquid glass, built in layers",
         "body": [
-          "The glass is not one blurry rectangle. It is a stack: a translucent fill, a pointer-tracked specular sheen, top gloss, tint washes, a gradient rim and a soft shadow. Each layer has a small job; together they make the card feel lit from the room around it."
+          "The glass is not one blurred rectangle. A translucent fill, pointer-tracked sheen, top gloss, tint washes, a gradient rim and a soft shadow work together to make the card feel lit from the room."
         ],
         "points": [
           {
             "title": "Pointer-tracked sheen",
-            "text": "The highlight follows the cursor across the glass, so the surface responds like a real material instead of a static gradient."
+            "text": "The highlight follows the cursor across the glass, so the surface responds like a material instead of a static gradient."
           },
           {
             "title": "Five tinted states",
             "text": "Clear, Sky, Mint, Amber and Rose wash the same layered material, each with a matching selected dot and a remembered preference."
           },
           {
-            "title": "Quiet controls",
-            "text": "The header is the drag handle, the card itself starts writing, and the tint dots sit at the foot of the glass — nothing else competes for attention."
+            "title": "Only what you need",
+            "text": "The header drags the card, the note area starts writing, and the tint dots sit at the foot of the glass."
           },
           {
             "title": "Autosave without a button",
@@ -155,9 +167,9 @@
         "points": []
       },
       {
-        "heading": "What exists now",
+        "heading": "What works today",
         "body": [
-          "The built Skiff binary runs as a frameless, transparent, always-on-top card. Every Skiff screen on this page is captured from that build. Saved notes and tint state live as two plain files under the user's data directory."
+          "Skiff is still in development. The current build runs as a frameless, transparent, always-on-top card, and every screen here is captured from it. Saved notes and tint state live in two plain files under the user's data directory."
         ],
         "points": []
       }
@@ -177,14 +189,19 @@
     "project": "PunyaSiapa",
     "year": "2026",
     "role": "Project manager & frontend",
-    "stack": ["Native PHP", "Vanilla JavaScript", "PostgreSQL", "Custom MVC"],
+    "stack": [
+      "Native PHP",
+      "Vanilla JavaScript",
+      "PostgreSQL",
+      "Custom MVC"
+    ],
     "repo": "https://github.com/nobberu/PunyaSiapa",
-    "deck": "A lost-and-found forum for the Politeknik Negeri Malang community — built from scratch without a framework.",
-    "summary": "PunyaSiapa gives students and staff one open place to report lost items, post found items, search by category and coordinate returns in comments. It was a Project Based Learning build, written in native PHP, vanilla JavaScript and PostgreSQL with a custom MVC structure.",
+    "deck": "A lost-and-found forum for the Politeknik Negeri Malang campus, built in native PHP without a framework.",
+    "summary": "PunyaSiapa gives students and staff one place to report lost items, post found items, search by category and arrange returns in comments. It was a Project Based Learning build in native PHP, vanilla JavaScript and PostgreSQL, with a custom MVC structure.",
     "facts": [
       {
         "label": "My focus",
-        "value": "MVC scaffolding, auth and UI, views, CSS, frontend overhaul"
+        "value": "Project management, MVC scaffolding, auth, views, CSS and frontend overhaul"
       },
       {
         "label": "Team",
@@ -209,7 +226,7 @@
       {
         "heading": "What I built",
         "body": [
-          "I helped shape the application from the database-facing MVC structure through to the templates, authentication screens and styles, then led the frontend overhaul that gave the product its calmer visual language."
+          "I managed the project and worked across the build, from the MVC structure through authentication, templates and styles. I also led the frontend overhaul that gave the product its visual language."
         ],
         "points": [
           {
@@ -218,7 +235,7 @@
           },
           {
             "title": "Authentication and UI",
-            "text": "Registration, login, password reset and profile views with a consistent form language and clear error states."
+            "text": "Registration, login, password reset and profile views with consistent forms and clear error states."
           },
           {
             "title": "Views and CSS system",
@@ -238,9 +255,9 @@
         "points": []
       },
       {
-        "heading": "What exists now",
+        "heading": "What works today",
         "body": [
-          "The app supports lost and found posts with photo uploads, keyword search, category and date filters, comments, user profiles and a moderation report view. Captures on this page come from the local build; item photos are stand-ins generated for missing local uploads, while the interface and seeded data are real."
+          "The app supports lost and found posts with photo uploads, keyword search, category and date filters, comments, profiles and a moderation report view. Captures come from the local build: item photos are stand-ins for missing local uploads; the interface and seeded data are real."
         ],
         "points": []
       }
