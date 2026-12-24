@@ -50,7 +50,7 @@
         "points": [
           {
             "title": "Design system and UI overhaul",
-            "text": "Instrument Sans with Plus Jakarta Sans for display, semantic periwinkle, peach and rose containers, and one deep indigo primary (#323A8A) across every role."
+            "text": "Instrument Sans with Plus Jakarta Sans for display, semantic periwinkle, peach and rose containers, and one vivid red primary (#ec004a) across every role."
           },
           {
             "title": "Role dashboards",
@@ -243,7 +243,7 @@
           },
           {
             "title": "Frontend overhaul",
-            "text": "A softer light-blue surface, deep indigo primary and a pill-shaped mobile dock that keeps Kehilangan, Ditemukan, Cari, Masuk and Daftar within reach."
+            "text": "A softer light-red surface, vivid red primary and a pill-shaped mobile dock that keeps Kehilangan, Ditemukan, Cari, Masuk and Daftar within reach."
           }
         ]
       },

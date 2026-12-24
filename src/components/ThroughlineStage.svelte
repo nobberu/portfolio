@@ -363,9 +363,9 @@
                   <span class="pane-name">tokens.css</span>
                 </div>
                 <pre class="code"><span class="c-sel">:root</span> &#123;
-  <span class="c-key">--primary</span>: <span class="c-val">#323a8a</span>;
+  <span class="c-key">--primary</span>: <span class="c-val">var(--ultra)</span>;
   <span class="c-key">--surface-low</span>: <span class="c-val">#f3f4f8</span>;
-  <span class="c-key">--periwinkle</span>: <span class="c-val">#e3e5f6</span>;
+  <span class="c-key">--periwinkle</span>: <span class="c-val">var(--periwinkle)</span>;
   <span class="c-key">--peach</span>: <span class="c-val">#fce4cf</span>;
   <span class="c-key">--rose</span>: <span class="c-val">#fadada</span>;
   <span class="c-key">--radius</span>: <span class="c-val">12px</span>;
@@ -385,8 +385,8 @@
                 </div>
 
                 <div class="swatch-list">
-                  <div class="swatch"><i style="background:#323a8a"></i><span>Primary</span><code>#323A8A</code></div>
-                  <div class="swatch"><i style="background:#e3e5f6"></i><span>Periwinkle</span><code>#E3E5F6</code></div>
+                  <div class="swatch"><i style="background:var(--ultra)"></i><span>Primary</span><code>var(--ultra)</code></div>
+                  <div class="swatch"><i style="background:var(--periwinkle)"></i><span>Periwinkle</span><code>var(--periwinkle)</code></div>
                   <div class="swatch"><i style="background:#fce4cf"></i><span>Peach</span><code>#FCE4CF</code></div>
                   <div class="swatch"><i style="background:#fadada"></i><span>Rose</span><code>#FADADA</code></div>
                 </div>
@@ -785,7 +785,7 @@
     place-items: center;
     margin-bottom: 0.5rem;
     border-radius: 0.5rem;
-    background: #323a8a;
+    background: var(--ultra);
     color: #fff;
     font-size: 0.8125rem;
     font-weight: 700;
@@ -825,8 +825,8 @@
   .sk-chip {
     padding: 0.32rem 0.7rem;
     border-radius: 999px;
-    background: #e3e5f6;
-    color: #1d266e;
+    background: var(--periwinkle);
+    color: var(--ultra);
     font-size: 0.72rem;
     font-weight: 650;
     line-height: 1.1;
@@ -948,8 +948,8 @@
     left: 4%;
     bottom: 9%;
     width: min(35%, 12rem);
-    background: #e3e5f6;
-    color: #1d266e;
+    background: var(--periwinkle);
+    color: var(--ultra);
     transform: rotate(-3deg);
   }
 
@@ -1019,9 +1019,9 @@
   }
 
   .c-sel { color: #fff; font-weight: 600; }
-  .c-key { color: #c6ccff; }
+  .c-key { color: var(--ultra-soft); }
   .c-val { color: #fbd6b8; }
-  .c-fn { color: #b9c6ff; }
+  .c-fn { color: var(--ultra-soft); }
   .c-str { color: #f7c7c7; }
   .c-cmt { color: rgba(244, 242, 236, 0.38); }
 
@@ -1052,8 +1052,8 @@
   .inspect-chip {
     padding: 0.3rem 0.55rem;
     border-radius: 999px;
-    background: #e3e5f6;
-    color: #1d266e;
+    background: var(--periwinkle);
+    color: var(--ultra);
     font-family: var(--font-mono);
     font-size: 0.66rem;
     line-height: 1.1;
@@ -1114,7 +1114,7 @@
     line-height: 1;
     font-weight: 700;
     letter-spacing: -0.05em;
-    color: #323a8a;
+    color: var(--ultra);
   }
 
   .specimen-body {
@@ -1229,8 +1229,8 @@
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: #dfe2f6;
-    color: #283080;
+    background: var(--ultra-soft);
+    color: var(--ultra);
     font-size: 0.95rem;
     font-weight: 650;
     line-height: 1;
@@ -1280,8 +1280,8 @@
   }
 
   .pill--done {
-    background: #e3e5f6;
-    color: #232a6b;
+    background: var(--periwinkle);
+    color: var(--ultra);
   }
 
   .res-body {

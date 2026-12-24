@@ -17,10 +17,10 @@
   --ink: #0f0f0e;
   --ink-soft: #37362f;
   --muted: #67645a;
-  --ultra: #1a26d6;
-  --ultra-deep: #131cae;
-  --ultra-soft: #e2e4f9;
-  --periwinkle: #e3e5f6;
+  --ultra: #ec004a;
+  --ultra-deep: color-mix(in srgb, var(--ultra) 72%, black);
+  --ultra-soft: color-mix(in srgb, var(--ultra) 12%, #fff);
+  --periwinkle: color-mix(in srgb, var(--ultra) 14%, #fff);
   --peach: #fce4cf;
   --rose: #fadada;
   --line: rgba(15, 15, 14, 0.15);

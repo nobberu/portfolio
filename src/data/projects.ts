@@ -100,7 +100,7 @@ export const projects: Project[] = [
     coverAlt: "PunyaSiapa Ditemukan listings page with four found-item cards",
     coverFit: "cover",
     coverPosition: "50% 42%",
-    tone: "#eff5fe",
+    tone: "var(--ultra-soft)",
     caseStudy: true,
     url: "https://github.com/nobberu/PunyaSiapa",
     linkKind: "repo",
