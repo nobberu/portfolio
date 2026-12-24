@@ -538,7 +538,7 @@
 
   .index-link {
     display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.75fr) minmax(0, 1fr) 4rem;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.75fr) minmax(0, 1fr) 6.5rem;
     align-items: center;
     gap: 1.5rem;
     padding: 1.5rem 0.35rem;
@@ -593,6 +593,7 @@
     font-size: 0.9rem;
     color: var(--muted);
     text-align: right;
+    white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
 
