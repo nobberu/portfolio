@@ -117,6 +117,68 @@ function initHero() {
   });
 }
 
+/**
+ * Case studies open on the title and settle their cover and gallery frames
+ * as they scroll into view. Hover and focus states stay in CSS.
+ */
+function initCaseMotion() {
+  const study = document.querySelector<HTMLElement>(".case");
+  if (!study) return;
+
+  const timeline = gsap.timeline({ defaults: { ease: "power3.out" }, delay: 0.05 });
+  const back = study.querySelector<HTMLElement>(".case__back");
+  const label = study.querySelector<HTMLElement>(".case__label");
+  const title = study.querySelector<HTMLElement>(".case__title");
+  const deck = study.querySelector<HTMLElement>(".case__deck");
+  const meta = gsap.utils.toArray<HTMLElement>(".case__meta-item", study);
+
+  if (back) {
+    timeline.fromTo(back, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5 }, 0);
+  }
+  if (label) {
+    timeline.fromTo(label, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6 }, 0.06);
+  }
+  if (title) {
+    timeline.fromTo(
+      title,
+      { opacity: 0, y: 38 },
+      { opacity: 1, y: 0, duration: 1, ease: "expo.out" },
+      0.1,
+    );
+  }
+  if (deck) {
+    timeline.fromTo(deck, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.8 }, 0.26);
+  }
+  if (meta.length) {
+    timeline.fromTo(
+      meta,
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.65, stagger: 0.055 },
+      0.38,
+    );
+  }
+
+  const frames = study.querySelectorAll<HTMLElement>(".case__cover-frame, .case__gallery-frame");
+  frames.forEach((frame) => {
+    const image = frame.querySelector<HTMLImageElement>("img");
+    if (!image) return;
+    gsap.fromTo(
+      image,
+      { scale: 1.055 },
+      {
+        scale: 1,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: frame,
+          start: "top 92%",
+          end: "bottom 38%",
+          scrub: 0.5,
+        },
+      },
+    );
+  });
+}
+
 function init() {
   if (initialized || reduceQuery.matches) {
     root.classList.remove(MOTION_CLASS);
@@ -128,6 +190,7 @@ function init() {
   motionContext = gsap.context(() => {
     initReveals();
     initHero();
+    initCaseMotion();
   }, document.body);
 }
 

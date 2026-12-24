@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
+  import { gsap } from "../scripts/gsap";
 
   type Discipline = "product" | "frontend" | "brand";
   type Filter = "all" | Discipline;
@@ -43,6 +44,7 @@
   let ready = $state(false);
   let view = $state<View>("grid");
   let discipline = $state<Filter>("all");
+  let root: HTMLElement | undefined = $state();
 
   const filters: Filter[] = ["all", "product", "frontend", "brand"];
   const filterLabel = (filter: Filter) => (filter === "all" ? "All" : labels[filter]);
@@ -79,6 +81,27 @@
     writeUrl();
   }
 
+  function animateExplorer() {
+    if (!root || !document.documentElement.classList.contains("motion")) return;
+    const items = gsap.utils.toArray<HTMLElement>(".card, .index-row", root);
+    if (!items.length) return;
+
+    const grid = view === "grid";
+    gsap.fromTo(
+      items,
+      { opacity: 0, y: grid ? 28 : 16 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: grid ? 0.8 : 0.55,
+        ease: "power3.out",
+        stagger: grid ? 0.08 : 0.045,
+        overwrite: true,
+        clearProps: "transform",
+      },
+    );
+  }
+
   function applyFromLocation() {
     const params = new URLSearchParams(window.location.search);
     const nextDiscipline = params.get("discipline");
@@ -90,16 +113,46 @@
     view = nextView === "index" ? "index" : "grid";
   }
 
+  $effect(() => {
+    if (!ready) return;
+    discipline;
+    view;
+
+    let cancelled = false;
+    tick().then(() => {
+      if (!cancelled) animateExplorer();
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  });
+
   onMount(() => {
     applyFromLocation();
     ready = true;
+
     const onPopState = () => applyFromLocation();
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onMotionChange = () => {
+      if (!root) return;
+      if (motionQuery.matches) {
+        gsap.set(root.querySelectorAll(".card, .index-row"), { clearProps: "opacity,transform" });
+      } else {
+        tick().then(animateExplorer);
+      }
+    };
+
     window.addEventListener("popstate", onPopState);
-    return () => window.removeEventListener("popstate", onPopState);
+    motionQuery.addEventListener?.("change", onMotionChange);
+    return () => {
+      window.removeEventListener("popstate", onPopState);
+      motionQuery.removeEventListener?.("change", onMotionChange);
+    };
   });
 </script>
 
-<section class="explorer" aria-label="Project explorer" data-ready={ready}>
+<section class="explorer" aria-label="Project explorer" data-ready={ready} bind:this={root}>
   <div class="explorer-top">
     <div class="toolbar" class:toolbar--ready={ready}>
       <div class="filters" role="group" aria-label="Filter projects by discipline">
@@ -320,7 +373,6 @@
 
   .card {
     min-width: 0;
-    animation: card-in 620ms var(--ease) both;
   }
 
   .slot-0 {
@@ -477,8 +529,6 @@
 
   .index-row {
     border-top: 1px solid var(--line);
-    animation: row-in 520ms var(--ease) both;
-    animation-delay: var(--delay, 0ms);
     scroll-margin-top: calc(var(--header-h) + 1.5rem);
   }
 
@@ -544,28 +594,6 @@
     color: var(--muted);
     text-align: right;
     font-variant-numeric: tabular-nums;
-  }
-
-  @keyframes card-in {
-    from {
-      opacity: 0;
-      transform: translateY(1.25rem);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes row-in {
-    from {
-      opacity: 0;
-      transform: translateY(0.75rem);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
   }
 
   @media (max-width: 900px) {
@@ -653,10 +681,8 @@
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .card,
-    .index-row {
-      animation: none;
-    }
+  :global(html.motion) .card,
+  :global(html.motion) .index-row {
+    opacity: 0;
   }
 </style>

@@ -91,7 +91,7 @@ const jsonLd = {
       </div>
     </header>
 
-    <figure class="case__cover wrap">
+    <figure class="case__cover wrap reveal">
       <div class="case__cover-frame" style={`--tone:${coverTone}; --pos:${coverPosition}`}>
         <Image
           src={cover}
@@ -137,7 +137,7 @@ const jsonLd = {
         <section class="case__gallery" aria-label="Project images">
           <h2 class="sr-only">Images from {study.project}</h2>
           {gallery.map((item, index) => (
-            <figure class:list={["case__gallery-item", { "case__gallery-item--wide": !hasGallery || gallery.length === 1 || index === 0 }]}>
+            <figure class:list={["case__gallery-item", "reveal", { "case__gallery-item--wide": !hasGallery || gallery.length === 1 || index === 0 }]}>
               <div class="case__gallery-frame">
                 <Image
                   src={item.image}
@@ -188,6 +188,14 @@ const jsonLd = {
 
   .case__hero {
     padding-block: clamp(1.75rem, 4vw, 3rem) clamp(2.25rem, 4.5vw, 3.5rem);
+  }
+
+  :global(html.motion) .case__back,
+  :global(html.motion) .case__label,
+  :global(html.motion) .case__title,
+  :global(html.motion) .case__deck,
+  :global(html.motion) .case__meta-item {
+    opacity: 0;
   }
 
   .case__back {
