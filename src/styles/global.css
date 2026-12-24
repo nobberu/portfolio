@@ -102,6 +102,12 @@ button {
   cursor: pointer;
 }
 
+a,
+button,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
 h1,
 h2,
 h3,

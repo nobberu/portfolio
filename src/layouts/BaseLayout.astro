@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import Cursor from "../components/Cursor.svelte";
 
 interface Props {
   title?: string;
@@ -19,7 +20,7 @@ const {
   jsonLd,
 } = Astro.props;
 
-const site = Astro.site ?? new URL("https://nobberu.void.app");
+const site = Astro.site ?? new URL("https://nobberu.me");
 const pageTitle = title ? `${title} — Nobbel Kaisar Bhumi` : "Nobbel Kaisar Bhumi — Design engineer & UI/UX designer";
 const canonical = new URL(Astro.url.pathname, site);
 const socialImage = new URL(image, site);
@@ -65,6 +66,7 @@ const socialImage = new URL(image, site);
       import "../scripts/motion";
     </script>
     <div id="top"></div>
+    <Cursor client:load />
     <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader />
     <main id="main">

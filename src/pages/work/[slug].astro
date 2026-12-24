@@ -29,6 +29,7 @@ const hasGallery = gallery.length > 0;
 
 const description = study.deck;
 
+const siteUrl = Astro.site?.href ?? "https://nobberu.me/";
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "CreativeWork",
@@ -39,7 +40,7 @@ const jsonLd = {
   creator: {
     "@type": "Person",
     name: "Nobbel Kaisar Bhumi",
-    url: "https://nobberu.void.app/",
+    url: siteUrl,
   },
 };
 ---

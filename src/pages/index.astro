@@ -11,13 +11,14 @@ import Ways from "../components/home/Ways.astro";
 
 const description =
   "Nobbel Kaisar Bhumi is a design engineer and UI/UX designer in Malang, Indonesia. He designs interfaces and builds the frontend that ships them.";
+const siteUrl = Astro.site?.href ?? "https://nobberu.me/";
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Nobbel Kaisar Bhumi",
   jobTitle: "Design engineer & UI/UX designer",
-  url: "https://nobberu.void.app/",
+  url: siteUrl,
   email: "mailto:itsnobberu@gmail.com",
   address: {
     "@type": "PostalAddress",
