@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
+  import { gsap, ScrollTrigger } from "../scripts/gsap";
 
   type Phase = 0 | 1 | 2;
 
@@ -50,8 +51,11 @@
   let phase = $state<Phase>(0);
   let enhanced = $state(false);
   let track: HTMLElement | undefined = $state();
+  let pin: HTMLElement | undefined = $state();
 
-  let raf = 0;
+  let motionContext: gsap.Context | undefined;
+  let scrollTrigger: ScrollTrigger | undefined;
+  let modeVersion = 0;
 
   const doneCount = $derived(residents.filter((resident) => resident.done).length);
   const changed = $derived(doneCount > 0);
@@ -83,54 +87,150 @@
     return motionOK && roomy;
   }
 
-  function updateFromScroll() {
-    raf = 0;
-    if (!enhanced || !track) return;
-    const rect = track.getBoundingClientRect();
-    const distance = Math.max(1, track.offsetHeight - window.innerHeight);
-    const progress = Math.min(1, Math.max(0, -rect.top / distance));
-    track.style.setProperty("--progress", progress.toFixed(4));
-    const next: Phase = progress < 0.34 ? 0 : progress < 0.68 ? 1 : 2;
-    if (next !== phase) phase = next;
+  function buildTimeline() {
+    if (!track || !pin) return;
+
+    motionContext = gsap.context(() => {
+      const stepElements = gsap.utils.toArray<HTMLElement>(".step", pin);
+      if (stepElements.length !== 3) return;
+      const [notes, system, live] = stepElements;
+      const notesBoard = pin!.querySelector<HTMLElement>(".board--notes");
+      const buildBoard = pin!.querySelector<HTMLElement>(".board--build");
+      const liveBoard = pin!.querySelector<HTMLElement>(".live-board");
+
+      gsap.set(stepElements, { opacity: 0, y: 30 });
+      gsap.set(notes, { opacity: 1, y: 0 });
+
+      const timeline = gsap.timeline({
+        defaults: { ease: "power2.inOut" },
+        scrollTrigger: {
+          trigger: track,
+          start: "top top",
+          end: () => `+=${Math.round(window.innerHeight * 2.15)}`,
+          pin,
+          pinSpacing: true,
+          scrub: 0.6,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const next: Phase = self.progress < 0.36 ? 0 : self.progress < 0.70 ? 1 : 2;
+            if (next !== phase) phase = next;
+          },
+        },
+      });
+
+      if (notesBoard) {
+        timeline.fromTo(
+          notesBoard,
+          { y: 24, scale: 0.98 },
+          { y: 0, scale: 1, duration: 0.30, ease: "power2.out" },
+          0,
+        );
+      }
+
+      timeline
+        .to(notes, { opacity: 0, y: -26, duration: 0.16, ease: "power1.in" }, 0.30)
+        .fromTo(
+          system,
+          { opacity: 0, y: 30 },
+          { opacity: 1, y: 0, duration: 0.16, ease: "power1.out" },
+          0.34,
+        );
+
+      if (buildBoard) {
+        timeline.fromTo(
+          buildBoard,
+          { y: 26, scale: 0.98 },
+          { y: 0, scale: 1, duration: 0.30, ease: "power2.out" },
+          0.34,
+        );
+      }
+
+      timeline
+        .to(system, { opacity: 0, y: -26, duration: 0.16, ease: "power1.in" }, 0.62)
+        .fromTo(
+          live,
+          { opacity: 0, y: 30 },
+          { opacity: 1, y: 0, duration: 0.16, ease: "power1.out" },
+          0.66,
+        );
+
+      if (liveBoard) {
+        timeline.fromTo(
+          liveBoard,
+          { y: 26, scale: 0.98 },
+          { y: 0, scale: 1, duration: 0.34, ease: "power2.out" },
+          0.66,
+        );
+      }
+
+      scrollTrigger = timeline.scrollTrigger as ScrollTrigger;
+    }, pin);
+
+    requestAnimationFrame(() => ScrollTrigger.refresh());
   }
 
-  function onScroll() {
-    if (!raf) raf = requestAnimationFrame(updateFromScroll);
-  }
-
-  function applyMode() {
+  async function applyMode() {
     const next = canEnhance();
     if (next === enhanced) return;
+
+    const version = ++modeVersion;
+    motionContext?.revert();
+    motionContext = undefined;
+    scrollTrigger = undefined;
+
     enhanced = next;
-    if (!track) return;
-    if (enhanced) {
-      requestAnimationFrame(updateFromScroll);
-    } else {
-      track.style.removeProperty("--progress");
-      phase = 0;
-    }
+    phase = 0;
+
+    if (!enhanced) return;
+
+    await tick();
+    if (version !== modeVersion || !enhanced || !track || !pin) return;
+    buildTimeline();
   }
 
   function goToPhase(target: Phase) {
-    if (!enhanced || !track) {
+    if (!enhanced || !scrollTrigger) {
       phase = target;
       return;
     }
-    const distance = track.offsetHeight - window.innerHeight;
-    const start = window.scrollY + track.getBoundingClientRect().top;
-    const ratio = target === 0 ? 0.04 : target === 1 ? 0.5 : 0.94;
+
+    const progress = target === 0 ? 0.06 : target === 1 ? 0.5 : 0.88;
+    const top = scrollTrigger.start + (scrollTrigger.end - scrollTrigger.start) * progress;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: start + distance * ratio, behavior: reduce ? "auto" : "smooth" });
+    window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
   }
 
   onMount(() => {
     applyMode();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", applyMode);
+
+    let resizeRaf = 0;
+    const onResize = () => {
+      cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => {
+        applyMode();
+        ScrollTrigger.refresh();
+      });
+    };
+
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const onMotionChange = () => applyMode();
+
+    window.addEventListener("resize", onResize, { passive: true });
+    motionQuery.addEventListener?.("change", onMotionChange);
+
+    const refreshAfterFonts = () => {
+      if (enhanced) ScrollTrigger.refresh();
+    };
+    document.fonts?.ready.then(refreshAfterFonts).catch(() => {});
+
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", applyMode);
-      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+      motionQuery.removeEventListener?.("change", onMotionChange);
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      modeVersion++;
+      motionContext?.revert();
+      motionContext = undefined;
     };
   });
 </script>
@@ -145,7 +245,7 @@
   aria-labelledby="throughline-title"
 >
   <div class="throughline-track" bind:this={track}>
-    <div class="throughline-pin">
+    <div class="throughline-pin" bind:this={pin}>
       <span class="throughline-seam" aria-hidden="true"></span>
 
       <header class="throughline-head">
@@ -424,14 +524,10 @@
   }
 
   .throughline.is-enhanced .throughline-track {
-    height: 300vh;
-    height: 300svh;
     padding-block: 0;
   }
 
   .throughline.is-enhanced .throughline-pin {
-    position: sticky;
-    top: 0;
     height: 100vh;
     height: 100svh;
     padding-top: calc(var(--header-h) + clamp(1rem, 2.6vh, 1.9rem));
@@ -563,21 +659,12 @@
     inset: 0;
     height: 100%;
     opacity: 0;
-    visibility: hidden;
-    transform: translateY(1.75rem);
     pointer-events: none;
-    transition: opacity 480ms var(--ease-soft), transform 640ms var(--ease), visibility 480ms;
+    will-change: opacity, transform;
   }
 
   .throughline.is-enhanced .step.is-active {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
     pointer-events: auto;
-  }
-
-  .throughline.is-enhanced .step.is-past {
-    transform: translateY(-1.75rem);
   }
 
   .step-copy {
@@ -1650,9 +1737,4 @@
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .throughline.is-enhanced .step {
-      transition: none;
-    }
-  }
 </style>
