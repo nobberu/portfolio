@@ -18,7 +18,8 @@
     const onMove = (event: PointerEvent) => {
       targetX = event.clientX;
       targetY = event.clientY;
-      hovered = !!(event.target as HTMLElement).closest('a, button, [role="button"]');
+      const target = event.target as HTMLElement | null;
+      hovered = !!(target && target.closest && target.closest('a, button, [role="button"]'));
     };
 
     window.addEventListener("pointermove", onMove);
@@ -46,27 +47,6 @@
       gsap.ticker.remove(update);
     };
   });
-
-  $effect(() => {
-    if (!pill || !dot) return;
-    if (hovered) {
-      if (reduced) {
-        gsap.set(pill, { width: 40, height: 20, opacity: 1 });
-        gsap.set(dot, { opacity: 0 });
-      } else {
-        gsap.to(pill, { width: 40, height: 20, opacity: 1, duration: 0.4, ease: "power2.out" });
-        gsap.to(dot, { opacity: 0, duration: 0.3 });
-      }
-    } else {
-      if (reduced) {
-        gsap.set(pill, { width: 8, height: 4, opacity: 0 });
-        gsap.set(dot, { opacity: 1 });
-      } else {
-        gsap.to(pill, { width: 8, height: 4, opacity: 0, duration: 0.3, ease: "power2.in" });
-        gsap.to(dot, { opacity: 1, duration: 0.3 });
-      }
-    }
-  });
 </script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -83,8 +63,8 @@
   </defs>
 </svg>
 
-<div class="cursor-dot" bind:this={dot} aria-hidden="true"></div>
-<div class="cursor-pill" bind:this={pill} aria-hidden="true"></div>
+<div class="cursor-dot" bind:this={dot} aria-hidden="true" class:faded={hovered} data-hovered={hovered}></div>
+<div class="cursor-pill" bind:this={pill} aria-hidden="true" class:visible={hovered} data-hovered={hovered}></div>
 
 <style>
   .cursor-dot {
@@ -98,6 +78,11 @@
     pointer-events: none;
     z-index: 9999;
     opacity: 1;
+    transition: opacity 0.3s ease;
+  }
+
+  .cursor-dot.faded {
+    opacity: 0;
   }
 
   .cursor-pill {
@@ -112,5 +97,15 @@
     z-index: 9999;
     opacity: 0;
     filter: url(#cursor-liquid-glass);
+    transition:
+      opacity 0.3s ease,
+      width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .cursor-pill.visible {
+    opacity: 1;
+    width: 40px;
+    height: 20px;
   }
 </style>
