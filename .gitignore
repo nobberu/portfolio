@@ -12,9 +12,8 @@ pnpm-debug.log*
 # environment variables
 .env
 .env.production
-# void deploy state
-.void/
-.void-wrangler.jsonc
+# local wrangler state
+.wrangler/
 # local design review artefacts
 .taste-skill/
 # macOS-specific files

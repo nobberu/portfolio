@@ -27,6 +27,6 @@
     "playwright-core": "^1.66.1",
     "svelte-check": "^4.8.2",
     "typescript": "^7.1.2",
-    "void": "^1.19.1"
+    "wrangler": "^4.177.0"
   }
 }
