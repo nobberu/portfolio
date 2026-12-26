@@ -485,7 +485,7 @@
 
   .card__link:hover .card__title,
   .card__link:focus-visible .card__title {
-    color: var(--ultra);
+    color: var(--accent);
   }
 
   .card__link:hover .card__arrow,
@@ -570,7 +570,7 @@
   }
 
   .index-link:hover .index-title {
-    color: var(--ultra);
+    color: var(--accent);
   }
 
   .index-link:hover .index-arrow {

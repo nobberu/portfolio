@@ -17,10 +17,12 @@
   --ink: #0f0f0e;
   --ink-soft: #37362f;
   --muted: #67645a;
-  --ultra: #ec004a;
+  --ultra: #ec004a; /* signature spark: marks, cursor, large decorative fills */
+  --accent: #bd1240; /* working accent: text, links, controls on warm paper */
   --ultra-deep: color-mix(in srgb, var(--ultra) 72%, black);
   --ultra-soft: color-mix(in srgb, var(--ultra) 12%, #fff);
-  --periwinkle: color-mix(in srgb, var(--ultra) 14%, #fff);
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, #fff);
+  --periwinkle: color-mix(in srgb, var(--accent) 12%, #fff);
   --peach: #fce4cf;
   --rose: #fadada;
   --line: rgba(15, 15, 14, 0.15);
@@ -73,7 +75,7 @@ body {
 }
 
 ::selection {
-  background: var(--ultra);
+  background: var(--accent);
   color: #fff;
 }
 
@@ -131,7 +133,7 @@ ol {
 }
 
 :focus-visible {
-  outline: 2px solid var(--ultra);
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
   border-radius: 4px;
 }
@@ -245,7 +247,7 @@ ol {
 }
 
 .btn:hover {
-  background: var(--ultra);
+  background: var(--accent);
   color: #fff;
 }
 
@@ -260,7 +262,7 @@ ol {
 
 .btn--light:hover {
   background: #fff;
-  color: var(--ultra);
+  color: var(--accent);
 }
 
 .btn--outline {
@@ -295,7 +297,7 @@ ol {
 }
 
 .text-link:hover {
-  color: var(--ultra);
+  color: var(--accent);
 }
 
 .text-link:hover svg {

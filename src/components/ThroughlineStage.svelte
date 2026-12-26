@@ -500,7 +500,7 @@
     position: relative;
     background:
       radial-gradient(120% 90% at 86% 4%, rgba(255, 255, 255, 0.1), transparent 58%),
-      var(--ultra);
+      var(--accent);
     color: var(--paper);
     isolation: isolate;
   }
@@ -578,7 +578,7 @@
     font-size: 0.8125rem;
     font-weight: 550;
     letter-spacing: 0.015em;
-    color: rgba(244, 242, 236, 0.7);
+    color: rgba(244, 242, 236, 0.9);
   }
 
   .throughline-title {
@@ -604,7 +604,7 @@
     font-size: 0.875rem;
     font-weight: 550;
     letter-spacing: -0.005em;
-    color: rgba(244, 242, 236, 0.58);
+    color: rgba(244, 242, 236, 0.9);
     transition: color 240ms var(--ease-soft);
   }
 
@@ -622,7 +622,7 @@
   }
 
   .phase-btn:hover {
-    color: rgba(244, 242, 236, 0.9);
+    color: #fff;
   }
 
   .phase-btn[aria-current="step"] {
@@ -678,7 +678,7 @@
     font-size: 0.8125rem;
     font-weight: 550;
     letter-spacing: 0.01em;
-    color: rgba(244, 242, 236, 0.62);
+    color: rgba(244, 242, 236, 0.9);
   }
 
   .step-title {
@@ -694,7 +694,7 @@
     margin-top: 1.15rem;
     font-size: clamp(0.98rem, 1.12vw, 1.075rem);
     line-height: 1.52;
-    color: rgba(244, 242, 236, 0.82);
+    color: rgba(244, 242, 236, 0.95);
     max-width: 34ch;
   }
 
@@ -702,7 +702,7 @@
     margin-top: 1.1rem;
     font-size: 0.8125rem;
     line-height: 1.45;
-    color: rgba(244, 242, 236, 0.6);
+    color: rgba(244, 242, 236, 0.9);
     max-width: 34ch;
   }
 
@@ -826,7 +826,7 @@
     padding: 0.32rem 0.7rem;
     border-radius: 999px;
     background: var(--periwinkle);
-    color: var(--ultra);
+    color: var(--accent);
     font-size: 0.72rem;
     font-weight: 650;
     line-height: 1.1;
@@ -949,7 +949,7 @@
     bottom: 9%;
     width: min(35%, 12rem);
     background: var(--periwinkle);
-    color: var(--ultra);
+    color: var(--accent);
     transform: rotate(-3deg);
   }
 
@@ -1053,7 +1053,7 @@
     padding: 0.3rem 0.55rem;
     border-radius: 999px;
     background: var(--periwinkle);
-    color: var(--ultra);
+    color: var(--accent);
     font-family: var(--font-mono);
     font-size: 0.66rem;
     line-height: 1.1;
@@ -1114,7 +1114,7 @@
     line-height: 1;
     font-weight: 700;
     letter-spacing: -0.05em;
-    color: var(--ultra);
+    color: var(--accent);
   }
 
   .specimen-body {
@@ -1186,7 +1186,7 @@
 
   .live-count strong {
     font-weight: 650;
-    color: var(--ultra);
+    color: var(--accent);
     font-variant-numeric: tabular-nums;
   }
 
@@ -1229,8 +1229,8 @@
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: var(--ultra-soft);
-    color: var(--ultra);
+    background: var(--accent-soft);
+    color: var(--accent);
     font-size: 0.95rem;
     font-weight: 650;
     line-height: 1;
@@ -1281,7 +1281,7 @@
 
   .pill--done {
     background: var(--periwinkle);
-    color: var(--ultra);
+    color: var(--accent);
   }
 
   .res-body {
@@ -1321,7 +1321,7 @@
   }
 
   .res-action:hover {
-    background: var(--ultra);
+    background: var(--accent);
     color: #fff;
   }
 
