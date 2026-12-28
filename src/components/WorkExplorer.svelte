@@ -253,6 +253,11 @@
               target={project.external ? "_blank" : undefined}
               rel={project.external ? "noopener noreferrer" : undefined}
               aria-label={`${project.title} — ${project.tagline}${project.external ? ` (opens the ${linkNoun(project)} in a new tab)` : " — read the case study"}`}
+              data-work-preview
+              data-preview-id={project.slug}
+              data-preview-src={project.cover.src}
+              data-preview-pos={project.cover.position}
+              data-preview-fit={project.cover.fit}
             >
               <span class="index-title">
                 {project.title}

@@ -70,40 +70,6 @@ export function initPointer() {
     });
   }
 
-  /* --- Work band images: parallax against scroll + lean toward cursor - */
-  document.querySelectorAll<HTMLElement>(".work-band").forEach((band) => {
-    const image = band.querySelector<HTMLImageElement>(".work-band__media img");
-    if (!image) return;
-
-    gsap.fromTo(
-      image,
-      { yPercent: -4 },
-      {
-        yPercent: 4,
-        ease: "none",
-        scrollTrigger: {
-          trigger: band,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 0.6,
-        },
-      },
-    );
-
-    const leanX = gsap.quickTo(image, "xPercent", { duration: 0.9, ease: "power3.out" });
-    const onMove = (event: PointerEvent) => {
-      const rect = band.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
-      const nx = event.clientX / window.innerWidth - 0.5;
-      leanX(nx * -2.4);
-    };
-    window.addEventListener("pointermove", onMove, { passive: true });
-    cleanups.push(() => {
-      window.removeEventListener("pointermove", onMove);
-      leanX(0);
-    });
-  });
-
   /* --- Scroll velocity skews the band titles, clamped, resets to 0 --- */
   const titles = gsap.utils.toArray<HTMLElement>(".work-band__title");
   if (titles.length) {

@@ -1,0 +1,217 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter
+      id="liquid-glass"
+      x="0"
+      y="0"
+      width="198"
+      height="132"
+      filterUnits="userSpaceOnUse"
+      primitiveUnits="userSpaceOnUse"
+      color-interpolation-filters="sRGB"
+    >
+      <!-- Spectral dispersion: nine wavelength bands, Cauchy fit matched to the
+           previous R/G/B spread, summed so the unrefracted center stays neutral. -->
+      <feImage
+        href="/cursor-lens-map.svg"
+        x="0"
+        y="0"
+        width="198"
+        height="132"
+        preserveAspectRatio="none"
+        result="lens-map"
+      />
+      <!-- 420 nm -->
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="lens-map"
+        scale="32.3718"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="shift-420"
+      />
+      <feColorMatrix
+        in="shift-420"
+        type="matrix"
+        values="0.020692 0 0 0 0  0 0 0 0 0  0 0 0.200106 0 0  0 0 0 1 0"
+        result="band-420"
+      />
+      <!-- 450 nm -->
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="lens-map"
+        scale="39.6942"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="shift-450"
+      />
+      <feColorMatrix
+        in="shift-450"
+        type="matrix"
+        values="0.02943 0 0 0 0  0 0 0 0 0  0 0 0.543068 0 0  0 0 0 1 0"
+        result="band-450"
+      />
+      <!-- 480 nm -->
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="lens-map"
+        scale="45.687"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="shift-480"
+      />
+      <feColorMatrix
+        in="shift-480"
+        type="matrix"
+        values="0 0 0 0 0  0 0.051361 0 0 0  0 0 0.238589 0 0  0 0 0 1 0"
+        result="band-480"
+      />
+      <!-- 510 nm -->
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="lens-map"
+        scale="50.6538"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="shift-510"
+      />
+      <feColorMatrix
+        in="shift-510"
+        type="matrix"
+        values="0 0 0 0 0  0 0.241841 0 0 0  0 0 0.018237 0 0  0 0 0 1 0"
+        result="band-510"
+      />
+      <!-- 540 nm -->
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="lens-map"
+        scale="54.816"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="shift-540"
+      />
+      <feColorMatrix
+        in="shift-540"
+        type="matrix"
+        values="0 0 0 0 0  0 0.394641 0 0 0  0 0 0 0 0  0 0 0 1 0"
+        result="band-540"
+      />
+      <!-- 570 nm -->
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="lens-map"
+        scale="58.3384"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="shift-570"
+      />
+      <feColorMatrix
+        in="shift-570"
+        type="matrix"
+        values="0.176103 0 0 0 0  0 0.268858 0 0 0  0 0 0 0 0  0 0 0 1 0"
+        result="band-570"
+      />
+      <!-- 600 nm -->
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="lens-map"
+        scale="61.3458"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="shift-600"
+      />
+      <feColorMatrix
+        in="shift-600"
+        type="matrix"
+        values="0.412958 0 0 0 0  0 0.043299 0 0 0  0 0 0 0 0  0 0 0 1 0"
+        result="band-600"
+      />
+      <!-- 630 nm -->
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="lens-map"
+        scale="63.9339"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="shift-630"
+      />
+      <feColorMatrix
+        in="shift-630"
+        type="matrix"
+        values="0.29047 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"
+        result="band-630"
+      />
+      <!-- 660 nm -->
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="lens-map"
+        scale="66.1772"
+        xChannelSelector="R"
+        yChannelSelector="G"
+        result="shift-660"
+      />
+      <feColorMatrix
+        in="shift-660"
+        type="matrix"
+        values="0.070347 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"
+        result="band-660"
+      />
+      <feComposite
+        in="band-420"
+        in2="band-450"
+        operator="arithmetic"
+        k1="0" k2="1" k3="1" k4="0"
+        result="sum-1"
+      />
+      <feComposite
+        in="sum-1"
+        in2="band-480"
+        operator="arithmetic"
+        k1="0" k2="1" k3="1" k4="0"
+        result="sum-2"
+      />
+      <feComposite
+        in="sum-2"
+        in2="band-510"
+        operator="arithmetic"
+        k1="0" k2="1" k3="1" k4="0"
+        result="sum-3"
+      />
+      <feComposite
+        in="sum-3"
+        in2="band-540"
+        operator="arithmetic"
+        k1="0" k2="1" k3="1" k4="0"
+        result="sum-4"
+      />
+      <feComposite
+        in="sum-4"
+        in2="band-570"
+        operator="arithmetic"
+        k1="0" k2="1" k3="1" k4="0"
+        result="sum-5"
+      />
+      <feComposite
+        in="sum-5"
+        in2="band-600"
+        operator="arithmetic"
+        k1="0" k2="1" k3="1" k4="0"
+        result="sum-6"
+      />
+      <feComposite
+        in="sum-6"
+        in2="band-630"
+        operator="arithmetic"
+        k1="0" k2="1" k3="1" k4="0"
+        result="sum-7"
+      />
+      <feComposite
+        in="sum-7"
+        in2="band-660"
+        operator="arithmetic"
+        k1="0" k2="1" k3="1" k4="0"
+        result="spectral"
+      />
+    </filter>
+  </defs>
+</svg>

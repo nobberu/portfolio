@@ -52,6 +52,11 @@
   let enhanced = $state(false);
   let track: HTMLElement | undefined = $state();
   let pin: HTMLElement | undefined = $state();
+  let phaseNav: HTMLElement | undefined = $state();
+  let phaseLens: HTMLElement | undefined = $state();
+  let phaseGlass: HTMLElement | undefined = $state();
+  let phaseShadow: HTMLElement | undefined = $state();
+  let phaseBezel: SVGSVGElement | undefined = $state();
 
   let motionContext: gsap.Context | undefined;
   let scrollTrigger: ScrollTrigger | undefined;
@@ -201,6 +206,45 @@
     window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
   }
 
+  function positionPhaseLens(target: Phase, animate = true) {
+    if (!phaseNav || !phaseLens) return;
+    const buttons = phaseNav.querySelectorAll<HTMLButtonElement>(".phase-btn");
+    const button = buttons[target];
+    if (!button) return;
+
+    const navRect = phaseNav.getBoundingClientRect();
+    const rect = button.getBoundingClientRect();
+    const x = rect.left - navRect.left + rect.width / 2 - 99;
+    const y = rect.top - navRect.top + rect.height / 2 - 66;
+    const scaleX = Math.max((rect.width + 22) / 132, 0.9);
+    const scaleY = Math.min((rect.height + 10) / 66, 1);
+    const layers = [phaseGlass, phaseShadow, phaseBezel].filter(
+      (layer): layer is HTMLElement | SVGSVGElement => Boolean(layer),
+    );
+
+    if (animate) {
+      gsap.to(phaseLens, { x, y, opacity: 1, duration: 0.5, ease: "power3.out", overwrite: "auto" });
+      gsap.to(layers, {
+        scaleX,
+        scaleY,
+        duration: 0.35,
+        ease: "power3.out",
+        overwrite: "auto",
+      });
+    } else {
+      gsap.set(phaseLens, { x, y, opacity: 1 });
+      gsap.set(layers, { scaleX, scaleY });
+    }
+  }
+
+  $effect(() => {
+    if (!enhanced) return;
+    const active = phase;
+    tick().then(() => {
+      if (enhanced) positionPhaseLens(active, true);
+    });
+  });
+
   onMount(() => {
     applyMode();
 
@@ -210,6 +254,7 @@
       resizeRaf = requestAnimationFrame(() => {
         applyMode();
         ScrollTrigger.refresh();
+        tick().then(() => positionPhaseLens(phase, false));
       });
     };
 
@@ -220,7 +265,10 @@
     motionQuery.addEventListener?.("change", onMotionChange);
 
     const refreshAfterFonts = () => {
-      if (enhanced) ScrollTrigger.refresh();
+      if (enhanced) {
+        ScrollTrigger.refresh();
+        tick().then(() => positionPhaseLens(phase, false));
+      }
     };
     document.fonts?.ready.then(refreshAfterFonts).catch(() => {});
 
@@ -254,7 +302,28 @@
         </div>
 
         {#if enhanced}
-          <nav class="phase-nav" aria-label="Throughline phases">
+          <nav class="phase-nav" aria-label="Throughline phases" bind:this={phaseNav} data-cursor-lens="off">
+            <div class="phase-lens" aria-hidden="true" bind:this={phaseLens}>
+              <div class="phase-lens__glass" bind:this={phaseGlass}></div>
+              <div class="phase-lens__shadow" bind:this={phaseShadow}></div>
+              <svg class="phase-lens__bezel" bind:this={phaseBezel} viewBox="0 0 132 66" aria-hidden="true">
+                <defs>
+                  <linearGradient id="phase-bezel-sheen" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#ffffff" stop-opacity="0.95" />
+                    <stop offset="0.25" stop-color="#ffffff" stop-opacity="0.35" />
+                    <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.06" />
+                    <stop offset="0.75" stop-color="#ffffff" stop-opacity="0.35" />
+                    <stop offset="1" stop-color="#ffffff" stop-opacity="0.9" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M 33 0.5 H 99 A 32.5 32.5 0 0 1 99 65.5 H 33 A 32.5 32.5 0 0 1 33 0.5 Z"
+                  fill="none"
+                  stroke="url(#phase-bezel-sheen)"
+                  stroke-width="1"
+                />
+              </svg>
+            </div>
             {#each steps as step (step.id)}
               <button
                 type="button"
@@ -592,14 +661,67 @@
   }
 
   .phase-nav {
+    position: relative;
     display: flex;
     align-items: center;
     gap: clamp(1rem, 2.4vw, 2rem);
     padding-bottom: 0.2rem;
   }
 
+  .phase-lens {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 198px;
+    height: 132px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  .phase-lens__glass {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    clip-path: path("M 66 33 H 132 A 33 33 0 0 1 132 99 H 66 A 33 33 0 0 1 66 33 Z");
+    background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.15));
+    transform-origin: center;
+    will-change: transform;
+    -webkit-backdrop-filter: blur(10px) saturate(150%);
+    backdrop-filter: blur(10px) saturate(150%);
+    -webkit-backdrop-filter: url(#liquid-glass);
+    backdrop-filter: url(#liquid-glass);
+  }
+
+  .phase-lens__shadow {
+    position: absolute;
+    top: 33px;
+    left: 33px;
+    width: 132px;
+    height: 66px;
+    border-radius: 999px;
+    background: transparent;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    transform-origin: center;
+    will-change: transform;
+  }
+
+  .phase-lens__bezel {
+    position: absolute;
+    top: 33px;
+    left: 33px;
+    width: 132px;
+    height: 66px;
+    overflow: visible;
+    pointer-events: none;
+    transform-origin: center;
+    will-change: transform;
+  }
+
   .phase-btn {
     position: relative;
+    z-index: 1;
     min-height: 3rem;
     min-width: 3rem;
     padding: 0.5rem 0.9rem;
@@ -610,29 +732,12 @@
     transition: color 240ms var(--ease-soft);
   }
 
-  .phase-btn::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0.45rem;
-    height: 1.5px;
-    background: var(--paper);
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 440ms var(--ease);
-  }
-
   .phase-btn:hover {
     color: #fff;
   }
 
   .phase-btn[aria-current="step"] {
     color: #fff;
-  }
-
-  .phase-btn[aria-current="step"]::after {
-    transform: scaleX(1);
   }
 
   .throughline-viewport {
@@ -1473,10 +1578,6 @@
     .phase-btn {
       font-size: 0.78rem;
       min-height: 2.25rem;
-    }
-
-    .phase-btn::after {
-      bottom: 0.25rem;
     }
 
     .step-kicker {

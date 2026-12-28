@@ -1,16 +1,31 @@
 ---
+import { getImage } from "astro:assets";
 import Arrow from "../Arrow.astro";
+import { workImages } from "../../data/images";
 import { projects, disciplineLabels } from "../../data/projects";
 
-const rows = projects.map((project) => ({
-  slug: project.slug,
-  title: project.title,
-  tagline: project.tagline,
-  year: project.year,
-  disciplines: project.disciplines.map((discipline) => disciplineLabels[discipline]).join(" · "),
-  href: project.caseStudy ? `/work/${project.slug}/` : project.url,
-  external: !project.caseStudy,
-}));
+const rows = await Promise.all(
+  projects.map(async (project) => {
+    const preview = await getImage({
+      src: workImages[project.coverKey],
+      width: 960,
+      format: "webp",
+      quality: 80,
+    });
+    return {
+      slug: project.slug,
+      title: project.title,
+      tagline: project.tagline,
+      year: project.year,
+      disciplines: project.disciplines.map((discipline) => disciplineLabels[discipline]).join(" · "),
+      href: project.caseStudy ? `/work/${project.slug}/` : project.url,
+      external: !project.caseStudy,
+      previewSrc: preview.src,
+      previewPos: project.coverPosition ?? "50% 50%",
+      previewFit: project.coverFit,
+    };
+  }),
+);
 ---
 
 <section id="work" class="section work" aria-labelledby="work-title">
@@ -31,6 +46,11 @@ const rows = projects.map((project) => ({
           href={row.href}
           target={row.external ? "_blank" : undefined}
           rel={row.external ? "noopener noreferrer" : undefined}
+          data-work-preview
+          data-preview-id={row.slug}
+          data-preview-src={row.previewSrc}
+          data-preview-pos={row.previewPos}
+          data-preview-fit={row.previewFit}
         >
           <span class="wrap work-band__row reveal">
             <span class="work-band__title">{row.title}</span>

@@ -3,6 +3,7 @@ import "../styles/global.css";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import Cursor from "../components/Cursor.svelte";
+import LiquidGlassDefs from "../components/LiquidGlassDefs.astro";
 
 interface Props {
   title?: string;
@@ -67,7 +68,10 @@ const socialImage = new URL(image, site);
   <body>
     <script>
       import "../scripts/motion";
+      import { initWorkPreview } from "../scripts/work-preview";
+      initWorkPreview();
     </script>
+    <LiquidGlassDefs />
     <div id="top"></div>
     <Cursor client:load />
     <a class="skip-link" href="#main">Skip to content</a>
