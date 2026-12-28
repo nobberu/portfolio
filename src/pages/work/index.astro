@@ -51,13 +51,12 @@ const explorerProjects = await Promise.all(
   }),
 );
 
-const description = `${projectCount} projects by Nobbel Kaisar Bhumi across product design, frontend engineering and brand & web — with full case studies for Kabarin, Skiff and PunyaSiapa.`;
+const description = `${projectCount} projects by Nobbel Kaisar Bhumi across product design, frontend engineering and brand & web — with full case studies for Kabarin and PunyaSiapa.`;
 ---
 
 <BaseLayout title="Work" description={description}>
   <section class="work-hero" aria-labelledby="work-title">
     <div class="wrap">
-      <p class="work-hero__label reveal">Work · 2026</p>
       <div class="work-hero__row reveal">
         <h1 id="work-title" class="work-hero__title">Work, in full.</h1>
         <p class="work-hero__lead">
@@ -81,13 +80,16 @@ const description = `${projectCount} projects by Nobbel Kaisar Bhumi across prod
 <style>
   .work-hero {
     padding-block: clamp(2.25rem, 5vw, 4rem) clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--line);
   }
 
   .work-hero__label {
-    margin-bottom: 1.25rem;
-    font-size: 0.8125rem;
-    font-weight: 550;
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    padding-bottom: 0.85rem;
+    font-size: 1.1rem;
+    line-height: 1.2;
     color: var(--muted);
+    border-bottom: 1px solid var(--line);
   }
 
   .work-hero__row {
@@ -99,10 +101,10 @@ const description = `${projectCount} projects by Nobbel Kaisar Bhumi across prod
   }
 
   .work-hero__title {
-    font-size: clamp(3rem, 7.6vw, 7.25rem);
-    line-height: 0.9;
-    letter-spacing: -0.06em;
-    font-weight: 650;
+    font-size: clamp(3.1rem, 9vw, 8.5rem);
+    line-height: 0.87;
+    letter-spacing: -0.055em;
+    font-weight: 660;
     color: var(--ink);
   }
 

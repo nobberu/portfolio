@@ -52,24 +52,6 @@ export const projects: Project[] = [
     linkKind: "repo",
   },
   {
-    slug: "skiff",
-    title: "Skiff",
-    tagline: "An always-on-top glass note that saves as you pause.",
-    role: "Design & development",
-    year: "2026",
-    status: "ongoing",
-    disciplines: ["product", "frontend"],
-    stack: ["Rust", "Slint", "Skia"],
-    coverKey: "skiff-desktop",
-    coverAlt: "Three Skiff glass note cards in Sky, Rose and Amber on a soft desktop gradient",
-    coverFit: "cover",
-    tone: "#dbe6ef",
-    caseStudy: true,
-    url: "https://github.com/nobberu/Skiff",
-    linkKind: "repo",
-    homeOrder: 1,
-  },
-  {
     slug: "jti-connect",
     title: "JTI Connect",
     tagline: "One member platform for WRI's teams, projects and competitions.",
@@ -85,7 +67,7 @@ export const projects: Project[] = [
     caseStudy: false,
     url: "https://github.com/wrideveloper/jti-connect",
     linkKind: "repo",
-    homeOrder: 2,
+    homeOrder: 1,
   },
   {
     slug: "punyasiapa",
@@ -104,7 +86,7 @@ export const projects: Project[] = [
     caseStudy: true,
     url: "https://github.com/nobberu/PunyaSiapa",
     linkKind: "repo",
-    homeOrder: 3,
+    homeOrder: 2,
   },
   {
     slug: "samira-travel",
@@ -124,7 +106,7 @@ export const projects: Project[] = [
     caseStudy: false,
     url: "https://github.com/tampak-dev/UmrohSamiraKediri",
     linkKind: "repo",
-    homeOrder: 4,
+    homeOrder: 3,
   },
   {
     slug: "smilework",
@@ -163,7 +145,7 @@ export const projects: Project[] = [
     caseStudy: false,
     url: "https://wridev.id/en/",
     linkKind: "live",
-    homeOrder: 5,
+    homeOrder: 4,
   },
 ];
 

@@ -42,7 +42,7 @@
   let { projects, labels, counts }: Props = $props();
 
   let ready = $state(false);
-  let view = $state<View>("grid");
+  let view = $state<View>("index");
   let discipline = $state<Filter>("all");
   let root: HTMLElement | undefined = $state();
 
@@ -66,7 +66,7 @@
     const url = new URL(window.location.href);
     if (discipline === "all") url.searchParams.delete("discipline");
     else url.searchParams.set("discipline", discipline);
-    if (view === "grid") url.searchParams.delete("view");
+    if (view === "index") url.searchParams.delete("view");
     else url.searchParams.set("view", view);
     window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
   }
@@ -110,7 +110,7 @@
       nextDiscipline === "all" || (nextDiscipline && filters.includes(nextDiscipline as Filter))
         ? (nextDiscipline as Filter)
         : "all";
-    view = nextView === "index" ? "index" : "grid";
+    view = nextView === "grid" ? "grid" : "index";
   }
 
   $effect(() => {
@@ -306,8 +306,9 @@
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    min-height: 2.75rem;
-    padding: 0.55rem 0.95rem;
+    min-height: 3rem;
+    min-width: 3rem;
+    padding: 0.6rem 1rem;
     border-radius: 999px;
     font-size: 0.9rem;
     font-weight: 550;
@@ -340,6 +341,7 @@
     padding: 0.1875rem;
     border-radius: 999px;
     background: var(--paper-soft);
+    box-shadow: inset 0 0 0 1px var(--line);
   }
 
   .view {
@@ -428,10 +430,19 @@
   .card__media {
     position: relative;
     aspect-ratio: var(--ratio, 4 / 3);
-    border-radius: clamp(1rem, 1.8vw, 1.5rem);
+    border-radius: var(--radius-frame);
     background: var(--tone);
+    box-shadow: var(--shadow-frame);
     overflow: hidden;
     isolation: isolate;
+    transform: translateZ(0);
+    transition: transform 620ms var(--ease), box-shadow 620ms var(--ease);
+  }
+
+  .card__link:hover .card__media,
+  .card__link:focus-visible .card__media {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-frame-lift);
   }
 
   .card__media img {
@@ -448,7 +459,7 @@
 
   .card__link:hover .card__media img,
   .card__link:focus-visible .card__media img {
-    transform: scale(1.028);
+    transform: scale(1.032);
   }
 
   .card__body {
@@ -456,7 +467,7 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: 1rem 2rem;
-    padding-top: 1.15rem;
+    padding-top: 1.3rem;
   }
 
   .card__main {
@@ -467,9 +478,9 @@
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    font-size: clamp(1.45rem, 2vw, 1.95rem);
-    line-height: 1.05;
-    letter-spacing: -0.045em;
+    font-size: clamp(1.5rem, 2.15vw, 2.1rem);
+    line-height: 1.02;
+    letter-spacing: -0.042em;
     font-weight: 600;
     transition: color 220ms var(--ease-soft);
   }
@@ -495,9 +506,9 @@
   }
 
   .card__tagline {
-    margin-top: 0.45rem;
-    font-size: 0.975rem;
-    line-height: 1.4;
+    margin-top: 0.55rem;
+    font-size: 1rem;
+    line-height: 1.46;
     color: var(--ink-soft);
     max-width: 38ch;
   }
@@ -506,20 +517,25 @@
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 0.12rem;
+    gap: 0.14rem;
     flex: none;
-    padding-top: 0.3rem;
+    padding-top: 0.35rem;
     text-align: right;
     font-size: 0.78rem;
-    line-height: 1.4;
+    line-height: 1.45;
     color: var(--muted);
     letter-spacing: 0.005em;
   }
 
   .card__kind {
-    margin-top: 0.25rem;
+    margin-top: 0.28rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.02rem;
+    line-height: 1.15;
+    letter-spacing: 0;
     color: var(--ink);
-    font-weight: 550;
   }
 
   .index-list {
@@ -542,12 +558,13 @@
     align-items: center;
     gap: 1.5rem;
     padding: 1.5rem 0.35rem;
+    border-radius: 1rem;
     transition: background-color 220ms var(--ease-soft), padding 360ms var(--ease);
   }
 
   .index-link:hover {
-    padding-left: 0.75rem;
-    padding-right: 0.75rem;
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
     background: var(--paper-soft);
   }
 
@@ -555,10 +572,10 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-size: clamp(1.55rem, 2.7vw, 2.5rem);
-    font-weight: 600;
-    line-height: 1;
+    font-size: clamp(1.75rem, 3.2vw, 3rem);
+    font-weight: 620;
     letter-spacing: -0.05em;
+    line-height: 1;
     transition: color 220ms var(--ease-soft);
   }
 
@@ -586,6 +603,10 @@
   }
 
   .index-meta {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.075rem;
+    letter-spacing: 0;
     color: var(--muted);
   }
 
@@ -674,7 +695,8 @@
 
     .filter {
       padding-inline: 0.8rem;
-      min-height: 2.75rem;
+      min-height: 3rem;
+      min-width: 3rem;
     }
 
     .toolbar {

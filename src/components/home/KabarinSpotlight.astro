@@ -4,11 +4,10 @@ import Arrow from "../Arrow.astro";
 import { workImages } from "../../data/images";
 ---
 
-<section id="kabarin" class="spotlight" aria-labelledby="kabarin-title">
+<section id="kabarin" class="spotlight on-dark" data-header-dark aria-labelledby="kabarin-title">
   <div class="wrap spotlight__inner">
     <div class="spotlight__head reveal">
       <div class="spotlight__title-wrap">
-        <p class="spotlight__label">Case study · Kabarin</p>
         <h2 id="kabarin-title" class="spotlight__title">The check-in that knows who to call.</h2>
       </div>
 
@@ -16,7 +15,7 @@ import { workImages } from "../../data/images";
         <p class="spotlight__lead">
           A daily WhatsApp greeting becomes a shared safety net for older neighbours.
         </p>
-        <a class="btn spotlight__cta" href="/work/kabarin/">Read the case study <Arrow size={15} /></a>
+        <a class="btn spotlight__cta" data-magnetic href="/work/kabarin/">Read the case study <Arrow size={15} /></a>
       </div>
     </div>
 
@@ -75,8 +74,8 @@ import { workImages } from "../../data/images";
   .spotlight {
     position: relative;
     padding-block: clamp(5.5rem, 9.5vw, 10rem);
-    background: var(--periwinkle);
-    color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
   }
 
   .spotlight__inner {
@@ -104,19 +103,20 @@ import { workImages } from "../../data/images";
   }
 
   .spotlight__label {
-    margin-bottom: 1.25rem;
-    font-size: 0.8125rem;
-    font-weight: 550;
-    color: var(--accent);
+    margin-bottom: 1.15rem;
+    font-size: 1.1rem;
+    line-height: 1.2;
+    color: rgba(244, 242, 236, 0.7);
   }
 
   .spotlight__title {
-    max-width: 15ch;
-    font-size: clamp(2.6rem, 5vw, 5.1rem);
-    line-height: 0.93;
-    letter-spacing: -0.058em;
-    font-weight: 600;
-    color: var(--accent);
+    max-width: 14ch;
+    font-size: clamp(2.85rem, 5.6vw, 5.85rem);
+    line-height: 0.91;
+    letter-spacing: -0.052em;
+    font-weight: 640;
+    color: var(--paper);
+    text-wrap: balance;
   }
 
   .spotlight__intro {
@@ -128,21 +128,21 @@ import { workImages } from "../../data/images";
   }
 
   .spotlight__lead {
-    font-size: clamp(1.025rem, 1.25vw, 1.2rem);
-    line-height: 1.45;
-    letter-spacing: -0.012em;
-    color: var(--accent);
-    max-width: 32ch;
+    font-size: clamp(1.075rem, 1.35vw, 1.3rem);
+    line-height: 1.42;
+    letter-spacing: -0.016em;
+    color: rgba(244, 242, 236, 0.82);
+    max-width: 30ch;
   }
 
   .spotlight__cta {
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--paper);
+    color: var(--ink);
   }
 
   .spotlight__cta:hover {
-    background: #fff;
-    color: var(--accent);
+    background: var(--peach);
+    color: var(--ink);
   }
 
   .spotlight__visual {
@@ -159,21 +159,22 @@ import { workImages } from "../../data/images";
   }
 
   .spotlight__figure--main {
-    grid-column: 1 / span 7;
-    --ratio: 16 / 10;
+    grid-column: 1 / -1;
+    --ratio: 16 / 9;
   }
 
   .spotlight__figure--system {
     grid-column: 8 / span 5;
-    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
     --ratio: 16 / 11;
   }
 
   .spotlight__frame {
     overflow: hidden;
-    border-radius: clamp(1rem, 1.6vw, 1.4rem);
+    border-radius: var(--radius-frame);
     background: #fbfaf6;
-    box-shadow: 0 26px 54px rgba(30, 36, 94, 0.16);
+    box-shadow: 0 0 0 1px rgba(244, 242, 236, 0.12), 0 2px 4px rgba(0, 0, 0, 0.3),
+      0 28px 60px -22px rgba(0, 0, 0, 0.55), 0 70px 120px -60px rgba(0, 0, 0, 0.6);
   }
 
   .spotlight__frame :global(img) {
@@ -200,34 +201,39 @@ import { workImages } from "../../data/images";
   }
 
   .spotlight__figure figcaption {
-    margin-top: 0.85rem;
-    font-size: 0.8125rem;
-    line-height: 1.4;
-    color: var(--accent);
+    margin-top: 0.95rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.075rem;
+    line-height: 1.3;
+    letter-spacing: 0;
+    color: rgba(244, 242, 236, 0.6);
+    max-width: 60ch;
   }
 
   .spotlight__facts {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem clamp(1.5rem, 3vw, 3rem);
-    margin: clamp(3.25rem, 6vw, 5.25rem) 0 0;
+    grid-template-columns: 1fr;
+    gap: 1.75rem clamp(1.75rem, 3.2vw, 3.5rem);
+    margin: clamp(3.5rem, 6.5vw, 5.75rem) 0 0;
     padding-top: clamp(1.75rem, 3vw, 2.5rem);
-    border-top: 1px solid rgba(20, 23, 47, 0.18);
+    border-top: 1px solid rgba(244, 242, 236, 0.16);
   }
 
   .spotlight__fact dt {
-    font-size: clamp(1.05rem, 1.3vw, 1.25rem);
-    line-height: 1.2;
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    color: var(--accent);
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(1.45rem, 2vw, 1.85rem);
+    line-height: 1.08;
+    letter-spacing: -0.005em;
+    color: var(--paper);
   }
 
   .spotlight__fact dd {
-    margin: 0.5rem 0 0;
+    margin: 0.55rem 0 0;
     font-size: 0.9375rem;
-    line-height: 1.48;
-    color: var(--accent);
+    line-height: 1.5;
+    color: rgba(244, 242, 236, 0.72);
     max-width: 34ch;
   }
 
@@ -246,17 +252,25 @@ import { workImages } from "../../data/images";
     }
 
     .spotlight__figure--main {
-      grid-column: 1 / span 7;
+      grid-column: 1 / -1;
     }
 
     .spotlight__figure--system {
-      grid-column: 8 / span 5;
+      grid-column: 1 / span 8;
       margin-top: 2.25rem;
     }
 
     .spotlight__facts {
       grid-template-columns: 1fr;
       gap: 1.5rem;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .spotlight__title {
+      max-width: 12ch;
+      font-size: clamp(2rem, 4vw, 4.5rem);
+      line-height: 0.95;
     }
   }
 

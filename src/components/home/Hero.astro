@@ -1,81 +1,100 @@
 ---
+import { Image } from "astro:assets";
 import Arrow from "../Arrow.astro";
+import { workImages } from "../../data/images";
+import { homeProjects } from "../../data/projects";
+
+const contents = [
+  { index: "I", label: "Selected work", href: "#work" },
+  { index: "II", label: "The throughline", href: "#throughline" },
+  { index: "III", label: "Kabarin case study", href: "#kabarin" },
+  { index: "IV", label: "Ways of working", href: "#ways" },
+  { index: "V", label: "About", href: "#about" },
+  { index: "VI", label: "Contact", href: "#contact" },
+];
+
+const strip = homeProjects.map((project) => ({
+  title: project.title,
+  image: workImages[project.coverKey],
+  alt: project.coverAlt,
+  position: project.coverPosition ?? "50% 50%",
+  fit: project.coverFit,
+  tone: project.tone,
+  href: `/work/#project-${project.slug}`,
+}));
 ---
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
-    <div class="hero__top">
-      <p class="hero__role">
-        <span class="hero__mark" aria-hidden="true"></span>
-        Design engineer &amp; UI/UX designer
-      </p>
-      <p class="hero__place">Malang, Indonesia</p>
+    <div class="hero__masthead meta-band">
+      <p class="hero__place serif">Malang, Indonesia</p>
     </div>
 
     <h1 id="hero-title" class="hero__title">
-      <span class="hero__line"><span class="hero__line-inner">From first note</span></span>
-      <span class="hero__line hero__line--second"><span class="hero__line-inner">to live interface.</span></span>
+      <span class="hero__line"><span class="hero__line-inner">I design it,</span></span>
+      <span class="hero__line hero__line--second"><span class="hero__line-inner">then I <em class="hero__serif">build</em> it.</span></span>
     </h1>
 
     <div class="hero__below">
       <div class="hero__copy">
-        <p class="hero__lead">I design the interface, then build the frontend that ships it.</p>
+        <p class="hero__lead">Interfaces and frontends, from first note to a live interface.</p>
         <div class="hero__actions">
-          <a class="btn" href="#work">See selected work <Arrow size={15} /></a>
+          <a class="btn" data-magnetic href="#work">See selected work <Arrow size={15} /></a>
           <a class="text-link" href="#contact">Start a conversation <Arrow size={13} /></a>
         </div>
       </div>
 
-      <div class="hero__deck" aria-hidden="true">
-        <div class="deck-card deck-card--live">
-          <span class="deck-card__tag">Live</span>
-          <div class="deck-live">
-            <span class="deck-live__dot"></span>
-            <span class="deck-live__bar"></span>
-            <span class="deck-live__pill"></span>
-          </div>
-          <div class="deck-live deck-live--dim">
-            <span class="deck-live__dot"></span>
-            <span class="deck-live__bar"></span>
-            <span class="deck-live__pill deck-live__pill--outline"></span>
-          </div>
-        </div>
-
-        <div class="deck-card deck-card--build">
-          <span class="deck-card__tag">System</span>
-          <div class="deck-swatches">
-            <i style="background:var(--ultra)"></i>
-            <i style="background:#fce4cf"></i>
-            <i style="background:#fadada"></i>
-            <i style="background:var(--periwinkle)"></i>
-          </div>
-        </div>
-
-        <div class="deck-card deck-card--notes">
-          <span class="deck-card__tag">Notes</span>
-          <div class="deck-notes">
-            <span class="deck-notes__line deck-notes__line--long"></span>
-            <span class="deck-notes__line deck-notes__line--mid"></span>
-            <span class="deck-notes__line deck-notes__line--short"></span>
-          </div>
-          <span class="deck-notes__pin"></span>
-        </div>
-      </div>
+      <nav class="hero__index" aria-label="Page contents">
+        <p class="hero__index-title serif">On this page</p>
+        <ol class="hero__index-list">
+          {contents.map((item) => (
+            <li class="hero__index-item">
+              <a class="hero__index-link" href={item.href}>
+                <span class="hero__index-num serif" aria-hidden="true">{item.index}</span>
+                <span class="hero__index-label">{item.label}</span>
+                <span class="hero__index-arrow" aria-hidden="true"><Arrow size={13} /></span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
     </div>
+  </div>
+
+  <div class="hero__strip" role="list" aria-label="Selected project screenshots">
+    {strip.map((item) => (
+      <a class="hero__strip-cell" href={item.href} role="listitem">
+        <span class={`hero__strip-frame${item.fit === "contain" ? " hero__strip-frame--contain" : ""}`} style={`--tone:${item.tone}`}>
+          <Image
+            src={item.image}
+            alt={item.alt}
+            widths={[480, 720, 960]}
+            sizes="(max-width: 720px) 78vw, 30vw"
+            format="webp"
+            quality={82}
+            loading="eager"
+            decoding="async"
+            style={`object-position:${item.position}`}
+          />
+        </span>
+        <span class="hero__strip-caption">{item.title}</span>
+      </a>
+    ))}
   </div>
 </section>
 
 <style>
   .hero {
     position: relative;
-    padding-block: clamp(2.25rem, 5vw, 4rem) clamp(5.5rem, 9vw, 8.5rem);
+    padding-block: clamp(1.25rem, 2.4vw, 2.25rem) clamp(6.5rem, 11vw, 11rem);
+    border-bottom: 1px solid var(--line);
   }
 
-  .hero__top {
+  .hero__masthead {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    gap: 1rem 2rem;
+    align-items: baseline;
+    gap: 0.75rem 2rem;
     flex-wrap: wrap;
     animation: rise-in 760ms var(--ease) 120ms both;
   }
@@ -99,27 +118,27 @@ import Arrow from "../Arrow.astro";
   }
 
   .hero__place {
-    font-size: 0.9rem;
-    font-weight: 500;
+    font-size: 1.05rem;
+    line-height: 1.2;
     color: var(--muted);
-    letter-spacing: -0.005em;
   }
 
   .hero__title {
-    margin-top: clamp(2.25rem, 5.4vw, 4.75rem);
-    font-size: clamp(3.05rem, 10.6vw, 10.25rem);
+    margin-top: clamp(2.25rem, 4vw, 3.5rem);
+    font-size: clamp(2.75rem, 11.5vw, 10.75rem);
     line-height: 0.9;
-    letter-spacing: -0.06em;
-    font-weight: 650;
+    letter-spacing: -0.055em;
+    font-weight: 660;
     color: var(--ink);
     text-wrap: nowrap;
+    overflow: hidden;
   }
 
   .hero__line {
     display: block;
     overflow: hidden;
-    padding-bottom: 0.06em;
-    margin-bottom: -0.06em;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
   }
 
   .hero__line-inner {
@@ -128,19 +147,28 @@ import Arrow from "../Arrow.astro";
   }
 
   .hero__line--second .hero__line-inner {
-    padding-left: clamp(1.5rem, 12.5vw, 11.5rem);
-    font-stretch: 78%;
-    letter-spacing: -0.045em;
+    padding-left: clamp(1.25rem, 8vw, 7.5rem);
+    font-stretch: 80%;
+    letter-spacing: -0.042em;
     font-weight: 600;
     animation-delay: 110ms;
   }
 
+  .hero__serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.08em;
+    letter-spacing: -0.014em;
+    line-height: 0.82;
+  }
+
   .hero__below {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
-    align-items: end;
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem);
+    align-items: start;
     gap: clamp(2.5rem, 6vw, 6rem);
-    margin-top: clamp(2.25rem, 4.4vw, 3.75rem);
+    margin-top: clamp(1.75rem, 3.4vw, 3.25rem);
   }
 
   .hero__copy {
@@ -162,194 +190,145 @@ import Arrow from "../Arrow.astro";
     align-items: center;
     flex-wrap: wrap;
     gap: 0.9rem 1.5rem;
-    margin-top: 1.75rem;
+    margin-top: 1.9rem;
   }
 
-  /* The throughline deck */
-  .hero__deck {
-    position: relative;
+  .hero__index {
     justify-self: end;
-    width: min(100%, 21.5rem);
-    aspect-ratio: 5 / 3.7;
-    margin-right: clamp(0rem, 2vw, 1.5rem);
+    width: 100%;
+    max-width: 20rem;
+    animation: rise-in 860ms var(--ease) 400ms both;
   }
 
-  .deck-card {
-    position: absolute;
-    border-radius: 1rem;
-    padding: 0.9rem 1rem;
-    box-shadow: 0 18px 38px rgba(15, 15, 14, 0.13);
+  .hero__index-title {
+    padding-bottom: 0.55rem;
+    font-size: 1.05rem;
+    line-height: 1.2;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
   }
 
-  .deck-card__tag {
-    display: block;
-    font-size: 0.78rem;
-    line-height: 1;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+  .hero__index-list {
+    margin: 0;
+    list-style: none;
   }
 
-  .deck-card--live {
-    z-index: 1;
-    top: 0;
-    right: 0;
-    width: 58%;
-    height: 56%;
-    background: var(--ultra);
-    color: rgba(255, 255, 255, 0.92);
-    transform: rotate(3.4deg);
-    animation: deck-live-in 900ms var(--ease) 420ms both;
+  .hero__index-item + .hero__index-item {
+    border-top: 1px solid var(--line);
   }
 
-  .deck-live {
-    display: flex;
-    align-items: center;
+  .hero__index-link {
+    display: grid;
+    grid-template-columns: 2.1rem minmax(0, 1fr) auto;
+    align-items: baseline;
     gap: 0.4rem;
-    margin-top: 0.65rem;
+    padding-block: 0.62rem;
+    transition: color 220ms var(--ease-soft);
   }
 
-  .deck-live--dim {
-    opacity: 0.72;
+  .hero__index-num {
+    font-size: 0.95rem;
+    line-height: 1.2;
+    color: var(--muted);
+    transition: color 220ms var(--ease-soft);
   }
 
-  .deck-live__dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    flex: none;
-    border-radius: 50%;
-    background: #fce4cf;
+  .hero__index-label {
+    font-size: 0.9375rem;
+    font-weight: 560;
+    letter-spacing: -0.014em;
+    color: var(--ink-soft);
+    transition: color 220ms var(--ease-soft), transform 380ms var(--ease);
   }
 
-  .deck-live--dim .deck-live__dot {
-    background: #fadada;
+  .hero__index-arrow {
+    display: inline-flex;
+    align-self: center;
+    opacity: 0;
+    transform: translate(-0.25rem, 0.2rem);
+    transition: opacity 220ms var(--ease-soft), transform 380ms var(--ease);
   }
 
-  .deck-live__bar {
-    flex: 1;
-    height: 0.3rem;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.42);
-  }
-
-  .deck-live__pill {
-    width: 1.5rem;
-    height: 0.75rem;
-    flex: none;
-    border-radius: 999px;
-    background: #fff;
-  }
-
-  .deck-live__pill--outline {
-    background: transparent;
-    box-shadow: inset 0 0 0 1.2px rgba(255, 255, 255, 0.7);
-  }
-
-  .deck-card--build {
-    z-index: 2;
-    top: 17%;
-    right: 17%;
-    width: 54%;
-    height: 48%;
-    background: var(--periwinkle);
+  .hero__index-link:hover .hero__index-label,
+  .hero__index-link:focus-visible .hero__index-label,
+  .hero__index-link:hover .hero__index-num,
+  .hero__index-link:focus-visible .hero__index-num {
     color: var(--accent);
-    transform: rotate(-2.6deg);
-    animation: deck-build-in 900ms var(--ease) 520ms both;
   }
 
-  .deck-swatches {
+  .hero__index-link:hover .hero__index-label,
+  .hero__index-link:focus-visible .hero__index-label {
+    transform: translateX(0.2rem);
+  }
+
+  .hero__index-link:hover .hero__index-arrow,
+  .hero__index-link:focus-visible .hero__index-arrow {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+
+  /* Full-bleed work strip: four project frames running edge to edge. */
+  .hero__strip {
     display: flex;
-    gap: 0.38rem;
-    margin-top: 0.85rem;
+    align-items: stretch;
+    gap: clamp(0.5rem, 1vw, 1rem);
+    margin-top: clamp(3rem, 6vw, 5.5rem);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    animation: rise-in 900ms var(--ease) 620ms both;
   }
 
-  .deck-swatches i {
-    width: 0.85rem;
-    height: 0.85rem;
-    border-radius: 50%;
-    box-shadow: inset 0 0 0 1px rgba(15, 15, 14, 0.16);
+  .hero__strip::-webkit-scrollbar {
+    display: none;
   }
 
-  .deck-card--notes {
-    z-index: 3;
-    left: 0;
-    bottom: 0;
-    width: 66%;
-    height: 62%;
-    background: #fffdf7;
-    color: var(--ink);
-    transform: rotate(-1.4deg);
-    animation: deck-notes-in 920ms var(--ease) 620ms both;
-  }
-
-  .deck-notes {
+  .hero__strip-cell {
+    flex: 1 1 0;
+    min-width: clamp(15rem, 24vw, 22rem);
+    scroll-snap-align: start;
     display: flex;
     flex-direction: column;
-    gap: 0.55rem;
-    margin-top: 0.95rem;
+    gap: 0.65rem;
   }
 
-  .deck-notes__line {
+  .hero__strip-frame {
     display: block;
-    height: 0.36rem;
-    border-radius: 999px;
-    background: rgba(15, 15, 14, 0.2);
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: clamp(0.75rem, 1.2vw, 1.1rem);
+    background: var(--tone, var(--paper-soft));
+    box-shadow: 0 0 0 1px rgba(15, 15, 14, 0.07), 0 18px 40px -24px rgba(15, 15, 14, 0.35);
   }
 
-  .deck-notes__line--long {
-    width: 88%;
-    background: var(--ink);
+  .hero__strip-frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 700ms var(--ease);
   }
 
-  .deck-notes__line--mid {
-    width: 68%;
-    background: #f2b98a;
+  .hero__strip-frame--contain :global(img) {
+    object-fit: contain;
+    padding: clamp(0.75rem, 1.6vw, 1.5rem);
   }
 
-  .deck-notes__line--short {
-    width: 44%;
+  .hero__strip-cell:hover .hero__strip-frame :global(img),
+  .hero__strip-cell:focus-visible .hero__strip-frame :global(img) {
+    transform: scale(1.045);
   }
 
-  .deck-notes__pin {
-    position: absolute;
-    top: 0.9rem;
-    right: 0.95rem;
-    width: 0.5rem;
-    height: 0.5rem;
-    background: var(--ultra);
-    border-radius: 1px;
+  .hero__strip-caption {
+    font-size: 0.875rem;
+    font-weight: 550;
+    letter-spacing: -0.014em;
+    color: var(--ink-soft);
+    transition: color 220ms var(--ease-soft);
   }
 
-  @keyframes deck-live-in {
-    from {
-      opacity: 0;
-      transform: translate(1.2rem, -0.9rem) rotate(9deg);
-    }
-    to {
-      opacity: 1;
-      transform: translate(0, 0) rotate(3.4deg);
-    }
-  }
-
-  @keyframes deck-build-in {
-    from {
-      opacity: 0;
-      transform: translate(0.9rem, 1rem) rotate(4deg);
-    }
-    to {
-      opacity: 1;
-      transform: translate(0, 0) rotate(-2.6deg);
-    }
-  }
-
-  @keyframes deck-notes-in {
-    from {
-      opacity: 0;
-      transform: translate(-1.1rem, 1.3rem) rotate(-6deg);
-    }
-    to {
-      opacity: 1;
-      transform: translate(0, 0) rotate(-1.4deg);
-    }
+  .hero__strip-cell:hover .hero__strip-caption,
+  .hero__strip-cell:focus-visible .hero__strip-caption {
+    color: var(--accent);
   }
 
   @media (max-width: 900px) {
@@ -358,70 +337,79 @@ import Arrow from "../Arrow.astro";
       gap: 2.75rem;
     }
 
-    .hero__deck {
+    .hero__index {
       justify-self: start;
-      width: min(100%, 20rem);
-      margin-right: 0;
+      max-width: 26rem;
+    }
+
+    .hero__strip-cell {
+      min-width: clamp(14rem, 42vw, 22rem);
     }
   }
 
-  :global(html.motion) .hero__top,
+  :global(html.motion) .hero__masthead,
   :global(html.motion) .hero__line-inner,
   :global(html.motion) .hero__copy,
-  :global(html.motion) .deck-card {
+  :global(html.motion) .hero__index {
     animation: none;
-  }
-
-  :global(html.motion) .hero__top,
-  :global(html.motion) .hero__line-inner,
-  :global(html.motion) .hero__copy,
-  :global(html.motion) .deck-card {
     opacity: 0;
   }
 
   @media (max-width: 560px) {
     .hero {
-      padding-top: 1.75rem;
-      padding-bottom: 4.75rem;
+      padding-top: 0.75rem;
+      padding-bottom: 4.25rem;
     }
 
-    .hero__top {
+    .hero__strip {
+      margin-top: 2.75rem;
+      gap: 0.65rem;
+    }
+
+    .hero__strip-cell {
+      min-width: 74vw;
+    }
+
+    .hero__masthead {
       gap: 0.35rem 1rem;
     }
 
-    .hero__role,
-    .hero__place {
+    .hero__role {
       font-size: 0.8125rem;
     }
 
+    .hero__place {
+      font-size: 0.95rem;
+    }
+
     .hero__title {
-      margin-top: 2rem;
-      font-size: clamp(2.95rem, 12.6vw, 4.4rem);
-      line-height: 0.92;
+      margin-top: 2.25rem;
+      font-size: clamp(2.35rem, 11.4vw, 4rem);
+      line-height: 0.95;
     }
 
     .hero__line--second .hero__line-inner {
-      padding-left: 12vw;
+      padding-left: 7vw;
     }
 
     .hero__below {
-      margin-top: 1.85rem;
-      gap: 2.4rem;
+      margin-top: 2.1rem;
+      gap: 2.5rem;
     }
 
     .hero__actions {
-      margin-top: 1.4rem;
+      margin-top: 1.5rem;
       gap: 0.75rem 1.25rem;
     }
   }
 
   @media (max-width: 360px) {
     .hero__title {
-      font-size: 2.7rem;
+      font-size: 2.2rem;
     }
 
     .hero__line--second .hero__line-inner {
-      padding-left: 1.25rem;
+      padding-left: 1rem;
     }
   }
 </style>

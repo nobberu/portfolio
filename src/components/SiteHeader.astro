@@ -17,8 +17,34 @@ const sectionHref = (hash: string) => (isHome ? hash : `/${hash}`);
       <a href={sectionHref("#about")} class="site-nav__link site-nav__link--optional">About</a>
       <a href={sectionHref("#contact")} class="site-nav__link">Contact</a>
     </nav>
+    <p class="site-header__clock" aria-hidden="true">
+      <span class="site-header__place">Malang</span>
+      <time data-clock>--:--</time>
+    </p>
   </div>
 </header>
+
+<script is:inline>
+  document.addEventListener("DOMContentLoaded", () => {
+    const clock = document.querySelector("[data-clock]");
+    if (!clock) return;
+
+    const format = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Jakarta",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    });
+
+    const tick = () => {
+      clock.textContent = format.format(new Date());
+    };
+
+    tick();
+    setInterval(tick, 1000);
+  });
+</script>
+
 
 <script is:inline>
   document.addEventListener("DOMContentLoaded", () => {
@@ -46,14 +72,16 @@ const sectionHref = (hash: string) => (isHome ? hash : `/${hash}`);
     top: 0;
     z-index: 80;
     height: var(--header-h);
-    background: rgba(244, 242, 236, 0.9);
-    -webkit-backdrop-filter: blur(16px) saturate(130%);
-    backdrop-filter: blur(16px) saturate(130%);
-    transition: background-color 260ms var(--ease-soft);
+    background: rgba(244, 242, 236, 0.86);
+    box-shadow: inset 0 -1px 0 rgba(15, 15, 14, 0.09);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    backdrop-filter: blur(20px) saturate(150%);
+    transition: background-color 260ms var(--ease-soft), box-shadow 260ms var(--ease-soft);
   }
 
   .site-header--dark {
-    background: rgba(15, 15, 14, 0.8);
+    background: rgba(15, 15, 14, 0.78);
+    box-shadow: inset 0 -1px 0 rgba(244, 242, 236, 0.12);
   }
 
   .site-header--dark .brand {
@@ -85,8 +113,54 @@ const sectionHref = (hash: string) => (isHome ? hash : `/${hash}`);
     height: 100%;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    overflow-x: hidden;
+  }
+
+  .site-nav {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: clamp(0.75rem, 2vw, 2rem);
+    padding-inline: clamp(1rem, 4vw, 4rem);
+  }
+
+  .site-header__clock {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    flex: none;
+    font-size: 0.8125rem;
+    font-weight: 550;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    transition: color 260ms var(--ease-soft);
+  }
+
+  .site-header__place {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0;
+    font-size: 0.9375rem;
+  }
+
+  .site-header--dark .site-header__clock {
+    color: rgba(244, 242, 236, 0.6);
+  }
+
+  @media (max-width: 720px) {
+    .site-nav {
+      justify-content: flex-end;
+      padding-inline: 0;
+      gap: 1.25rem;
+    }
+
+    .site-header__clock {
+      display: none;
+    }
   }
 
   .brand {
@@ -116,12 +190,6 @@ const sectionHref = (hash: string) => (isHome ? hash : `/${hash}`);
 
   .brand:hover .brand__mark {
     transform: rotate(45deg);
-  }
-
-  .site-nav {
-    display: flex;
-    align-items: center;
-    gap: clamp(1.1rem, 2.5vw, 2.25rem);
   }
 
   .site-nav__link {

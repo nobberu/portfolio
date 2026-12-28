@@ -88,11 +88,19 @@ const Heading = headingLevel;
   .project-card__media {
     position: relative;
     aspect-ratio: var(--ratio, 4 / 3);
-    border-radius: clamp(1rem, 1.8vw, 1.5rem);
+    border-radius: var(--radius-frame);
     background: var(--tone);
+    box-shadow: var(--shadow-frame);
     overflow: hidden;
     isolation: isolate;
     transform: translateZ(0);
+    transition: transform 620ms var(--ease), box-shadow 620ms var(--ease);
+  }
+
+  .project-card__link:hover .project-card__media,
+  .project-card__link:focus-visible .project-card__media {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-frame-lift);
   }
 
   .project-card__media :global(img) {
@@ -109,7 +117,7 @@ const Heading = headingLevel;
 
   .project-card__link:hover .project-card__media :global(img),
   .project-card__link:focus-visible .project-card__media :global(img) {
-    transform: scale(1.028);
+    transform: scale(1.032);
   }
 
   .project-card__body {
@@ -117,7 +125,7 @@ const Heading = headingLevel;
     justify-content: space-between;
     align-items: flex-start;
     gap: 1rem 2rem;
-    padding-top: 1.15rem;
+    padding-top: 1.3rem;
   }
 
   .project-card__main {
@@ -128,9 +136,9 @@ const Heading = headingLevel;
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    font-size: clamp(1.45rem, 2vw, 1.95rem);
-    line-height: 1.05;
-    letter-spacing: -0.045em;
+    font-size: clamp(1.5rem, 2.15vw, 2.1rem);
+    line-height: 1.02;
+    letter-spacing: -0.042em;
     font-weight: 600;
     transition: color 220ms var(--ease-soft);
   }
@@ -154,9 +162,9 @@ const Heading = headingLevel;
   }
 
   .project-card__tagline {
-    margin-top: 0.45rem;
-    font-size: 0.975rem;
-    line-height: 1.4;
+    margin-top: 0.55rem;
+    font-size: 1rem;
+    line-height: 1.46;
     color: var(--ink-soft);
     max-width: 38ch;
   }
@@ -165,20 +173,25 @@ const Heading = headingLevel;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 0.12rem;
+    gap: 0.14rem;
     flex: none;
-    padding-top: 0.3rem;
+    padding-top: 0.35rem;
     text-align: right;
     font-size: 0.78rem;
-    line-height: 1.4;
+    line-height: 1.45;
     color: var(--muted);
     letter-spacing: 0.005em;
   }
 
   .project-card__kind {
-    margin-top: 0.25rem;
+    margin-top: 0.28rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.02rem;
+    line-height: 1.15;
+    letter-spacing: 0;
     color: var(--ink);
-    font-weight: 550;
   }
 
   @media (max-width: 620px) {

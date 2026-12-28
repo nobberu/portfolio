@@ -38,13 +38,15 @@ const year = new Date().getFullYear();
 
   <div class="wrap site-footer__bottom">
     <p>© {year} Nobbel Kaisar Bhumi</p>
-    <p>Built with Astro + Svelte. Set in Instrument Sans.</p>
+    <p>Built with Astro + Svelte. Set in Instrument Sans and Instrument Serif.</p>
     <a class="site-footer__top-link" href="#top">Back to top <Arrow dir="u" size={13} /></a>
   </div>
 </footer>
 
 <style>
   .site-footer {
+    position: relative;
+    z-index: 80;
     background: var(--ink);
     color: var(--paper);
     padding-block: clamp(3.5rem, 6vw, 5.5rem) 2rem;

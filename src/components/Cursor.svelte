@@ -375,6 +375,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
+    z-index: 2147483647;
     transform-origin: center;
   }
 
@@ -384,6 +385,7 @@
     left: 33px;
     width: 132px;
     height: 66px;
+    z-index: 2147483647;
     border-radius: 999px;
     /* Painted above the glass as an outer-only shadow so the backdrop filter
        never samples it: the lens interior stays clean instead of picking up
@@ -403,6 +405,7 @@
     width: 132px;
     height: 66px;
     pointer-events: none;
+    z-index: 2147483647;
     overflow: visible;
     transform: scale(0.12);
     transform-origin: center;
@@ -414,6 +417,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
+    z-index: 2147483647;
     clip-path: path("M 66 33 H 132 A 33 33 0 0 1 132 99 H 66 A 33 33 0 0 1 66 33 Z");
     background: linear-gradient(rgba(0,0,0,0),rgba(0,0,0,0.05), rgba(0,0,0,0.15));
     transform: scale(0.12);

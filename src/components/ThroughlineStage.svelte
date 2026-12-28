@@ -250,7 +250,6 @@
 
       <header class="throughline-head">
         <div>
-          <p class="throughline-label">The throughline</p>
           <h2 id="throughline-title" class="throughline-title">One idea, from note to live.</h2>
         </div>
 
@@ -498,9 +497,7 @@
 <style>
   .throughline {
     position: relative;
-    background:
-      radial-gradient(120% 90% at 86% 4%, rgba(255, 255, 255, 0.1), transparent 58%),
-      var(--accent);
+    background: var(--accent);
     color: var(--paper);
     isolation: isolate;
   }
@@ -574,20 +571,24 @@
   }
 
   .throughline-label {
-    margin-bottom: 0.5rem;
-    font-size: 0.8125rem;
-    font-weight: 550;
-    letter-spacing: 0.015em;
-    color: rgba(244, 242, 236, 0.9);
+    margin-bottom: 0.6rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: rgba(244, 242, 236, 0.92);
   }
 
   .throughline-title {
     max-width: 18ch;
-    font-size: clamp(1.8rem, 3.3vw, 3.1rem);
-    line-height: 0.98;
+    font-size: clamp(2.05rem, 3.9vw, 3.7rem);
+    line-height: 0.93;
     letter-spacing: -0.052em;
-    font-weight: 600;
+    font-weight: 640;
     color: var(--paper);
+    text-wrap: balance;
   }
 
   .phase-nav {
@@ -599,8 +600,9 @@
 
   .phase-btn {
     position: relative;
-    min-height: 2.75rem;
-    padding: 0.5rem 0;
+    min-height: 3rem;
+    min-width: 3rem;
+    padding: 0.5rem 0.9rem;
     font-size: 0.875rem;
     font-weight: 550;
     letter-spacing: -0.005em;
@@ -614,7 +616,7 @@
     left: 0;
     right: 0;
     bottom: 0.45rem;
-    height: 2px;
+    height: 1.5px;
     background: var(--paper);
     transform: scaleX(0);
     transform-origin: left center;
@@ -674,20 +676,24 @@
   }
 
   .step-kicker {
-    margin-bottom: 0.85rem;
-    font-size: 0.8125rem;
-    font-weight: 550;
-    letter-spacing: 0.01em;
-    color: rgba(244, 242, 236, 0.9);
+    margin-bottom: 0.95rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: rgba(244, 242, 236, 0.94);
   }
 
   .step-title {
-    font-size: clamp(1.85rem, 2.8vw, 2.85rem);
-    line-height: 0.98;
-    letter-spacing: -0.052em;
+    font-size: clamp(1.95rem, 3vw, 3.1rem);
+    line-height: 0.95;
+    letter-spacing: -0.044em;
     font-weight: 600;
     color: var(--paper);
     max-width: 12ch;
+    text-wrap: balance;
   }
 
   .step-text {
@@ -699,10 +705,13 @@
   }
 
   .step-note {
-    margin-top: 1.1rem;
-    font-size: 0.8125rem;
-    line-height: 1.45;
-    color: rgba(244, 242, 236, 0.9);
+    margin-top: 1.15rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: rgba(244, 242, 236, 0.92);
     max-width: 34ch;
   }
 
@@ -718,9 +727,10 @@
   .board {
     width: 100%;
     height: clamp(25rem, 56svh, 34rem);
-    border-radius: clamp(1.1rem, 1.8vw, 1.65rem);
+    border-radius: clamp(1.25rem, 2vw, 1.85rem);
     overflow: hidden;
-    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.26);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 2px 4px rgba(0, 0, 0, 0.2),
+      0 28px 56px -18px rgba(0, 0, 0, 0.38), 0 70px 110px -50px rgba(0, 0, 0, 0.42);
   }
 
   /* Notes board */
@@ -926,13 +936,15 @@
   .sticky {
     position: absolute;
     z-index: 2;
-    padding: 0.85rem 1rem;
+    padding: 0.8rem 1rem;
     border-radius: 0.45rem;
-    font-size: 0.8725rem;
-    line-height: 1.2;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    box-shadow: 0 12px 26px rgba(15, 15, 14, 0.16);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.08rem;
+    line-height: 1.18;
+    font-weight: 400;
+    letter-spacing: 0;
+    box-shadow: 0 1px 2px rgba(15, 15, 14, 0.08), 0 14px 30px -8px rgba(15, 15, 14, 0.22);
   }
 
   .sticky--peach {
@@ -1147,10 +1159,11 @@
   .live-board {
     width: 100%;
     padding: clamp(1rem, 2vw, 1.6rem);
-    border-radius: clamp(1.1rem, 1.8vw, 1.65rem);
+    border-radius: clamp(1.25rem, 2vw, 1.85rem);
     background: #fffdf9;
     color: var(--ink);
-    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.26);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 2px 4px rgba(0, 0, 0, 0.2),
+      0 28px 56px -18px rgba(0, 0, 0, 0.38), 0 70px 110px -50px rgba(0, 0, 0, 0.42);
   }
 
   .live-head {
@@ -1443,8 +1456,8 @@
     }
 
     .throughline-label {
-      margin-bottom: 0.35rem;
-      font-size: 0.75rem;
+      margin-bottom: 0.3rem;
+      font-size: 0.95rem;
     }
 
     .throughline-title {
@@ -1467,8 +1480,8 @@
     }
 
     .step-kicker {
-      margin-bottom: 0.5rem;
-      font-size: 0.75rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.95rem;
     }
 
     .step-title {
@@ -1484,8 +1497,8 @@
     }
 
     .step-note {
-      margin-top: 0.6rem;
-      font-size: 0.75rem;
+      margin-top: 0.55rem;
+      font-size: 0.92rem;
       max-width: none;
     }
 
@@ -1563,8 +1576,8 @@
 
     .sticky {
       padding: 0.55rem 0.65rem;
-      font-size: 0.72rem;
-      line-height: 1.18;
+      font-size: 0.88rem;
+      line-height: 1.15;
     }
 
     .sticky--peach {

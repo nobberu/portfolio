@@ -1,4 +1,6 @@
 import { gsap, ScrollTrigger } from "./gsap";
+import { initSmoothScroll, destroySmoothScroll } from "./smooth-scroll";
+import { initPointer } from "./pointer";
 
 const MOTION_CLASS = "motion";
 const root = document.documentElement;
@@ -6,6 +8,7 @@ const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 let initialized = false;
 let motionContext: gsap.Context | undefined;
+let teardownPointer: (() => void) | undefined;
 
 /**
  * Quiet, restrained scroll reveals for elements marked `.reveal`.
@@ -64,19 +67,17 @@ function initReveals() {
 }
 
 /**
- * The hero settles once on arrival: the headline rises through its mask,
- * then the three throughline notes land in their resting cards.
+ * The hero settles once on arrival: the masthead and headline rise through
+ * their masks, then the copy and page contents follow.
  */
 function initHero() {
   const hero = document.querySelector<HTMLElement>(".hero");
   if (!hero) return;
 
-  const top = hero.querySelector<HTMLElement>(".hero__top");
+  const top = hero.querySelector<HTMLElement>(".hero__masthead");
   const lines = hero.querySelectorAll<HTMLElement>(".hero__line-inner");
   const copy = hero.querySelector<HTMLElement>(".hero__copy");
-  const live = hero.querySelector<HTMLElement>(".deck-card--live");
-  const build = hero.querySelector<HTMLElement>(".deck-card--build");
-  const notes = hero.querySelector<HTMLElement>(".deck-card--notes");
+  const index = hero.querySelector<HTMLElement>(".hero__index");
 
   const timeline = gsap.timeline({
     defaults: { ease: "power3.out" },
@@ -100,21 +101,9 @@ function initHero() {
     timeline.fromTo(copy, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.8 }, 0.42);
   }
 
-  const cards = [
-    { element: live, rotation: 3.4, x: 18, y: -14, startRotation: 9, at: 0.46 },
-    { element: build, rotation: -2.6, x: 14, y: 16, startRotation: 4, at: 0.56 },
-    { element: notes, rotation: -1.4, x: -18, y: 18, startRotation: -6, at: 0.66 },
-  ];
-
-  cards.forEach(({ element, rotation, x, y, startRotation, at }) => {
-    if (!element) return;
-    timeline.fromTo(
-      element,
-      { opacity: 0, x, y, rotation: startRotation },
-      { opacity: 1, x: 0, y: 0, rotation, duration: 0.9, ease: "power3.out" },
-      at,
-    );
-  });
+  if (index) {
+    timeline.fromTo(index, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.85 }, 0.5);
+  }
 }
 
 /**
@@ -187,18 +176,24 @@ function init() {
 
   initialized = true;
   root.classList.add(MOTION_CLASS);
+  initSmoothScroll();
   motionContext = gsap.context(() => {
     initReveals();
     initHero();
     initCaseMotion();
+    teardownPointer = initPointer();
   }, document.body);
 }
 
 function teardown() {
   initialized = false;
   root.classList.remove(MOTION_CLASS);
+  teardownPointer?.();
+  teardownPointer = undefined;
   motionContext?.revert();
   motionContext = undefined;
+  destroySmoothScroll();
+  ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
 }
 
 if (document.readyState === "loading") {

@@ -238,16 +238,20 @@ const jsonLd = {
 
   .case__label {
     margin-bottom: 1.1rem;
-    font-size: 0.8125rem;
-    font-weight: 550;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.1rem;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0;
     color: var(--muted);
   }
 
   .case__title {
-    font-size: clamp(3.2rem, 8.6vw, 8.25rem);
-    line-height: 0.88;
-    letter-spacing: -0.062em;
-    font-weight: 650;
+    font-size: clamp(3.3rem, 9.4vw, 9rem);
+    line-height: 0.87;
+    letter-spacing: -0.055em;
+    font-weight: 660;
     color: var(--ink);
   }
 
@@ -272,8 +276,12 @@ const jsonLd = {
   }
 
   .case__meta-item dt {
-    font-size: 0.75rem;
-    font-weight: 550;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0;
     color: var(--muted);
   }
 
@@ -310,14 +318,17 @@ const jsonLd = {
   }
 
   .case__cover {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
     margin-bottom: clamp(3rem, 6vw, 5.5rem);
   }
 
   .case__cover-frame {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
-    border-radius: clamp(1rem, 1.8vw, 1.65rem);
+    border-radius: clamp(0.75rem, 1.2vw, 1.1rem);
     background: var(--tone);
+    box-shadow: var(--shadow-frame);
   }
 
   .case__cover-frame :global(img) {
@@ -329,11 +340,19 @@ const jsonLd = {
 
   .case__cover figcaption,
   .case__gallery figcaption {
-    margin-top: 0.85rem;
-    font-size: 0.8125rem;
-    line-height: 1.45;
+    margin-top: 0.95rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.075rem;
+    line-height: 1.35;
+    letter-spacing: 0;
     color: var(--muted);
     max-width: 62ch;
+  }
+
+  .case__cover figcaption {
+    margin-left: max(var(--gutter), (100vw - var(--max)) / 2);
+    margin-right: var(--gutter);
   }
 
   .case__summary {
@@ -353,6 +372,7 @@ const jsonLd = {
     column-gap: clamp(1.5rem, 3.2vw, 3.5rem);
     row-gap: 1rem;
     padding-block: clamp(2.75rem, 5.5vw, 4.75rem);
+    border-top: 1px solid var(--line);
   }
 
   .case__section-title {
@@ -360,9 +380,9 @@ const jsonLd = {
     align-self: start;
     position: sticky;
     top: calc(var(--header-h) + 2rem);
-    font-size: clamp(1.5rem, 2.2vw, 2.05rem);
+    font-size: clamp(1.55rem, 2.3vw, 2.2rem);
     line-height: 1.02;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.038em;
     font-weight: 600;
     color: var(--ink);
     max-width: 15ch;
@@ -404,6 +424,8 @@ const jsonLd = {
     column-gap: 2rem;
     row-gap: 0.35rem;
     align-items: baseline;
+    padding-top: clamp(1.15rem, 2vw, 1.5rem);
+    border-top: 1px solid var(--line);
   }
 
   .case__point-title {
@@ -450,9 +472,9 @@ const jsonLd = {
 
   .case__gallery-frame {
     overflow: hidden;
-    border-radius: clamp(0.9rem, 1.6vw, 1.4rem);
+    border-radius: var(--radius-frame);
     background: var(--paper-soft);
-    box-shadow: 0 18px 44px rgba(15, 15, 14, 0.08);
+    box-shadow: var(--shadow-frame);
   }
 
   .case__gallery-frame :global(img) {
@@ -468,15 +490,20 @@ const jsonLd = {
     gap: 1.75rem 3rem;
     margin-top: clamp(3rem, 6vw, 5rem);
     padding: clamp(2rem, 4.4vw, 4rem);
-    border-radius: clamp(1rem, 1.8vw, 1.65rem);
+    border-radius: var(--radius-frame);
     background: var(--ink);
     color: var(--paper);
+    box-shadow: var(--shadow-frame);
   }
 
   .case__next-label {
-    font-size: 0.8125rem;
-    font-weight: 550;
-    color: rgba(244, 242, 236, 0.56);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.1rem;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: rgba(244, 242, 236, 0.72);
   }
 
   .case__next-title {
@@ -511,7 +538,7 @@ const jsonLd = {
   .case__next-note {
     margin-top: 0.75rem;
     font-size: 1rem;
-    color: rgba(244, 242, 236, 0.68);
+    color: rgba(244, 242, 236, 0.74);
   }
 
   .case__next-all {

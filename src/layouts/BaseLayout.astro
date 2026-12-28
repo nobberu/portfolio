@@ -39,6 +39,8 @@ const socialImage = new URL(image, site);
     <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/instrument-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-serif-latin-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-serif-latin-regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/cursor-lens-map.svg" as="image" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Nobbel Kaisar Bhumi" />
@@ -69,6 +71,17 @@ const socialImage = new URL(image, site);
     <div id="top"></div>
     <Cursor client:load />
     <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page-rules" aria-hidden="true">
+      <div class="page-rules__inner">
+        <span></span><span></span><span></span><span></span><span></span><span></span
+        ><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="blur-veil" aria-hidden="true">
+      <div class="blur-veil__layer"></div>
+      <div class="blur-veil__layer blur-veil__layer--mid"></div>
+      <div class="blur-veil__layer blur-veil__layer--deep"></div>
+    </div>
     <SiteHeader />
     <main id="main">
       <slot />
