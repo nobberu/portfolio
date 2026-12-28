@@ -11,6 +11,14 @@ let lenis: Lenis | undefined;
 export function initSmoothScroll() {
   if (lenis) return lenis;
 
+  const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const isWideViewport = window.innerWidth >= 768;
+
+  if (!isFinePointer && !isWideViewport) {
+    // No Lenis on coarse touch devices; use native scroll
+    return undefined;
+  }
+
   lenis = new Lenis({
     duration: 1.1,
     easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),

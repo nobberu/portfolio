@@ -48,8 +48,8 @@ export function initWorkPreview() {
     const width = rect.width || 280;
     const height = rect.height || 210;
     const pad = 16;
-    let x = event.clientX + 28;
-    if (x + width > window.innerWidth - pad) x = event.clientX - width - 28;
+    let x = event.clientX + 80;
+    if (x + width > window.innerWidth - pad) x = event.clientX - width - 80;
     x = Math.max(pad, Math.min(x, window.innerWidth - width - pad));
     let y = event.clientY - height / 2;
     y = Math.max(pad, Math.min(y, window.innerHeight - height - pad));

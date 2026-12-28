@@ -24,6 +24,7 @@ import { workImages } from "../../data/images";
         <div class="spotlight__frame spotlight__frame--landing">
           <Image
             src={workImages["kabarin-landing"]}
+            fetchpriority="high"
             alt="Kabarin landing page with the headline Menjaga Lansia Bersama, Dari Tingkat RT Hingga Keluarga"
             widths={[640, 960, 1280, 1600]}
             sizes="(max-width: 900px) calc(100vw - 2.5rem), 62vw"
@@ -102,13 +103,6 @@ import { workImages } from "../../data/images";
     grid-column: 1 / span 7;
   }
 
-  .spotlight__label {
-    margin-bottom: 1.15rem;
-    font-size: 1.1rem;
-    line-height: 1.2;
-    color: rgba(244, 242, 236, 0.7);
-  }
-
   .spotlight__title {
     max-width: 14ch;
     font-size: clamp(2.85rem, 5.6vw, 5.85rem);
@@ -174,7 +168,7 @@ import { workImages } from "../../data/images";
     border-radius: var(--radius-frame);
     background: #fbfaf6;
     box-shadow: 0 0 0 1px rgba(244, 242, 236, 0.12), 0 2px 4px rgba(0, 0, 0, 0.3),
-      0 28px 60px -22px rgba(0, 0, 0, 0.55), 0 70px 120px -60px rgba(0, 0, 0, 0.6);
+      0 14px 30px -11px rgba(0, 0, 0, 0.55), 0 35px 60px -30px rgba(0, 0, 0, 0.6);
   }
 
   .spotlight__frame :global(img) {
@@ -310,6 +304,10 @@ import { workImages } from "../../data/images";
     .spotlight__facts {
       margin-top: 2.75rem;
       padding-top: 1.5rem;
+    }
+
+    .spotlight__frame {
+      box-shadow: 0 0 0 1px rgba(244, 242, 236, 0.12), 0 2px 4px rgba(0, 0, 0, 0.3);
     }
   }
 </style>

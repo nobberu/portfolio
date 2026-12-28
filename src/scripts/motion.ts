@@ -17,9 +17,18 @@ let teardownPointer: (() => void) | undefined;
  * is shown immediately so deep links never leave content hidden.
  */
 function initReveals() {
-  const elements = gsap.utils.toArray<HTMLElement>(".reveal");
-  if (!elements.length) return;
+  if (reduceQuery.matches) {
+    // Immediately show all reveal elements without animation
+    const elements = gsap.utils.toArray<HTMLElement>(".reveal");
+    elements.forEach(el => {
+      el.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    });
+    return;
+  }
 
+  const elements = gsap.utils.toArray<HTMLElement>(".reveal");
   const viewport = window.innerHeight;
   const immediate: HTMLElement[] = [];
   const deferred: HTMLElement[] = [];
