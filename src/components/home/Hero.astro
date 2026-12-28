@@ -1,8 +1,5 @@
 ---
-import { Image } from "astro:assets";
 import Arrow from "../Arrow.astro";
-import { workImages } from "../../data/images";
-import { homeProjects } from "../../data/projects";
 
 const contents = [
   { index: "I", label: "Selected work", href: "#work" },
@@ -12,16 +9,6 @@ const contents = [
   { index: "V", label: "About", href: "#about" },
   { index: "VI", label: "Contact", href: "#contact" },
 ];
-
-const strip = homeProjects.map((project) => ({
-  title: project.title,
-  image: workImages[project.coverKey],
-  alt: project.coverAlt,
-  position: project.coverPosition ?? "50% 50%",
-  fit: project.coverFit,
-  tone: project.tone,
-  href: `/work/#project-${project.slug}`,
-}));
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -60,27 +47,6 @@ const strip = homeProjects.map((project) => ({
       </nav>
     </div>
   </div>
-
-  <div class="hero__strip" role="list" aria-label="Selected project screenshots">
-    {strip.map((item) => (
-      <a class="hero__strip-cell" href={item.href} role="listitem">
-        <span class={`hero__strip-frame${item.fit === "contain" ? " hero__strip-frame--contain" : ""}`} style={`--tone:${item.tone}`}>
-          <Image
-            src={item.image}
-            alt={item.alt}
-            widths={[480, 720, 960]}
-            sizes="(max-width: 720px) 78vw, 30vw"
-            format="webp"
-            quality={82}
-            loading="eager"
-            decoding="async"
-            style={`object-position:${item.position}`}
-          />
-        </span>
-        <span class="hero__strip-caption">{item.title}</span>
-      </a>
-    ))}
-  </div>
 </section>
 
 <style>
@@ -97,24 +63,6 @@ const strip = homeProjects.map((project) => ({
     gap: 0.75rem 2rem;
     flex-wrap: wrap;
     animation: rise-in 760ms var(--ease) 120ms both;
-  }
-
-  .hero__role {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    font-size: 0.9rem;
-    font-weight: 550;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-  }
-
-  .hero__mark {
-    width: 0.5rem;
-    height: 0.5rem;
-    flex: none;
-    background: var(--ultra);
-    border-radius: 1px;
   }
 
   .hero__place {
@@ -267,70 +215,6 @@ const strip = homeProjects.map((project) => ({
     transform: translate(0, 0);
   }
 
-  /* Full-bleed work strip: four project frames running edge to edge. */
-  .hero__strip {
-    display: flex;
-    align-items: stretch;
-    gap: clamp(0.5rem, 1vw, 1rem);
-    margin-top: clamp(3rem, 6vw, 5.5rem);
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-    animation: rise-in 900ms var(--ease) 620ms both;
-  }
-
-  .hero__strip::-webkit-scrollbar {
-    display: none;
-  }
-
-  .hero__strip-cell {
-    flex: 1 1 0;
-    min-width: clamp(15rem, 24vw, 22rem);
-    scroll-snap-align: start;
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-  }
-
-  .hero__strip-frame {
-    display: block;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border-radius: clamp(0.75rem, 1.2vw, 1.1rem);
-    background: var(--tone, var(--paper-soft));
-    box-shadow: 0 0 0 1px rgba(15, 15, 14, 0.07), 0 18px 40px -24px rgba(15, 15, 14, 0.35);
-  }
-
-  .hero__strip-frame :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 700ms var(--ease);
-  }
-
-  .hero__strip-frame--contain :global(img) {
-    object-fit: contain;
-    padding: clamp(0.75rem, 1.6vw, 1.5rem);
-  }
-
-  .hero__strip-cell:hover .hero__strip-frame :global(img),
-  .hero__strip-cell:focus-visible .hero__strip-frame :global(img) {
-    transform: scale(1.045);
-  }
-
-  .hero__strip-caption {
-    font-size: 0.875rem;
-    font-weight: 550;
-    letter-spacing: -0.014em;
-    color: var(--ink-soft);
-    transition: color 220ms var(--ease-soft);
-  }
-
-  .hero__strip-cell:hover .hero__strip-caption,
-  .hero__strip-cell:focus-visible .hero__strip-caption {
-    color: var(--accent);
-  }
-
   @media (max-width: 900px) {
     .hero__below {
       grid-template-columns: 1fr;
@@ -340,10 +224,6 @@ const strip = homeProjects.map((project) => ({
     .hero__index {
       justify-self: start;
       max-width: 26rem;
-    }
-
-    .hero__strip-cell {
-      min-width: clamp(14rem, 42vw, 22rem);
     }
   }
 
@@ -361,21 +241,8 @@ const strip = homeProjects.map((project) => ({
       padding-bottom: 4.25rem;
     }
 
-    .hero__strip {
-      margin-top: 2.75rem;
-      gap: 0.65rem;
-    }
-
-    .hero__strip-cell {
-      min-width: 74vw;
-    }
-
     .hero__masthead {
       gap: 0.35rem 1rem;
-    }
-
-    .hero__role {
-      font-size: 0.8125rem;
     }
 
     .hero__place {

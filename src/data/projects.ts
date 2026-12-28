@@ -21,8 +21,6 @@ export type Project = {
   caseStudy: boolean;
   url: string;
   linkKind: "repo" | "live";
-  /** Position in the home-page edit. Kabarin has its own spotlight and is left out of this grid. */
-  homeOrder?: number;
 };
 
 export const disciplineLabels: Record<Discipline, string> = {
@@ -67,7 +65,6 @@ export const projects: Project[] = [
     caseStudy: false,
     url: "https://github.com/wrideveloper/jti-connect",
     linkKind: "repo",
-    homeOrder: 1,
   },
   {
     slug: "punyasiapa",
@@ -86,7 +83,6 @@ export const projects: Project[] = [
     caseStudy: true,
     url: "https://github.com/nobberu/PunyaSiapa",
     linkKind: "repo",
-    homeOrder: 2,
   },
   {
     slug: "samira-travel",
@@ -106,7 +102,6 @@ export const projects: Project[] = [
     caseStudy: false,
     url: "https://github.com/tampak-dev/UmrohSamiraKediri",
     linkKind: "repo",
-    homeOrder: 3,
   },
   {
     slug: "smilework",
@@ -145,15 +140,10 @@ export const projects: Project[] = [
     caseStudy: false,
     url: "https://wridev.id/en/",
     linkKind: "live",
-    homeOrder: 4,
   },
 ];
 
 export const projectBySlug = (slug: string) => projects.find((project) => project.slug === slug);
-
-export const homeProjects = projects
-  .filter((project) => project.homeOrder !== undefined)
-  .sort((a, b) => (a.homeOrder ?? 0) - (b.homeOrder ?? 0));
 
 export const disciplineCounts = (): Record<"all" | Discipline, number> => ({
   all: projects.length,
