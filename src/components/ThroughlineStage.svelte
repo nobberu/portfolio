@@ -103,8 +103,13 @@
       const buildBoard = pin!.querySelector<HTMLElement>(".board--build");
       const liveBoard = pin!.querySelector<HTMLElement>(".live-board");
 
+      const compact = window.innerWidth <= 900 || window.matchMedia("(pointer: coarse)").matches;
+
       gsap.set(stepElements, { opacity: 0, y: 30 });
       gsap.set(notes, { opacity: 1, y: 0 });
+
+      const scrubVal = compact ? 0.25 : 0.6;
+      const anticipatePinVal = compact ? 0 : 1;
 
       const timeline = gsap.timeline({
         defaults: { ease: "power2.inOut" },
@@ -114,8 +119,8 @@
           end: () => `+=${Math.round(window.innerHeight * 2.15)}`,
           pin,
           pinSpacing: true,
-          scrub: 0.6,
-          anticipatePin: 1,
+          scrub: scrubVal,
+          anticipatePin: anticipatePinVal,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             const next: Phase = self.progress < 0.36 ? 0 : self.progress < 0.70 ? 1 : 2;
@@ -127,8 +132,8 @@
       if (notesBoard) {
         timeline.fromTo(
           notesBoard,
-          { y: 24, scale: 0.98 },
-          { y: 0, scale: 1, duration: 0.30, ease: "power2.out" },
+          compact ? { y: 24 } : { y: 24, scale: 0.98 },
+          compact ? { y: 0, duration: 0.20, ease: "power2.out" } : { y: 0, scale: 1, duration: 0.30, ease: "power2.out" },
           0,
         );
       }
@@ -145,8 +150,8 @@
       if (buildBoard) {
         timeline.fromTo(
           buildBoard,
-          { y: 26, scale: 0.98 },
-          { y: 0, scale: 1, duration: 0.30, ease: "power2.out" },
+          compact ? { y: 26 } : { y: 26, scale: 0.98 },
+          compact ? { y: 0, duration: 0.20, ease: "power2.out" } : { y: 0, scale: 1, duration: 0.30, ease: "power2.out" },
           0.34,
         );
       }
@@ -163,8 +168,8 @@
       if (liveBoard) {
         timeline.fromTo(
           liveBoard,
-          { y: 26, scale: 0.98 },
-          { y: 0, scale: 1, duration: 0.34, ease: "power2.out" },
+          compact ? { y: 26 } : { y: 26, scale: 0.98 },
+          compact ? { y: 0, duration: 0.20, ease: "power2.out" } : { y: 0, scale: 1, duration: 0.34, ease: "power2.out" },
           0.66,
         );
       }
@@ -249,9 +254,17 @@
     applyMode();
 
     let resizeRaf = 0;
+    let lastW = window.innerWidth;
+    let lastH = window.innerHeight;
     const onResize = () => {
       cancelAnimationFrame(resizeRaf);
       resizeRaf = requestAnimationFrame(() => {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        // Skip resize events that are just height jitter (e.g., URL bar show/hide)
+        if (Math.abs(w - lastW) < 2 && Math.abs(h - lastH) < 90) return;
+        lastW = w;
+        lastH = h;
         applyMode();
         ScrollTrigger.refresh();
         tick().then(() => positionPhaseLens(phase, false));
@@ -687,11 +700,26 @@
     clip-path: path("M 66 33 H 132 A 33 33 0 0 1 132 99 H 66 A 33 33 0 0 1 66 33 Z");
     background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.15));
     transform-origin: center;
-    will-change: transform;
+    will-change: auto;
     -webkit-backdrop-filter: blur(10px) saturate(150%);
     backdrop-filter: blur(10px) saturate(150%);
-    -webkit-backdrop-filter: url(#liquid-glass);
-    backdrop-filter: url(#liquid-glass);
+  }
+
+  @media (max-width: 720px) {
+    .phase-lens__glass {
+      /* Glass + liquid-glass SVG filter is heavy on mobile compositors. */
+      will-change: auto;
+      -webkit-backdrop-filter: blur(6px) saturate(100%);
+      backdrop-filter: blur(6px) saturate(100%);
+      background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.12));
+    }
+  }
+
+  @media (max-width: 480px) {
+    .phase-lens__glass {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
   }
 
   .phase-lens__shadow {
@@ -704,7 +732,7 @@
     background: transparent;
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
     transform-origin: center;
-    will-change: transform;
+    will-change: auto;
   }
 
   .phase-lens__bezel {
@@ -716,7 +744,7 @@
     overflow: visible;
     pointer-events: none;
     transform-origin: center;
-    will-change: transform;
+    will-change: auto;
   }
 
   .phase-btn {
