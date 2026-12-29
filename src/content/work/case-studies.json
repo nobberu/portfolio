@@ -162,7 +162,7 @@
       {
         "heading": "Native tools, deliberately",
         "body": [
-          "The project was a deep dive into fundamentals: routing requests by hand, writing queries against PostgreSQL, handling sessions and building interactions in vanilla JavaScript. Those constraints keep the app small and make every layer legible."
+          "The project covered the fundamentals: routing requests by hand, writing queries against PostgreSQL, handling sessions and building interactions in vanilla JavaScript. Those constraints keep the app small and make every layer legible."
         ],
         "points": []
       },

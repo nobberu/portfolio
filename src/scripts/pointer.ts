@@ -9,15 +9,16 @@ import { getSmoothScroll } from "./smooth-scroll";
 export function initPointer() {
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   if (!finePointer) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const cleanups: Array<() => void> = [];
 
   /* --- Magnetic primary buttons ------------------------------------- */
   document.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((el) => {
-    const strength = Number(el.dataset.magnetic) || 0.32;
+    const strength = Number(el.dataset.magnetic) || 0.26;
     const radius = 72;
-    const moveX = gsap.quickTo(el, "x", { duration: 0.5, ease: "power3.out" });
-    const moveY = gsap.quickTo(el, "y", { duration: 0.5, ease: "power3.out" });
+    const moveX = gsap.quickTo(el, "x", { duration: 0.5, ease: "cubic-bezier(0.16, 1, 0.3, 1)" });
+    const moveY = gsap.quickTo(el, "y", { duration: 0.5, ease: "cubic-bezier(0.16, 1, 0.3, 1)" });
 
     const onMove = (event: PointerEvent) => {
       const rect = el.getBoundingClientRect();
@@ -73,7 +74,7 @@ export function initPointer() {
   /* --- Scroll velocity skews the band titles, clamped, resets to 0 --- */
   const titles = gsap.utils.toArray<HTMLElement>(".work-band__title");
   if (titles.length) {
-    const setSkew = gsap.quickTo(titles, "skewY", { duration: 0.55, ease: "power3.out" });
+    const setSkew = gsap.quickTo(titles, "skewY", { duration: 0.55, ease: "cubic-bezier(0.16, 1, 0.3, 1)" });
     const clamp = gsap.utils.clamp(-4, 4);
 
     const onScroll = (velocity: number) => {

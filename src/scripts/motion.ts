@@ -6,6 +6,10 @@ const MOTION_CLASS = "motion";
 const root = document.documentElement;
 const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+/* Editorial spring ease — mirrors the CSS --ease token so GSAP motion
+   and CSS hover transitions feel like one continuous, restrained system. */
+const SPRING = "cubic-bezier(0.16, 1, 0.3, 1)";
+
 let initialized = false;
 let motionContext: gsap.Context | undefined;
 let teardownPointer: (() => void) | undefined;
@@ -21,7 +25,7 @@ function initReveals() {
     // Immediately show all reveal elements without animation
     const elements = gsap.utils.toArray<HTMLElement>(".reveal");
     elements.forEach(el => {
-      el.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+      el.style.transition = 'none';
       el.style.opacity = '1';
       el.style.transform = 'none';
     });
@@ -40,19 +44,19 @@ function initReveals() {
   });
 
   if (immediate.length) {
-    gsap.set(immediate, { opacity: 0, y: 26 });
+    gsap.set(immediate, { opacity: 0, y: 22 });
     gsap.to(immediate, {
       opacity: 1,
       y: 0,
-      duration: 0.85,
-      ease: "power3.out",
-      stagger: 0.07,
+      duration: 0.9,
+      ease: SPRING,
+      stagger: 0.08,
       clearProps: "transform",
     });
   }
 
   if (deferred.length) {
-    gsap.set(deferred, { opacity: 0, y: 28 });
+    gsap.set(deferred, { opacity: 0, y: 24 });
     ScrollTrigger.batch(deferred, {
       start: "top 88%",
       once: true,
@@ -62,9 +66,9 @@ function initReveals() {
         gsap.to(batch, {
           opacity: 1,
           y: 0,
-          duration: 0.85,
-          ease: "power3.out",
-          stagger: 0.075,
+          duration: 0.9,
+          ease: SPRING,
+          stagger: 0.08,
           overwrite: true,
           onComplete: () => {
             gsap.set(batch, { clearProps: "transform" });
@@ -89,7 +93,7 @@ function initHero() {
   const index = hero.querySelector<HTMLElement>(".hero__index");
 
   const timeline = gsap.timeline({
-    defaults: { ease: "power3.out" },
+    defaults: { ease: SPRING },
     delay: 0.08,
   });
 
@@ -101,7 +105,7 @@ function initHero() {
     timeline.fromTo(
       lines,
       { yPercent: 112, opacity: 0 },
-      { yPercent: 0, opacity: 1, duration: 1.05, stagger: 0.1, ease: "expo.out" },
+      { yPercent: 0, opacity: 1, duration: 1.05, stagger: 0.1, ease: SPRING },
       0.06,
     );
   }

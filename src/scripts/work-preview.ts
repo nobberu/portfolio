@@ -20,6 +20,7 @@ export function initWorkPreview() {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return;
 
   const card = document.createElement("div");
   card.className = "work-preview";

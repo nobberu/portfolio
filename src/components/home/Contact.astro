@@ -17,7 +17,7 @@ import Arrow from "../Arrow.astro";
     </h2>
 
     <div class="contact__grid reveal">
-      <a class="contact__email" href="mailto:itsnobberu@gmail.com">
+      <a class="contact__email" href="mailto:itsnobberu@gmail.com" aria-label="Email Nobbel Kaisar Bhumi">
         <span class="contact__email-label">Email me</span>
         <span class="contact__email-value">
           itsnobberu@gmail.com
@@ -157,6 +157,10 @@ import Arrow from "../Arrow.astro";
   .contact__email:hover {
     color: #fff;
     background-size: 0 2px;
+  }
+
+  .contact__email:focus-visible {
+    outline-offset: 4px;
   }
 
   .contact__email:hover .contact__email-arrow {

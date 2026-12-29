@@ -369,22 +369,22 @@ ol {
 .blur-veil__layer {
   position: absolute;
   inset: 0;
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 42%);
   mask-image: linear-gradient(to bottom, transparent 0%, #000 42%);
 }
 
 .blur-veil__layer--mid {
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   -webkit-mask-image: linear-gradient(to bottom, transparent 32%, #000 72%);
   mask-image: linear-gradient(to bottom, transparent 32%, #000 72%);
 }
 
 .blur-veil__layer--deep {
-  -webkit-backdrop-filter: blur(32px);
-  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   -webkit-mask-image: linear-gradient(to bottom, transparent 64%, #000 100%);
   mask-image: linear-gradient(to bottom, transparent 64%, #000 100%);
 }
@@ -397,18 +397,18 @@ ol {
 
 @media (prefers-reduced-motion: reduce) {
   .blur-veil__layer {
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+  }
+
+  .blur-veil__layer--mid {
     -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);
   }
 
-  .blur-veil__layer--mid {
+  .blur-veil__layer--deep {
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
-  }
-
-  .blur-veil__layer--deep {
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
   }
 }
 
