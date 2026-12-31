@@ -685,8 +685,8 @@
     position: absolute;
     top: 0;
     left: 0;
-    width: 198px;
-    height: 132px;
+    width: 99px;
+    height: 66px;
     pointer-events: none;
     z-index: 0;
     opacity: 0;
@@ -697,7 +697,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    clip-path: path("M 66 33 H 132 A 33 33 0 0 1 132 99 H 66 A 33 33 0 0 1 66 33 Z");
+    clip-path: path("M 66 33 H 66 A 33 33 0 0 1 66 49.5 H 66 A 33 33 0 0 1 66 33 Z");
     background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.15));
     transform-origin: center;
     will-change: auto;
@@ -724,10 +724,10 @@
 
   .phase-lens__shadow {
     position: absolute;
-    top: 33px;
-    left: 33px;
-    width: 132px;
-    height: 66px;
+    top: 42px;
+    left: 48px;
+    width: 99px;
+    height: 50px;
     border-radius: 999px;
     background: transparent;
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
@@ -737,9 +737,9 @@
 
   .phase-lens__bezel {
     position: absolute;
-    top: 33px;
-    left: 33px;
-    width: 132px;
+    top: 34px;
+    left: 48px;
+    width: 99px;
     height: 66px;
     overflow: visible;
     pointer-events: none;
